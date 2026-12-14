@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Radiance-Classic
+Comment=Ubuntu Radiance theme (10.10)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Radiance-Classic
+MetacityTheme=Radiance-Classic
+IconTheme=Ubuntu-Mono-Light-Classic
+CursorTheme=DMZ-White
+ButtonLayout=close,minimize,maximize:
