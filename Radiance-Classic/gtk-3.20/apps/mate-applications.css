@@ -89,8 +89,8 @@
 .mate-panel-menu-bar,
 PanelToplevel.background {
     background-color: @dark_bg_color;
-    /* mate-panel ignores -gtk-gradient, so the 11.10 panel gradient
-     * (shade 1.5 -> 1.05) is a bitmap; it is wide because mate-panel
+    /* mate-panel ignores -gtk-gradient, so the panel gradient
+     * (Radiance: panel.png aus 11.04) is a bitmap; it is wide because mate-panel
      * stretches it without edge extension (a 1px wide image fades out) */
     background-image: url("assets/panel-gradient.png");
     background-size: 100% 100%;
@@ -147,7 +147,7 @@ PanelWidget > PanelSeparator {
 
 /* the grid left from wnckpager and wncktasklist */
 MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
-    background-image: -gtk-scaled(url("assets/panel-grid.svg"));
+    background-image: -gtk-scaled(url("assets/radiance-panel-grid.svg"));
     background-color: transparent;
     background-repeat: no-repeat;
     background-position: left;

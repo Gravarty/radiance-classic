@@ -4191,6 +4191,11 @@ menu menuitem arrow.right {
     margin-right: 3px;
 }
 
+/* Radiance (GTK2 gemessen): Pfeil in der markierten Zeile hell */
+menu menuitem:hover arrow.right {
+    -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104-hover.png"),url("assets/menu-arrow-1104-hover@2.png"));
+}
+
 menu menuitem:disabled,
 menu menuitem:disabled * {
     color: #ada9a5;
