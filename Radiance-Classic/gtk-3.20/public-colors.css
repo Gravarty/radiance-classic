@@ -62,12 +62,12 @@ these are pretty self explanatory */
 /*
 these colors are exported for the window manager and shouldn't be used in applications,
 read if you used those and something break with a version upgrade you're on your own... */
-@define-color wm_title @dark_fg_color;
-@define-color wm_unfocused_title #979797;
+@define-color wm_title shade (@dark_bg_color, 0.4);
+@define-color wm_unfocused_title #a39e9a;
 @define-color wm_highlight rgba(0, 0, 0, 0.1);
 @define-color wm_borders_edge rgba(0, 0, 0, 0.1);
-@define-color wm_bg_a shade (@dark_bg_color, 1.5);
-@define-color wm_bg_b shade (@dark_bg_color, 1.04);
+@define-color wm_bg_a shade (#edebe6, 1.06);
+@define-color wm_bg_b @dark_bg_color;
 @define-color wm_shadow alpha(@active_shadow_color, 0.85);
 @define-color wm_border alpha(black, 0.18);
 @define-color wm_button_hover_color_a shade(#fdfdfd, 1.3);

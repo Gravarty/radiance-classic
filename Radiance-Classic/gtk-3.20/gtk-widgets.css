@@ -2903,7 +2903,7 @@ tooltip decoration {
     box-shadow: none;
     border-width: 2px;
     border-style: solid;
-    border-color: shade (@dark_bg_color, 1.15);
+    border-color: shade (@dark_bg_color, 0.85);
     border-radius: 0;
 }
 
@@ -2915,11 +2915,11 @@ tooltip decoration {
 headerbar,
 UnityDecoration .top {
     min-height: 26px;
-    border: 1px solid rgba (0, 3, 5, 0.03); /* @wm_bg_b - @wm_bg_a */
+    border: 1px solid rgba (85, 40, 0, 0.04); /* @wm_bg_b - @wm_bg_a */
     padding: 1px 6px 1px 6px;
 
     box-shadow: inset 0 0 transparent, inset 0 0 transparent,
-                inset 0 1px shade (@dark_bg_color, 1.6), inset 0 0 transparent;
+                inset 0 1px shade (#edebe6, 1.065), inset 0 0 transparent;
 
     background-color: transparent;
     background-clip: border-box;
@@ -2927,21 +2927,25 @@ UnityDecoration .top {
                                      from (@wm_bg_a), to (@wm_bg_b));
 
     color: @wm_title;
-    text-shadow: 1px 0 #333, -1px 0 #333, 0 1px #333, 0 -1px #333;
+    text-shadow: 1px 0 shade (@dark_bg_color, 1.06), -1px 0 shade (@dark_bg_color, 1.06),
+                 0 1px shade (@dark_bg_color, 1.06), 0 -1px shade (@dark_bg_color, 1.06);
 }
 
 .titlebar:not(headerbar):backdrop,
 headerbar:backdrop,
 UnityDecoration .top:backdrop {
-    border: 1px solid rgba (14, 13, 0, 0.03); /* @dark_bg_color - shade (#474642, 0.92) */;
+    border: 1px solid rgba (110, 27, 0, 0.04); /* shade @dark_bg_color - shade (#edebe6, 0.96) */
     background-color: transparent;
     background-clip: border-box;
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (#474642, 0.92)),
+                                     from (shade (#edebe6, 0.96)),
                                      to (@dark_bg_color));
     box-shadow: inset 0 0 transparent, inset 0 0 transparent,
-                inset 0 1px #474642, inset 0 0 transparent;
-    color: #807d78;
+                inset 0 1px shade (#edebe6, 0.97), inset 0 0 transparent;
+
+    color: @wm_unfocused_title;
+    text-shadow: 1px 0 1px shade (@dark_bg_color, 1.08), -1px 0 1px shade (@dark_bg_color, 1.08),
+                 0 1px 1px shade (@dark_bg_color, 1.08), 0 -1px 1px shade (@dark_bg_color, 1.08);
 }
 
 UnityDecoration .top,
@@ -2966,8 +2970,7 @@ window.csd:not(.tiled):not(.maximized):not(.fullscreen):not(.solid-csd) stack he
 }
 
 .maximized .titlebar,
-.tiled .titlebar,
-.fullscreen .titlebar {
+.tiled .titlebar {
     border-radius: 0;
     border-image: none;
     border: none;
@@ -3002,8 +3005,8 @@ window.csd > .titlebar:not(headerbar) {
 
 .titlebar button.titlebutton {
     background-clip: padding-box;
-    color: #3d3c37;
-    -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.1);
+    color: #8b8379;
+    -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.5);
     box-shadow: none;
     border: none;
     padding-left: 0;
@@ -3013,10 +3016,10 @@ window.csd > .titlebar:not(headerbar) {
     min-width: 20px;
     min-height: 20px;
     background-size: 20px 20px;
-    background-image: -gtk-scaled(url("assets/windowbutton.png"),
-                                  url("assets/windowbutton@2.png"),
-                                  url("assets/windowbutton@3.png"),
-                                  url("assets/windowbutton@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton.png"),
+                                  url("assets/radiance-windowbutton@2.png"),
+                                  url("assets/radiance-windowbutton@3.png"),
+                                  url("assets/radiance-windowbutton@4.png"));
     background-repeat: no-repeat;
     background-position: center;
 }
@@ -3042,65 +3045,65 @@ window.csd > .titlebar:not(headerbar) {
 }
 
 .titlebar button.titlebutton.close {
-    color: #323112;
+    color: #7f4025;
     -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.25);
-    background-image: -gtk-scaled(url("assets/windowbutton-close.png"),
-                                  url("assets/windowbutton-close@2.png"),
-                                  url("assets/windowbutton-close@3.png"),
-                                  url("assets/windowbutton-close@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-close.png"),
+                                  url("assets/radiance-windowbutton-close@2.png"),
+                                  url("assets/radiance-windowbutton-close@3.png"),
+                                  url("assets/radiance-windowbutton-close@4.png"));
 }
 
 .titlebar button.titlebutton.close:hover {
-    background-image: -gtk-scaled(url("assets/windowbutton-close-hover.png"),
-                                  url("assets/windowbutton-close-hover@2.png"),
-                                  url("assets/windowbutton-close-hover@3.png"),
-                                  url("assets/windowbutton-close-hover@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-close-hover.png"),
+                                  url("assets/radiance-windowbutton-close-hover@2.png"),
+                                  url("assets/radiance-windowbutton-close-hover@3.png"),
+                                  url("assets/radiance-windowbutton-close-hover@4.png"));
 }
 
 .titlebar button.titlebutton:hover,
 .titlebar button.titlebutton:backdrop:hover {
-    background-image: -gtk-scaled(url("assets/windowbutton-hover.png"),
-                                  url("assets/windowbutton-hover@2.png"),
-                                  url("assets/windowbutton-hover@3.png"),
-                                  url("assets/windowbutton-hover@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-hover.png"),
+                                  url("assets/radiance-windowbutton-hover@2.png"),
+                                  url("assets/radiance-windowbutton-hover@3.png"),
+                                  url("assets/radiance-windowbutton-hover@4.png"));
 }
 
 .titlebar button.titlebutton:active {
     -gtk-icon-shadow: none;
-    background-image: -gtk-scaled(url("assets/windowbutton-active.png"),
-                                  url("assets/windowbutton-active@2.png"),
-                                  url("assets/windowbutton-active@3.png"),
-                                  url("assets/windowbutton-active@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-active.png"),
+                                  url("assets/radiance-windowbutton-active@2.png"),
+                                  url("assets/radiance-windowbutton-active@3.png"),
+                                  url("assets/radiance-windowbutton-active@4.png"));
 }
 
 .titlebar button.titlebutton.close:active {
-    background-image: -gtk-scaled(url("assets/windowbutton-close-active.png"),
-                                  url("assets/windowbutton-close-active@2.png"),
-                                  url("assets/windowbutton-close-active@3.png"),
-                                  url("assets/windowbutton-close-active@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-close-active.png"),
+                                  url("assets/radiance-windowbutton-close-active@2.png"),
+                                  url("assets/radiance-windowbutton-close-active@3.png"),
+                                  url("assets/radiance-windowbutton-close-active@4.png"));
 }
 
 .titlebar button.titlebutton:backdrop {
-    color: #3d3c37;
+    color: #8b8379;
     -gtk-icon-shadow: none;
-    background-image: -gtk-scaled(url("assets/windowbutton-backdrop.png"),
-                                  url("assets/windowbutton-backdrop@2.png"),
-                                  url("assets/windowbutton-backdrop@3.png"),
-                                  url("assets/windowbutton-backdrop@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-backdrop.png"),
+                                  url("assets/radiance-windowbutton-backdrop@2.png"),
+                                  url("assets/radiance-windowbutton-backdrop@3.png"),
+                                  url("assets/radiance-windowbutton-backdrop@4.png"));
 }
 
 .titlebar button.titlebutton:hover:backdrop {
-    background-image: -gtk-scaled(url("assets/windowbutton-backdrop-hover.png"),
-                                  url("assets/windowbutton-backdrop-hover@2.png"),
-                                  url("assets/windowbutton-backdrop-hover@3.png"),
-                                  url("assets/windowbutton-backdrop-hover@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-backdrop-hover.png"),
+                                  url("assets/radiance-windowbutton-backdrop-hover@2.png"),
+                                  url("assets/radiance-windowbutton-backdrop-hover@3.png"),
+                                  url("assets/radiance-windowbutton-backdrop-hover@4.png"));
 }
 
 .titlebar button.titlebutton:active:backdrop {
-    background-image: -gtk-scaled(url("assets/windowbutton-backdrop-active.png"),
-                                  url("assets/windowbutton-backdrop-active@2.png"),
-                                  url("assets/windowbutton-backdrop-active@3.png"),
-                                  url("assets/windowbutton-backdrop-active@4.png"));
+    background-image: -gtk-scaled(url("assets/radiance-windowbutton-backdrop-active.png"),
+                                  url("assets/radiance-windowbutton-backdrop-active@2.png"),
+                                  url("assets/radiance-windowbutton-backdrop-active@3.png"),
+                                  url("assets/radiance-windowbutton-backdrop-active@4.png"));
 }
 
 .titlebar button.titlebutton.appmenu,
@@ -3146,7 +3149,7 @@ window.csd > .titlebar:not(headerbar) {
 
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (@panel_darker_color),
-                                     to (@panel_lighter_color));
+                                     to (shade (@dark_bg_color, 1.1)));
     border-bottom-color: shade (@dark_bg_color, 1.1);
     border-top-color: shade (@dark_bg_color, 1.09);
     border-style: solid;
@@ -3165,7 +3168,6 @@ window.csd > .titlebar:not(headerbar) {
                                      color-stop (0.1, @panel_darker_color),
                                      to (@maximized_header_color));
 }
-
 
 .maximized .titlebar:not(headerbar):backdrop,
 .maximized headerbar:backdrop,
@@ -3192,8 +3194,8 @@ headerbar:disabled {
 headerbar button,
 headerbar button:disabled {
     background: transparent;
-    border-image-source: -gtk-scaled(url("assets/button-toolbar.png"),
-                                     url("assets/button-toolbar@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
+                                     url("assets/radiance-button-toolbar@2.png"));
     padding: 9px;
     color: @dark_fg_color;
 }
@@ -3223,21 +3225,21 @@ headerbar button:disabled * {
 }
 
 headerbar button:focus {
-    border-image-source: -gtk-scaled(url("assets/button-toolbar-focused.png"),
-                                     url("assets/button-toolbar-focused@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-focused.png"),
+                                     url("assets/radiance-button-toolbar-focused@2.png"));
 }
 
 headerbar button:active,
 headerbar button:checked {
-    border-image-source: -gtk-scaled(url("assets/button-toolbar-active.png"),
-                                     url("assets/button-toolbar-active@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active.png"),
+                                     url("assets/radiance-button-toolbar-active@2.png"));
 }
 
 headerbar button:active:focus,
 headerbar button:checked:focus,
 headerbar button:hover:focus {
-    border-image-source: -gtk-scaled(url("assets/button-toolbar-active-focused.png"),
-                                     url("assets/button-toolbar-active-focused@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active-focused.png"),
+                                     url("assets/radiance-button-toolbar-active-focused@2.png"));
 }
 
 headerbar button:backdrop,
@@ -3245,8 +3247,8 @@ headerbar button:disabled:backdrop,
 headerbar button:checked:backdrop {
     color: @backdrop_dark_fg_color;
     background-color: transparent;
-    border-image-source: -gtk-scaled(url("assets/backdrop-button-toolbar.png"),
-                                     url("assets/backdrop-button-toolbar@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
+                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
 }
 
 headerbar button:backdrop *,
@@ -3256,8 +3258,8 @@ headerbar button:checked:backdrop * {
 }
 
 headerbar button:active:backdrop {
-    border-image-source: -gtk-scaled(url("assets/backdrop-button-toolbar-active.png"),
-                                     url("assets/backdrop-button-toolbar-active@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar-active.png"),
+                                     url("assets/radiance-backdrop-button-toolbar-active@2.png"));
 }
 
 headerbar button:hover,
@@ -3268,36 +3270,31 @@ headerbar button:backdrop:checked {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@dark_bg_color, 1.2)),
                                      to (shade (@dark_bg_color, 1.1)));
-    border-image-source: -gtk-scaled(url("assets/backdrop-button-toolbar.png"),
-                                     url("assets/backdrop-button-toolbar@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
+                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
 }
 
 headerbar .linked button.text-button:checked {
-    background-color: @dark_bg_color;
+    background-color: shade(@dark_bg_color, 0.8);
     border-image: none;
-    box-shadow: inset  2px  0px 2px -1px shade(@dark_bg_color, 0.5),
-                inset  0px  2px 2px -1px shade(@dark_bg_color, 0.5),
-                inset  0px -2px 2px -1px shade(@dark_bg_color, 1.4),
-                inset -2px  0px 2px -1px shade(@dark_bg_color, 1.4);
-
+    box-shadow: inset  2px  0px 2px -1px shade(@dark_bg_color, 0.9),
+                inset  0px  2px 2px -1px shade(@dark_bg_color, 0.9),
+                inset  0px -2px 2px -1px shade(@dark_bg_color, 1.2),
+                inset -2px  0px 2px -1px shade(@dark_bg_color, 1.2);
     margin-bottom: 1px;
     margin-top: 1px;
 }
 
-headerbar .linked button.slider-button:first-child:disabled {
-    box-shadow: inset -1px 0 shade (@dark_bg_color, 0.9);
-}
-
 headerbar stackswitcher.horizontal button.text-button:checked {
     background-color: @dark_bg_color;
-    border-color: @dark_bg_color;
+    border-color: shade(@dark_bg_color, 0.8);
     border-image: none;
     border-style: solid none;
     border-width: 1px 0;
-    box-shadow: inset  2px  0px 2px -1px shade(@dark_bg_color, 0.5),
-                inset  0px  1px 2px -1px shade(@dark_bg_color, 0.5),
-                inset  0px -2px 2px -1px shade(@dark_bg_color, 1.4),
-                inset -2px  0px 2px -1px shade(@dark_bg_color, 1.4);
+    box-shadow: inset  2px  0px 2px -1px shade(@dark_bg_color, 0.9),
+                inset  0px  2px 2px -1px shade(@dark_bg_color, 0.9),
+                inset  0px -2px 2px -1px shade(@dark_bg_color, 1.2),
+                inset -2px  0px 2px -1px shade(@dark_bg_color, 1.2);
     margin: 1px 0;
 }
 
@@ -3315,28 +3312,36 @@ headerbar stackswitcher.horizontal button.text-button:last-child:checked {
     padding-left: 5px;
 }
 
+.primary-toolbar button:active,
+headerbar button:active {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 0.95)),
+                                     to (shade (@dark_bg_color, 1.0)));
+    text-shadow: 0 -1px shade (@dark_bg_color, 0.6);
+}
+
 headerbar button:checked:disabled,
 headerbar button:disabled {
     text-shadow: none;
 }
 
 headerbar button:disabled {
-    border-image-source: -gtk-scaled(url("assets/button-toolbar-disabled.png"),
-                                     url("assets/button-toolbar-disabled@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-disabled.png"),
+                                     url("assets/radiance-button-toolbar-disabled@2.png"));
 }
 
 headerbar button:checked:disabled {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@dark_bg_color, 0.94)),
                                      to (shade (@dark_bg_color, 1.02)));
-    border-image-source: -gtk-scaled(url("assets/button-toolbar.png"),
-                                     url("assets/button-toolbar@2.png"));
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
+                                     url("assets/radiance-button-toolbar@2.png"));
 }
 
 /* Suggested action */
 headerbar button.suggested-action:not(:disabled) * {
    color: white;
-   text-shadow: 0 -1px shade (@dark_bg_color, 1.2);
+   text-shadow: 0 -1px shade (@fg_color, 1.2);
 }
 
 headerbar button.suggested-action:not(:disabled) {
@@ -3355,8 +3360,8 @@ headerbar button.suggested-action:not(:disabled) {
 
 headerbar button.suggested-action:hover {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.93)),
-                                     to (shade (@suggested_action_bg, 0.75)));
+                                     from (shade (@suggested_action_bg, 0.98)),
+                                     to (shade (@suggested_action_bg, 0.79)));
 }
 
 .maximized headerbar button.suggested-action:hover,
@@ -4048,6 +4053,42 @@ overshoot.left {
  **************/
 undershoot {
     background: none;
+}
+
+/* Radiance (24.04 gtk-widgets-radiance.css): helle Kopfleiste (headerbar), Werte aus @dark_bg_color */
+headerbar .linked button {
+    box-shadow: inset 1px 0 shade (@dark_bg_color, 1.1),
+                inset -1px 0 shade (@dark_bg_color, 0.9);
+}
+
+headerbar .linked button:first-child {
+    box-shadow: inset -1px 0 shade (@dark_bg_color, 0.9);
+}
+
+headerbar .linked button:active,
+headerbar .linked button:disabled {
+    box-shadow: inset -1px 0 shade (@dark_bg_color, 0.9);
+}
+
+headerbar .linked button:last-child {
+    box-shadow: inset 1px 0 shade (@dark_bg_color, 1.1);
+}
+
+headerbar:disabled {
+    text-shadow: 0 1px shade (@dark_bg_color, 1.1);
+}
+
+headerbar button *,
+headerbar button:disabled * {
+    text-shadow: 0 1px alpha (shade (@dark_bg_color, 1.25), 0.32);
+}
+
+headerbar button:hover,
+headerbar button:backdrop:hover,
+headerbar button:active {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 1.03)),
+                                     to (shade (@dark_bg_color, 0.96)));
 }
 
 /*****************************************************************************
