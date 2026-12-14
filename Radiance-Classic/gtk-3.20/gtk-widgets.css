@@ -4395,8 +4395,9 @@ entry:disabled {
     color: #c5c1bd;
 }
 
+/* Radiance (11.04-gtkrc): fg[INSENSITIVE] = mix (0.4, #dfd7cf, #9c9c9c) */
 button:disabled label {
-    color: #9c9c9c;
+    color: #b7b4b0;
 }
 
 combobox:disabled button label,
