@@ -600,8 +600,12 @@ arrow {
 }
 
 combobox arrow {
-    -gtk-icon-source: -gtk-scaled(url("assets/combo-arrow.png"),
+    -gtk-icon-source: none;
+    background-image: -gtk-scaled(url("assets/combo-arrow.png"),
                                   url("assets/combo-arrow@2.png"));
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: auto;
 }
 
 combobox arrow:disabled,
@@ -4866,10 +4870,18 @@ combobox box.linked entry.combo + button.combo * {
 }
 
 combobox box.linked entry.combo + button.combo box,
-combobox box.linked entry.combo + button.combo widget,
-combobox box.linked entry.combo + button.combo arrow {
+combobox box.linked entry.combo + button.combo widget {
     background-color: transparent;
     background-image: none;
+    border-image: none;
+    border-width: 0;
+    box-shadow: none;
+}
+
+combobox box.linked entry.combo + button.combo arrow {
+    background-color: transparent;
+    background-image: -gtk-scaled(url("assets/combo-arrow.png"),
+                                  url("assets/combo-arrow@2.png"));
     border-image: none;
     border-width: 0;
     box-shadow: none;
