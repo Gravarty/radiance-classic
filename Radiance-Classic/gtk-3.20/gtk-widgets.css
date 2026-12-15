@@ -4170,16 +4170,19 @@ scale.horizontal trough {
    Trenner 7px, Haken/Radio/Pfeil wie Murrine. Das Padding bleibt klein und symmetrisch, weil Pale Moon es fuer
    die Menueleisten-Eintraege uebernimmt. */
 menu {
-    padding-top: 1px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-bottom-width: 0;
 }
 
 menu menuitem {
-    min-height: 19px;
+    padding-top: 3px;
+    padding-bottom: 2px;
 }
 
 menu separator {
     min-height: 0;
-    margin-top: 2px;
+    margin-top: 3px;
     margin-bottom: 2px;
     margin-left: 0;
     margin-right: 0;
@@ -4235,6 +4238,7 @@ menu menuitem arrow.right {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104.png"),url("assets/menu-arrow-1104@2.png"));
     min-width: 3px;
     min-height: 7px;
+    margin-left: 22px;
     margin-right: 3px;
 }
 
