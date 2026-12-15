@@ -4410,20 +4410,26 @@ treeview.view {
     -GtkTreeView-vertical-separator: 3;
 }
 
+/* Murrine listviewstyle = 2 (10.10-gtkrc): senkrechte Trennlinie links jeder Zelle (Pixel x-1), text[NORMAL] mit Alpha 0.2;
+   der Schatten ausserhalb faellt bei der ersten Spalte aus dem Widget */
+treeview.view.cell {
+    box-shadow: -1px 0 alpha (@text_color, 0.2);
+}
+
 /* Murrine draw_selected_cell (10.10): Verlauf gradient_shades {1.04,1.0,1.0,0.96} ueber base[SELECTED],
    oben und unten 1px Linie in Fuellfarbe */
 treeview.view:selected,
 treeview.view:selected:focus {
     background-image: linear-gradient(to bottom, #f47e4e, #eb703e);
     background-color: #f07746;
-    box-shadow: inset 0 1px #f07746, inset 0 -1px #f07746;
+    box-shadow: inset 0 1px #f07746, inset 0 -1px #f07746, -1px 0 alpha (@text_color, 0.2);
 }
 
 /* ohne Fokus: base[ACTIVE] = shade(0.94, bg_color), gleicher Verlauf */
 treeview.view:selected:not(:focus):not(:backdrop) {
     background-image: linear-gradient(to bottom, #edecea, #dcd9d7);
     background-color: #e4e3e1;
-    box-shadow: inset 0 1px #e4e3e1, inset 0 -1px #e4e3e1;
+    box-shadow: inset 0 1px #e4e3e1, inset 0 -1px #e4e3e1, -1px 0 alpha (@text_color, 0.2);
     color: #2a2a2a;
 }
 
