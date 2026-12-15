@@ -186,6 +186,9 @@ PanelApplet.wnck-applet .wnck-pager {
     /* transparent panel light desktop background*/
     /* color: @fg_color; */
     padding: 2px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
     border-radius: 3px;
     border-image: none;
     text-shadow: none;
@@ -204,11 +207,11 @@ PanelApplet.wnck-applet .wnck-pager {
     background-size: 100% 100%;
     background-repeat: no-repeat;
     background-color: transparent;
-    border-width: 4px;
+    border-width: 1px;
     border-style: solid;
-    border-image: url("assets/radiance-panel-button-active.png") 4 4 4 4 stretch;
+    border-image: url("assets/radiance-panel-button-active.png") 4 4 4 4 / 4px stretch;
     border-radius: 0;
-    padding: 0;
+    padding: 2px;
     color: @dark_fg_color;
 }
 
