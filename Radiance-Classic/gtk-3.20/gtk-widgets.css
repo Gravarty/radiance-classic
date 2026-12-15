@@ -2768,7 +2768,7 @@ switch {
     box-shadow: none;
     background-color: transparent;
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: right center;
     text-shadow: none;
     background-image: -gtk-scaled(url("assets/check-unselected.png"),
                                     url("assets/check-unselected@2.png"));
