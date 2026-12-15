@@ -315,6 +315,11 @@ na-tray-applet {
     box-shadow: none;
 }
 
+/* 10.10: panel-menu=22 gilt nur fuer das Hauptmenue, Indikator-Menues (Ayatana) haben die Standardhoehe eines Kontextmenues */
+#fast-user-switch-menubar menuitem menu menuitem {
+    min-height: 0;
+}
+
 /* Classic icon style */
 .mate-panel-menu-bar {
     -PanelMenuBar-icon-visible: true;
