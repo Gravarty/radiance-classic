@@ -1369,12 +1369,6 @@ menuitem {
     text-shadow: none;
 }
 
-/* GTK2: Menueleisten-Eintraege 4px breiter als Menue-Eintraege (gemessen, 10.10) */
-menubar > menuitem {
-    padding-left: 6px;
-    padding-right: 6px;
-}
-
 popover modelbutton:hover,
 popover menuitem:checked:hover,
 menuitem:hover,
