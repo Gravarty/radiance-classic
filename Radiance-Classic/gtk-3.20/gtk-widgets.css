@@ -5081,3 +5081,8 @@ treeview.view radio.cell:checked:selected:focus {
     background-color: transparent;
     background-image: none;
 }
+
+scale.horizontal value { margin-bottom: 13px; }
+frame > border { padding: 1px 0 3px 0; }
+checkbutton check:only-child, radiobutton radio:only-child { margin-bottom: 1px; }
+frame > label { margin-bottom: -1px; }
