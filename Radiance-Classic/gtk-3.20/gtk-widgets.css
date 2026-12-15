@@ -4170,8 +4170,9 @@ scale.horizontal trough {
    Trenner 7px, Haken/Radio/Pfeil wie Murrine. Das Padding bleibt klein und symmetrisch, weil Pale Moon es fuer
    die Menueleisten-Eintraege uebernimmt. */
 menu {
-    padding-top: 3px;
-    padding-bottom: 3px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 0;
     border-bottom-width: 0;
 }
 
