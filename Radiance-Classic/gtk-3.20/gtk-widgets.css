@@ -4182,6 +4182,11 @@ menu menuitem {
     padding-bottom: 2px;
 }
 
+/* GTK2: Label im Menueeintrag ist 18px hoch (gemessen mit der 10.10-gtkrc), Zeile = 18 + 2*3 = 24, Symbol (16px) in der Zeile zentriert */
+menu menuitem label {
+    min-height: 18px;
+}
+
 /* gnome-panel/mate-panel-Menues: das Original setzt gtk-icon-sizes "panel-menu=22" (10.10 gtkrc), jeder Eintrag
    ist mit und ohne Symbol 28px hoch (22 + 2*3) */
 .mate-panel-menu-bar menubar menuitem menu menuitem {
