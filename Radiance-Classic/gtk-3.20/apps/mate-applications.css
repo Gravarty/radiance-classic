@@ -179,7 +179,9 @@ PanelApplet.wnck-applet .wnck-pager {
 .mate-panel-menu-bar #PanelApplet button.flat,
 .mate-panel-menu-bar #PanelApplet button.toggle,
 .mate-panel-menu-bar #PanelApplet button.flat.toggle {
-    background-image: none;
+    background-image: url("assets/radiance-panel-button-inactive.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     background-color: transparent;
     /* normal panel */
     color: @dark_fg_color;
@@ -188,9 +190,8 @@ PanelApplet.wnck-applet .wnck-pager {
     padding: 2px;
     border-width: 1px;
     border-style: solid;
-    border-color: transparent;
-    border-radius: 3px;
-    border-image: none;
+    border-image: url("assets/radiance-panel-button-inactive.png") 1 1 1 1 stretch;
+    border-radius: 0;
     text-shadow: none;
 }
 
