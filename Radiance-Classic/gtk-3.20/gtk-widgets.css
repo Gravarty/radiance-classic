@@ -2857,6 +2857,10 @@ tooltip.csd decoration,
     transition: 100ms ease-out;
 }
 
+.popup decoration {
+    box-shadow: none;
+}
+
 .ssd decoration {
     box-shadow: none;
 }
