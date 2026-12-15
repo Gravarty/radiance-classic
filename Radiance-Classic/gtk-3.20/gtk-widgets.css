@@ -4205,12 +4205,6 @@ menu menuitem label {
     min-height: 18px;
 }
 
-/* gnome-panel/mate-panel-Menues: das Original setzt gtk-icon-sizes "panel-menu=22" (10.10 gtkrc), jeder Eintrag
-   ist mit und ohne Symbol 28px hoch (22 + 2*3) */
-.mate-panel-menu-bar menubar menuitem menu menuitem {
-    min-height: 22px;
-}
-
 menu separator {
     min-height: 0;
     margin-top: 3px;
