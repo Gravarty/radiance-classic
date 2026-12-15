@@ -4437,6 +4437,16 @@ notebook.frame > stack {
     box-shadow: inset 1px 1px #ffffff, inset -1px -1px #eeeceb;
 }
 
+/* Pluma: Dokument-Notebook ohne .frame, in 10.10 mit Rahmen (Murrine Notebook-Rahmen) */
+.pluma-window notebook:not(.frame) > stack {
+    background-color: #f7f6f6;
+    border-style: solid;
+    padding: 1px;
+    border-width: 0 1px 1px 1px;
+    border-color: #b8b4b0;
+    box-shadow: inset 1px 1px #ffffff, inset -1px -1px #eeeceb;
+}
+
 /* GTK2: an der Reiterseite beginnt der Rahmen ohne Ecke (Reiter ganz links/oben) */
 notebook.frame > header.top + stack {
     border-top-left-radius: 0;
