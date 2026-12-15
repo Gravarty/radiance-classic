@@ -3715,26 +3715,30 @@ stack .inline-toolbar {
 /***********
  * tooltip *
  ***********/
+/* 10.10 (Murrine, style "tooltips" rgba=TRUE): flache Fuellung tooltip_bg_color mit TOOLTIP_OPACITY 0.90,
+   Rand schwarz, roundness 4, kein Verlauf, keine helle Kontur */
 tooltip {
-    background-image: -gtk-gradient (radial, center 0, 0, center 0, 0.8,
-                                     from (alpha (mix (@tooltip_bg_color, #ffffff, 0.2), 0.86)),
-                                     to (alpha (@tooltip_bg_color, 0.86)));
-    border-color: alpha (white, 0.2);
-    border-radius: 5px;
+    background-image: none;
+    border-color: @tooltip_bg_color;
+    border-radius: 4px;
     border-style: solid;
     border-width: 1px;
 }
 
 tooltip.csd:not(.unity-csd) decoration {
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 tooltip.background {
-    background-color: transparent;
+    background-color: alpha (@tooltip_bg_color, 0.9);
 }
 
+/* GTK2: Label 18px hoch, xthickness/ythickness 4 (gtkrc "tooltips"); GTK3 setzt 6px Innenrand um den Inhalt -> -2px */
 tooltip label {
     color: @tooltip_fg_color;
+    min-height: 18px;
+    margin-top: -2px;
+    margin-bottom: -2px;
 }
 
 /************
