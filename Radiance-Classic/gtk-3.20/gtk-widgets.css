@@ -1337,7 +1337,7 @@ menubar:backdrop,
     text-shadow: 0 1px #efebe7;
 }
 
-menubar menuitem:hover,
+menubar > menuitem:hover,
 .menubar.menuitem:hover,
 .menubar .menuitem:hover {
     background-color: #ece7e2;
