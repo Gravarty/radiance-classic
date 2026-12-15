@@ -39,7 +39,7 @@ assistant .sidebar {
  * button *
  **********/
 button {
-    padding: 5px 6px;
+    padding: 5px 5px;
 
     /* Murrine-Rendering (GTK2 Ambiance 10.10): Rahmen als border-image, Verlauf als Hintergrundbild (das border-image zeichnet die Mitte nicht) */
     background-image: -gtk-scaled(url("assets/button-bg.png"),
@@ -914,7 +914,7 @@ GdMainIconView.content-view {
 entry {
     background-image: none;
     background-color: @base_color;
-    padding: 4px 7px 5px 7px;
+    padding: 5px 4px 4px 4px;
 
     color: @text_color;
 
@@ -4664,7 +4664,7 @@ combobox box.horizontal.linked entry.combo + button.combo:focus {
 }
 
 spinbutton.horizontal button {
-    padding: 2px 6px 3px 6px;
+    padding: 2px 6px 2px 6px;
 }
 
 combobox box.horizontal.linked entry.combo {
@@ -4886,8 +4886,7 @@ combobox button.combo { padding-bottom: 4px; }
 .caja-pathbar button:not(.flat):not(.image-button):not(.titlebutton),
 .path-bar button:not(.flat):not(.image-button):not(.titlebutton) { padding-top: 5px; }
 
-radiobutton, checkbutton { padding-top: 2px; padding-bottom: 2px; }
-radiobutton { padding-top: 1px; }
+radiobutton, checkbutton { padding-top: 2px; padding-bottom: 1px; }
 
 statusbar { margin: 0 -10px 0 -10px; padding: 0; }
 statusbar label { margin-top: -3px; margin-bottom: -2px; }
@@ -4903,7 +4902,6 @@ checkbutton check + label, radiobutton radio + label {
     padding: 0 2px 1px 2px;
     margin: 0 -2px -1px -2px;
 }
-checkbutton label, checkbutton check + label { margin-bottom: 0; }
 radiobutton:focus label, checkbutton:focus label {
     background-color: #f1dbd1;
     border-color: #f0936c;
