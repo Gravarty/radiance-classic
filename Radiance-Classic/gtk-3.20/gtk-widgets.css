@@ -1360,8 +1360,8 @@ menubar > menuitem:hover,
     border-radius: 4px 4px 0 0;
 
     box-shadow: inset 0 1px #f6f3f1,
-                inset 1px 0 #f3f0ed,
-                inset -1px 0 #f3f0ed;
+                inset 1px 0 #f2eeeb,
+                inset -1px 0 #f2eeeb;
 
     color: @fg_color;
     text-shadow: 0 1px #efebe7;
