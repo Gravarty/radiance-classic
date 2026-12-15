@@ -1337,13 +1337,23 @@ menubar:backdrop,
     text-shadow: 0 1px #efebe7;
 }
 
+/* GTK2: Label 18px hoch, menubar_item ythickness 3 -> Eintrag 18 + 2*3 = 24, fuellt die Leiste.
+   Oben Rand 1 + Innenabstand 2, unten (kein Rand wegen Menue darunter) Innenabstand 3 */
+menubar > menuitem {
+    padding-bottom: 3px;
+}
+
+menubar > menuitem > label {
+    min-height: 18px;
+}
+
 menubar > menuitem:hover,
 .menubar.menuitem:hover,
 .menubar .menuitem:hover {
     background-color: #ece7e2;
     background-clip: border-box;
     background-image: none;
-    border-width: 1px;
+    border-width: 1px 1px 0 1px;
     border-style: solid;
     border-color: #c6bcb1 #c6bcb1 transparent #c6bcb1;
     border-image: none;
