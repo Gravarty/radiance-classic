@@ -1361,9 +1361,10 @@ menubar > menuitem:hover,
  * menuitem *
  ************/
 menuitem {
+    padding: 0px;
     background: transparent;
     border-radius: 0;
-    padding: 3px 4px 3px 4px;
+    padding: 2px 4px 2px 4px;
     border: 1px solid transparent;
 
     text-shadow: none;
@@ -4176,6 +4177,7 @@ menu {
 }
 
 menu menuitem {
+    padding-top: 3px;
     padding-bottom: 2px;
 }
 
