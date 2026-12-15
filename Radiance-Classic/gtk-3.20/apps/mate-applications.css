@@ -315,11 +315,6 @@ na-tray-applet {
     box-shadow: none;
 }
 
-/* Eintragsbreite 30px wie Ambiance 24.04 (gemessen: padding 3px 5px + 1px Rahmen) */
-#fast-user-switch-menubar menuitem {
-    padding: 3px 5px;
-}
-
 /* Classic icon style */
 .mate-panel-menu-bar {
     -PanelMenuBar-icon-visible: true;
