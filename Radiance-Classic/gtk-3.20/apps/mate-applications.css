@@ -191,45 +191,42 @@ PanelApplet.wnck-applet .wnck-pager {
     text-shadow: none;
 }
 
+/* pressed / active (Radiance 11.04: panel-button-active.png, GTK2 border 4) */
 .mate-panel-menu-bar #PanelApplet button:hover:active,
 .mate-panel-menu-bar #PanelApplet button.flat:hover:active,
 .mate-panel-menu-bar #PanelApplet button.toggle:hover:active,
-.mate-panel-menu-bar #PanelApplet button.flat.toggle:hover:active
-.mate-panel-menu-bar #PanelApplet button.flat:backdrop,
-.mate-panel-menu-bar #PanelApplet button:backdrop {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@dark_bg_color, 0.7)),
-                                     to (shade (@dark_bg_color, 0.8)));
-    border-color: shade (@dark_bg_color, 0.7);
-    border-radius: 3px;
-    border-image: none;
-    color: @dark_fg_color;
-}
-
-.mate-panel-menu-bar #PanelApplet button:hover,
-.mate-panel-menu-bar #PanelApplet button.flat:hover,
-.mate-panel-menu-bar #PanelApplet button.toggle:hover,
-.mate-panel-menu-bar #PanelApplet button.flat.toggle:hover {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@dark_bg_color, 1.3)),
-                                     to (shade (@dark_bg_color, 1.1)));
-    border-color: alpha (shade (@dark_bg_color, 0.9), 0.6);
-    border-left-color: alpha (shade (@dark_bg_color, 1.2), 0.8);
-    border-radius: 3px;
-    border-image: none;
-    color: @dark_fg_color;
-}
-
+.mate-panel-menu-bar #PanelApplet button.flat.toggle:hover:active,
 .mate-panel-menu-bar #PanelApplet button:checked,
 .mate-panel-menu-bar #PanelApplet button.flat:checked,
 .mate-panel-menu-bar #PanelApplet button.toggle:checked,
 .mate-panel-menu-bar #PanelApplet button.flat.toggle:checked {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@dark_bg_color, 0.6)),
-                                     to (shade (@dark_bg_color, 0.7)));
+    background-image: url("assets/radiance-panel-button-active.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border-width: 4px;
+    border-style: solid;
+    border-image: url("assets/radiance-panel-button-active.png") 4 4 4 4 stretch;
+    border-radius: 0;
+    padding: 0;
     color: @dark_fg_color;
-    border-radius: 3px;
-    border-image: none;
+}
+
+/* hover (Radiance 11.04: panel-button-hover.png, GTK2 border 1) */
+.mate-panel-menu-bar #PanelApplet button:hover,
+.mate-panel-menu-bar #PanelApplet button.flat:hover,
+.mate-panel-menu-bar #PanelApplet button.toggle:hover,
+.mate-panel-menu-bar #PanelApplet button.flat.toggle:hover {
+    background-image: url("assets/radiance-panel-button-hover.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    border-width: 1px;
+    border-style: solid;
+    border-image: url("assets/radiance-panel-button-hover.png") 1 1 1 1 stretch;
+    border-radius: 0;
+    padding: 2px;
+    color: @dark_fg_color;
 }
 
 na-tray-applet {
