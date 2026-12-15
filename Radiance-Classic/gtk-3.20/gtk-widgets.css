@@ -2831,7 +2831,8 @@ switch:backdrop slider {
 /************
  * textview *
  ************/
-textview {
+textview,
+textview text {
     background-color: @base_color;
 }
 
