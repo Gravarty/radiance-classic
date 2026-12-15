@@ -1423,6 +1423,12 @@ menuitem *:disabled {
     text-shadow: none;
 }
 
+/* Ayatana-Sound: Player-Eintrag (Grid direkt im Menuitem) ist in 10.10 (indicator-sound 0.5.0.1, GtkStyle fg[NORMAL]) nicht ausgegraut */
+menuitem:disabled > grid label {
+    color: @fg_color;
+    text-shadow: none;
+}
+
 menuitem calendar,
 menuitem calendar .button,
 menuitem calendar .header,
