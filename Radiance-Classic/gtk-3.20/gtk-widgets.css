@@ -1677,8 +1677,18 @@ paned separator {
     background-image: none;
     border-style: none;
     border-width: 0;
-    min-width: 3px;
-    min-height: 3px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+paned.horizontal > separator {
+    min-width: 6px;
+    background-image: url("assets/pane-handle-v.png");
+}
+
+paned.vertical > separator {
+    min-height: 6px;
+    background-image: url("assets/pane-handle-h.png");
 }
 
 /************
