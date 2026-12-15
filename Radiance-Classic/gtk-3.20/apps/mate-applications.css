@@ -370,7 +370,7 @@ window.background.mate-terminal vte-terminal {
 }
 
 /* pluma line numbers */
-.pluma-window textview {
+.pluma-window textview border {
     background-color: shade (@bg_color, 0.95);
 }
 
