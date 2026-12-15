@@ -1474,8 +1474,9 @@ menuitem > label accelerator:disabled {
     text-shadow: none;
 }
 
+/* GtkMenuItem::toggle-spacing = 5 (gtkmenuitem.c, in der gtkrc nicht ueberschrieben) */
 menuitem > box > image + label {
-    padding-left: 6px;
+    padding-left: 5px;
 }
 
 /************
@@ -4245,6 +4246,7 @@ menu menuitem arrow.right {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104.png"),url("assets/menu-arrow-1104@2.png"));
     min-width: 3px;
     min-height: 7px;
+    /* gtkmenuitem.c: Platz fuer den Pfeil = Texthoehe (18 bei Ubuntu 11) + arrow-spacing 10, Pfeil 3px vom Rand */
     margin-left: 22px;
     margin-right: 3px;
 }
