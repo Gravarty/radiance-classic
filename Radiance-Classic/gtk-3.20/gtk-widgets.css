@@ -2758,74 +2758,73 @@ statusbar {
 /**********
  * switch *
  **********/
+/* GtkSwitch wird als normale Checkbox gezeichnet (Assets der check-Elemente), der Schieber ist ausgeblendet */
 switch {
+    min-width: 18px;
+    min-height: 18px;
     padding: 0;
-    border-style: solid;
-    border-width: 1px;
-    border-radius: 8px;
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (#cecece),
-                                     to (#e8e8e8));
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    text-shadow: none;
+    background-image: -gtk-scaled(url("assets/check-unselected.png"),
+                                    url("assets/check-unselected@2.png"));
+}
 
-    color: @fg_color;
-    text-shadow: 0 1px alpha (shade (@bg_color, 1.25), 0.5);
+switch:hover {
+    background-image: -gtk-scaled(url("assets/check-unselected-hover.png"),
+                                    url("assets/check-unselected-hover@2.png"));
 }
 
 switch:checked {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@selected_bg_color, 0.93)),
-                                     to (shade (@selected_bg_color, 0.99)));
-
-    color: @selected_fg_color;
-    text-shadow: 0 1px shade (@selected_bg_color, 0.7);
+    background-image: -gtk-scaled(url("assets/check-selected.png"),
+                                    url("assets/check-selected@2.png"));
 }
 
-switch:focus {
-    outline: 2px solid @focus_color;
-    outline-offset: -2px;
-    -gtk-outline-radius: 6px;
-}
-
-switch:backdrop,
-switch:disabled {
-    color: shade (@bg_color, 0.6);
-    text-shadow: 0 1px alpha (shade (@bg_color, 1.25), 0.5);
+switch:checked:hover {
+    background-image: -gtk-scaled(url("assets/check-selected-hover.png"),
+                                    url("assets/check-selected-hover@2.png"));
 }
 
 switch:disabled {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 0.93)),
-                                     to (shade (@bg_color, 0.99)));
+    background-image: -gtk-scaled(url("assets/check-unselected-disabled.png"),
+                                    url("assets/check-unselected-disabled@2.png"));
 }
 
-switch:backdrop,
-switch:disabled:backdrop {
-    background-image: none;
-    background-color: shade (@bg_color, 0.95);
+switch:checked:disabled {
+    background-image: -gtk-scaled(url("assets/check-selected-disabled.png"),
+                                    url("assets/check-selected-disabled@2.png"));
+}
+
+switch:backdrop {
+    background-image: -gtk-scaled(url("assets/backdrop-check-unselected.png"),
+                                    url("assets/backdrop-check-unselected@2.png"));
+}
+
+switch:checked:backdrop {
+    background-image: -gtk-scaled(url("assets/backdrop-check-selected.png"),
+                                    url("assets/backdrop-check-selected@2.png"));
+}
+
+switch,
+switch image,
+switch:disabled image,
+switch:backdrop image,
+switch:disabled:backdrop image {
+    color: transparent; /* blendet die Symbole I/O im Schalter aus */
 }
 
 switch slider {
-    padding: 1px;
-    border-radius: 6px;
-    border-left-width: 1px;
-    border-right-width: 1px;
-    border-style: solid;
-
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@button_bg_color, 1.08)),
-                                     color-stop (0.5, @button_bg_color),
-                                     to (shade (@button_bg_color, 0.94)));
-
-    color: @fg_color;
-    text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
-}
-
-switch:backdrop slider {
-    background-image: none;
-    background-color: @bg_color;
-
-    color: @backdrop_fg_color;
-    text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.2);
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
 }
 
 /************
