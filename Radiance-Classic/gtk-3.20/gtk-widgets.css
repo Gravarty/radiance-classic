@@ -4289,9 +4289,15 @@ menu menuitem:hover arrow.right {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104-hover.png"),url("assets/menu-arrow-1104-hover@2.png"));
 }
 
-menu menuitem:disabled,
+/* Ausgegraut werden die Inhalte des Eintrags; das Menuitem selbst behaelt die Menuefarbe
+   (der Ayatana-Player zeichnet sein Dreieck in der Farbe des Eintrags) */
 menu menuitem:disabled * {
     color: #ada9a5;
+    text-shadow: none;
+}
+
+menu menuitem:disabled {
+    color: @fg_color;
     text-shadow: none;
 }
 
