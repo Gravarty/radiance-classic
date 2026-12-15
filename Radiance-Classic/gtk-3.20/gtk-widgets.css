@@ -4667,7 +4667,8 @@ combobox box.horizontal.linked entry.combo + button.combo:focus {
     margin: 0;
 }
 
-spinbutton.horizontal button {
+spinbutton.horizontal button,
+spinbutton.horizontal button:not(.flat):not(.image-button):not(.titlebutton):not(.combo) {
     padding: 2px 6px 2px 6px;
 }
 
