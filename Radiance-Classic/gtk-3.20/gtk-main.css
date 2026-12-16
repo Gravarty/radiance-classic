@@ -50,10 +50,6 @@
 @define-color panel_lighter_color shade (@dark_bg_color, 1.4);
 @define-color panel_darker_color shade (@dark_bg_color, 0.96);
 @define-color maximized_header_color shade (@dark_bg_color, 1.1);
-@define-color places_sidebar_bg shade (@dark_bg_color, 1.1);
-@define-color places_sidebar_backdrop_bg @wm_bg_b;
-@define-color places_sidebar_fg_color @fg_color;
-@define-color places_sidebar_selected_bg_color @selected_bg_color;
 
 @define-color suggested_action_bg @success_bg_color;
 
