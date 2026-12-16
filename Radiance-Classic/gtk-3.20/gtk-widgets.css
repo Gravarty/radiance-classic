@@ -1152,106 +1152,52 @@ button.circular {
 /***********
  * infobar *
  ***********/
- infobar,
+/* Farben und Aufbau wie von GTK 10.10 selbst gezeichnet (GtkInfoBar, in beiden Themes gleich): 1px Rahmen, 1px Lichtkante, senkrechter Verlauf */
+
+infobar,
  infobar.info,
 .info {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@info_bg_color, 1.04)),
-                                     to (shade (@info_bg_color, 0.96)));
+    background-image: linear-gradient(to bottom, #ffffd2, #fcfcac);
     border-style: solid;
     border-width: 1px;
-
+    border-color: #e9e969;
     color: @info_fg_color;
-
-    border-color: shade (@info_bg_color, 0.8);
-    border-bottom-color: shade (@info_bg_color, 0.75);
-
-    box-shadow: inset 1px 0 shade (@info_bg_color, 1.08),
-                inset -1px 0 shade (@info_bg_color, 1.08),
-                inset 0 1px shade (@info_bg_color, 1.1),
-                inset 0 -1px shade (@info_bg_color, 1.04);
-}
-
-infobar:backdrop,
-infobar.info:backdrop,
-.info:backdrop {
-    background-image: none;
-    background-color: mix (@info_bg_color, @bg_color, 0.5);
+    box-shadow: inset 1px 0 #ffffdd, inset -1px 0 #ffffdd, inset 0 1px #ffffe9, inset 0 -1px #fefec9;
 }
 
 infobar.warning,
 .warning {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@warning_bg_color, 1.04)),
-                                     to (shade (@warning_bg_color, 0.96)));
+    background-image: linear-gradient(to bottom, #ffb548, #f6a834);
     border-style: solid;
     border-width: 1px;
-
+    border-color: #ce8720;
     color: @warning_fg_color;
-
-    border-color: shade (@warning_bg_color, 0.8);
-    border-bottom-color: shade (@warning_bg_color, 0.75);
-
-    box-shadow: inset 1px 0 shade (@warning_bg_color, 1.08),
-                inset -1px 0 shade (@warning_bg_color, 1.08),
-                inset 0 1px shade (@warning_bg_color, 1.1),
-                inset 0 -1px shade (@warning_bg_color, 1.04);
-}
-
-infobar.warning:backdrop,
-.warning:backdrop {
-    background-image: none;
-    background-color: mix (@info_bg_color, @warning_bg_color, 0.5);
+    box-shadow: inset 1px 0 #fdb853, inset -1px 0 #fdb853, inset 0 1px #ffbf62, inset 0 -1px #fbb146;
 }
 
 infobar.question,
 .question {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@question_bg_color, 1.04)),
-                                     to (shade (@question_bg_color, 0.96)));
+    background-image: linear-gradient(to bottom, #96b8dc, #81a7d0);
     border-style: solid;
     border-width: 1px;
-
+    border-color: #5a85b2;
     color: @question_fg_color;
-
-    border-color: shade (@question_bg_color, 0.8);
-    border-bottom-color: shade (@question_bg_color, 0.75);
-
-    box-shadow: inset 1px 0 shade (@question_bg_color, 1.08),
-                inset -1px 0 shade (@question_bg_color, 1.08),
-                inset 0 1px shade (@question_bg_color, 1.1),
-                inset 0 -1px shade (@question_bg_color, 1.04);
-}
-
-infobar.question:backdrop,
-.question:backdrop {
-    background-image: none;
-    background-color: mix (@question_bg_color, @bg_color, 0.5);
+    box-shadow: inset 1px 0 #9dbcdf, inset -1px 0 #9dbcdf, inset 0 1px #abc7e5, inset 0 -1px #91b3d9;
 }
 
 infobar.error,
 .error {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 1.04)),
-                                     to (shade (@error_bg_color, 0.96)));
+    background-image: linear-gradient(to bottom, #f44141, #ea3030);
     border-style: solid;
     border-width: 1px;
-
+    border-color: #b92727;
     color: @error_fg_color;
-
-    border-color: shade (@error_bg_color, 0.8);
-    border-bottom-color: shade (@error_bg_color, 0.75);
-
-    box-shadow: inset 1px 0 shade (@error_bg_color, 1.08),
-                inset -1px 0 shade (@error_bg_color, 1.08),
-                inset 0 1px shade (@error_bg_color, 1.1),
-                inset 0 -1px shade (@error_bg_color, 1.04);
+    box-shadow: inset 1px 0 #f64646, inset -1px 0 #f64646, inset 0 1px #fa5353, inset 0 -1px #f13c3c;
 }
 
-infobar.error:backdrop,
-.error:backdrop {
-    background-image: none;
-    background-color: mix (@error_bg_color, @bg_color, 0.5);
+/* GTK3 setzt den Inhalt 2px tiefer als GTK2: Hoehe 40px wie in 10.10 */
+infobar > revealer > box {
+    margin: -2px 0;
 }
 
 /********
