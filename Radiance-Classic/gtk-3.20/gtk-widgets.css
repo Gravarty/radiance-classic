@@ -3195,6 +3195,8 @@ headerbar button:disabled {
 headerbar button:not(.titlebutton),
 headerbar button:not(.titlebutton):disabled {
     padding: 5px 6px;
+    background-clip: padding-box;
+    border-radius: 4px;
 }
 
 /* GTK 3.24 Adwaita: same vertical margin for entries and buttons in a header bar */
@@ -3332,6 +3334,12 @@ headerbar button:checked:disabled {
 
 /* Farbige Tasten der Kopfleiste: Fuellung wie der Toolbar-Button, getoent mit der gcalctool-Palette
  * (Gruen #00FF00 Staerke 2 = suggested-action, Rot #FF0000 Staerke 1 = destructive-action) */
+headerbar button.suggested-action:not(:disabled),
+headerbar button.destructive-action:not(:disabled) {
+    background-clip: padding-box;
+    border-radius: 4px;
+}
+
 headerbar button.suggested-action:not(:disabled) {
     border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
                                      url("assets/radiance-button-toolbar@2.png"));
