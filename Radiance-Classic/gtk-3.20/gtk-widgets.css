@@ -4442,10 +4442,14 @@ scrolledwindow.frame {
     border-color: #c4c1bd;
 }
 
-/* 11.04 GtkFrame: geaetzte Linie (dunkel + helle Linie um 1px versetzt) */
+/* GtkFrame (GTK2: GTK_SHADOW_ETCHED_IN, 2px): Bitmap aus dem 10.10-Murrine-Rendering, dunkle Linie aussen oben/links, innen unten/rechts */
 frame > border {
-    border-color: #dad7d5;
-    box-shadow: 1px 1px 0 #fbfbfb;
+    border-radius: 0;
+    border-width: 2px;
+    border-style: solid;
+    border-color: transparent;
+    border-image: url("assets/frame-etched.png") 2 2 2 2;
+    box-shadow: none;
 }
 
 /* 11.04 Notebook: Seitenflaeche heller mit Rahmen #b8b4b0 und Innenkanten, aktiver Reiter */
@@ -5096,6 +5100,6 @@ treeview.view radio.cell:checked:selected:focus {
 }
 
 scale.horizontal value { margin-bottom: 13px; }
-frame > border { padding: 1px 0 3px 0; }
 checkbutton check:only-child, radiobutton radio:only-child { margin-bottom: 1px; }
-frame > label { margin-bottom: -1px; }
+frame > label { min-height: 18px; }
+frame > label:not(:last-child) { margin-bottom: -2px; }

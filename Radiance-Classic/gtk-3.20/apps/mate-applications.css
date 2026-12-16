@@ -790,3 +790,9 @@ matekbd-keyboard-drawing:selected {
     border-radius: 0px;
 }
 
+
+/* Zusatzleiste (Papierkorb, Archiv ...): Nautilus 10.10 faerbt sie ueber den gtkrc mit mix (0.60, shade (1.05, bg_color), selected_bg_color);
+ * Caja setzt dort #a7c6e1 nur an das Fenster-Element, das die Leiste nicht erreicht */
+#caja-extra-view-widget {
+    background-color: mix (shade (@bg_color, 1.05), @selected_bg_color, 0.4);
+}
