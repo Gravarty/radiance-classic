@@ -570,6 +570,31 @@ calendar:backdrop {
 calendar {
     background-color: white;
     border: 1px solid @borders;
+    padding: 2px;
+}
+
+/* GTK2-Kalender (10.10): Kopf in Fensterfarbe, Wochentage in Auswahlfarbe, Folgemonat hell.
+   Die Pfeile bleiben Chevrons (GTK3 zeichnet sie selbst, links/rechts nicht unterscheidbar) */
+calendar.header {
+    background-color: @bg_color;
+    color: #4c4c4c;
+}
+
+calendar.highlight {
+    background-color: #f07746;
+    color: #ffffff;
+}
+
+calendar.button {
+    background-color: transparent;
+    background-image: none;
+    border-width: 0;
+    box-shadow: none;
+    color: #6d6d6d;
+}
+
+calendar:indeterminate {
+    color: #d6d4d2;
 }
 
 /****************
