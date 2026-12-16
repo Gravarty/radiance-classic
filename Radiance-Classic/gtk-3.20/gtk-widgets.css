@@ -4247,17 +4247,17 @@ toolbar separator {
     background-image: none;
 }
 
-/* 11.04 Spaltenkopf (Murrine): 26px, dunkle Linie rechts + helle Linie links der naechsten Spalte */
+/* Spaltenkopf (Murrine, 10.10 gerendert): 26px, helle Linie oben und links, dunkle Linie rechts, Verlauf 250 -> 234 */
 treeview.view header button,
 treeview.view header button:last-child {
-    padding: 4px 6px;
+    padding: 3px 6px 2px 3px;
     min-height: 0;
     border-image: none;
     border-style: solid;
     border-width: 0 1px 1px 0;
     border-color: transparent #d2cfcc #bebab6 transparent;
-    background-image: linear-gradient(to bottom, #fdfdfd, #eae8e7);
-    box-shadow: inset 1px 0 #f9f8f8, inset 0 -1px #f4f4f3;
+    background-image: linear-gradient(to bottom, #fbfbfa, #e9e7e6);
+    box-shadow: inset 1px 0 #faf9f8, inset 0 1px #fdfdfd, inset 0 -1px #f4f4f3;
 }
 
 treeview.view header button:hover {
