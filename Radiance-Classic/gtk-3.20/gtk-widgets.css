@@ -3330,210 +3330,56 @@ headerbar button:checked:disabled {
                                      url("assets/radiance-button-toolbar@2.png"));
 }
 
-/* Suggested action */
-headerbar button.suggested-action:not(:disabled) * {
-   color: @fg_color;
-   text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
-}
-
+/* Farbige Tasten der Kopfleiste: Fuellung wie der Toolbar-Button, getoent mit der gcalctool-Palette
+ * (Gruen #00FF00 Staerke 2 = suggested-action, Rot #FF0000 Staerke 1 = destructive-action) */
 headerbar button.suggested-action:not(:disabled) {
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
+                                     url("assets/radiance-button-toolbar@2.png"));
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 1.10)),
-                                     to (shade (@suggested_action_bg, 0.90)));
-    border-radius: 12px;
+                                     from (mix (shade (@dark_bg_color, 1.10), #00ff00, 0.2)),
+                                     to (mix (shade (@dark_bg_color, 1.00), #00ff00, 0.2)));
 }
 
-.maximized headerbar button.suggested-action:not(:disabled),
-.maximized .titlebar:not(headerbar) button.suggested-action:not(:disabled) {
+headerbar button.suggested-action:hover:not(:disabled) {
+    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
+                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.90)),
-                                     to (shade (@suggested_action_bg, 1.10)));
+                                     from (mix (shade (@dark_bg_color, 1.20), #00ff00, 0.2)),
+                                     to (mix (shade (@dark_bg_color, 1.10), #00ff00, 0.2)));
 }
 
-headerbar button.suggested-action:hover {
+headerbar button.suggested-action:active:not(:disabled),
+headerbar button.suggested-action:checked:not(:disabled) {
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active.png"),
+                                     url("assets/radiance-button-toolbar-active@2.png"));
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.98)),
-                                     to (shade (@suggested_action_bg, 0.79)));
-}
-
-.maximized headerbar button.suggested-action:hover,
-.maximized .titlebar:not(headerbar) button.suggested-action:hover {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.75)),
-                                     to (shade (@suggested_action_bg, 0.93)));
-}
-
-headerbar button.suggested-action:backdrop:not(:disabled) * {
-    color: shade (white, 0.65);
-}
-
-headerbar button.suggested-action:backdrop:not(:disabled) {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.65)),
-                                     to (shade (@suggested_action_bg, 0.65)));
-}
-
-.maximized headerbar button.suggested-action:backdrop:not(:disabled),
-.maximized .titlebar:not(headerbar) button.suggested-action:backdrop:not(:disabled) {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.65)),
-                                     to (shade (@suggested_action_bg, 0.65)));
-}
-
-headerbar button.suggested-action:hover:backdrop {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.77)),
-                                     to (shade (@suggested_action_bg, 0.75)));
-}
-
-.maximized headerbar button.suggested-action:hover:backdrop,
-.maximized .titlebar:not(headerbar) button.suggested-action:hover:backdrop {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.75)),
-                                     to (shade (@suggested_action_bg, 0.77)));
-}
-
-headerbar button.suggested-action:hover:backdrop * {
-    color: shade (white, 0.67);
-}
-
-headerbar button.suggested-action:active {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.80)),
-                                     to (shade (@suggested_action_bg, 0.65)));
-}
-
-.maximized headerbar button.suggested-action:active,
-.maximized .titlebar:not(headerbar) button.suggested-action:active {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@suggested_action_bg, 0.65)),
-                                     to (shade (@suggested_action_bg, 0.80)));
-}
-
-headerbar button.suggested-action:disabled * {
-    text-shadow: none;
-}
-
-headerbar .linked button.suggested-action {
-    box-shadow: inset 1px 0 @suggested_action_bg,
-                inset -1px 0 shade (@suggested_action_bg, 0.65);
-}
-
-headerbar .linked button.suggested-action:first-child {
-    box-shadow: inset -1px 0 shade (@suggested_action_bg, 0.65);
-}
-
-headerbar .linked button.suggested-action:last-child {
-    box-shadow: inset 1px 0 @suggested_action_bg;
-}
-
-headerbar .linked button.suggested-action:backdrop {
-    box-shadow: inset 1px 0 shade (@suggested_action_bg, 0.65),
-                inset -1px 0 shade (@suggested_action_bg, 0.65);
-}
-
-/* destructive action */
-headerbar button.destructive-action:not(:disabled) * {
-   color: @fg_color;
-   text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
+                                     from (mix (shade (@dark_bg_color, 0.94), #00ff00, 0.2)),
+                                     to (mix (shade (@dark_bg_color, 1.02), #00ff00, 0.2)));
 }
 
 headerbar button.destructive-action:not(:disabled) {
-    background-color: transparent;
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
+                                     url("assets/radiance-button-toolbar@2.png"));
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 1.10)),
-                                     to (shade (@error_bg_color, 0.90)));
-    border-radius: 12px;
+                                     from (mix (shade (@dark_bg_color, 1.10), #ff0000, 0.1)),
+                                     to (mix (shade (@dark_bg_color, 1.00), #ff0000, 0.1)));
 }
 
-.maximized headerbar button.destructive-action:not(:disabled),
-.maximized .titlebar:not(headerbar) button.destructive-action:not(:disabled) {
+headerbar button.destructive-action:hover:not(:disabled) {
+    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
+                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.90)),
-                                     to (shade (@error_bg_color, 1.10)));
+                                     from (mix (shade (@dark_bg_color, 1.20), #ff0000, 0.1)),
+                                     to (mix (shade (@dark_bg_color, 1.10), #ff0000, 0.1)));
 }
 
-headerbar button.destructive-action:hover {
+headerbar button.destructive-action:active:not(:disabled),
+headerbar button.destructive-action:checked:not(:disabled) {
+    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active.png"),
+                                     url("assets/radiance-button-toolbar-active@2.png"));
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.93)),
-                                     to (shade (@error_bg_color, 0.75)));
-}
-
-.maximized headerbar button.destructive-action:hover,
-.maximized .titlebar:not(headerbar) button.destructive-action:hover {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.75)),
-                                     to (shade (@error_bg_color, 0.93)));
-}
-
-headerbar button.destructive-action:backdrop:not(:disabled) * {
-    color: shade (white, 0.65);
-}
-
-headerbar button.destructive-action:backdrop:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.65)),
-                                     to (shade (@error_bg_color, 0.65)));
-}
-
-.maximized headerbar button.destructive-action:backdrop:not(:disabled),
-.maximized .titlebar:not(headerbar) button.destructive-action:backdrop:not(:disabled) {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.65)),
-                                     to (shade (@error_bg_color, 0.65)));
-}
-
-headerbar button.destructive-action:hover:backdrop {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.77)),
-                                     to (shade (@error_bg_color, 0.75)));
-}
-
-.maximized headerbar button.destructive-action:hover:backdrop,
-.maximized .titlebar:not(headerbar) button.destructive-action:hover:backdrop {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.75)),
-                                     to (shade (@error_bg_color, 0.77)));
-}
-
-headerbar button.destructive-action:hover:backdrop * {
-    color: shade (white, 0.67);
-}
-
-headerbar button.destructive-action:active {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.80)),
-                                     to (shade (@error_bg_color, 0.65)));
-}
-
-.maximized headerbar button.destructive-action:active,
-.maximized .titlebar:not(headerbar) button.destructive-action:active {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@error_bg_color, 0.65)),
-                                     to (shade (@error_bg_color, 0.80)));
-}
-
-headerbar button.destructive-action:disabled * {
-    text-shadow: none;
-}
-
-headerbar .linked button.destructive-action {
-    box-shadow: inset 1px 0 @error_bg_color,
-                inset -1px 0 shade (@error_bg_color, 0.65);
-}
-
-headerbar .linked button.destructive-action:first-child {
-    box-shadow: inset -1px 0 shade (@error_bg_color, 0.65);
-}
-
-headerbar .linked button.destructive-action:last-child {
-    box-shadow: inset 1px 0 @error_bg_color;
-}
-
-headerbar .linked button.destructive-action:backdrop {
-    box-shadow: inset 1px 0 shade (@error_bg_color, 0.65),
-                inset -1px 0 shade (@error_bg_color, 0.65);
+                                     from (mix (shade (@dark_bg_color, 0.94), #ff0000, 0.1)),
+                                     to (mix (shade (@dark_bg_color, 1.02), #ff0000, 0.1)));
 }
 
 headerbar separator,
