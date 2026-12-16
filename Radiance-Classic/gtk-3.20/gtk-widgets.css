@@ -1292,8 +1292,11 @@ menubar:backdrop,
 
 /* GTK2: Label 18px hoch, menubar_item ythickness 3 -> Eintrag 18 + 2*3 = 24, fuellt die Leiste.
    Oben Rand 1 + Innenabstand 2, unten (kein Rand wegen Menue darunter) Innenabstand 3 */
+/* GTK2 10.10: Eintrag 8px links/rechts vom Text (xthickness 2 + horizontal-padding 3 + Rand), gemessen */
 menubar > menuitem {
     padding-bottom: 3px;
+    padding-left: 7px;
+    padding-right: 7px;
 }
 
 menubar > menuitem > label {
