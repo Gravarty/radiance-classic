@@ -2903,41 +2903,42 @@ tooltip decoration {
     border-color: @dark_bg_color
 }
 
+/* Titelleiste wie Metacity-Theme Radiance 10.10: Verlauf (Anfang, Mitte, Ende), Umriss, helle Linie unter dem Rand, dunklere Linie unten */
 .titlebar:not(headerbar),
 headerbar,
 UnityDecoration .top {
     min-height: 26px;
-    border: 1px solid rgba (85, 40, 0, 0.04); /* @wm_bg_b - @wm_bg_a */
+    border: 1px solid shade (#dfd7cf, 0.8);
+    border-bottom-color: shade (#dfd7cf, 0.96);
     padding: 1px 6px 1px 6px;
 
-    box-shadow: inset 0 0 transparent, inset 0 0 transparent,
-                inset 0 1px shade (#edebe6, 1.065), inset 0 0 transparent;
+    box-shadow: inset 0 1px shade (#f5f4f1, 1.1);
 
     background-color: transparent;
     background-clip: border-box;
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (@wm_bg_a), to (@wm_bg_b));
+                                     from (#f5f4f1),
+                                     color-stop (0.5, #dfd7cf),
+                                     to (#dfd7cf));
 
-    color: @wm_title;
-    text-shadow: 1px 0 shade (@dark_bg_color, 1.06), -1px 0 shade (@dark_bg_color, 1.06),
-                 0 1px shade (@dark_bg_color, 1.06), 0 -1px shade (@dark_bg_color, 1.06);
+    color: shade (#dfd7cf, 0.4);
+    text-shadow: 1px 0 shade (#dfd7cf, 1.06), -1px 0 shade (#dfd7cf, 1.06), 0 1px shade (#dfd7cf, 1.06), 0 -1px shade (#dfd7cf, 1.06);
 }
 
 .titlebar:not(headerbar):backdrop,
 headerbar:backdrop,
 UnityDecoration .top:backdrop {
-    border: 1px solid rgba (110, 27, 0, 0.04); /* shade @dark_bg_color - shade (#edebe6, 0.96) */
+    border-color: shade (#dfd7cf, 0.8);
+    border-bottom-color: shade (#dfd7cf, 0.96);
     background-color: transparent;
     background-clip: border-box;
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (#edebe6, 0.96)),
-                                     to (@dark_bg_color));
-    box-shadow: inset 0 0 transparent, inset 0 0 transparent,
-                inset 0 1px shade (#edebe6, 0.97), inset 0 0 transparent;
-
-    color: @wm_unfocused_title;
-    text-shadow: 1px 0 1px shade (@dark_bg_color, 1.08), -1px 0 1px shade (@dark_bg_color, 1.08),
-                 0 1px 1px shade (@dark_bg_color, 1.08), 0 -1px 1px shade (@dark_bg_color, 1.08);
+                                     from (#EDE7E1),
+                                     color-stop (0.5, #dfd7cf),
+                                     to (#dfd7cf));
+    box-shadow: inset 0 1px shade (#EDE7E1, 1.05);
+    color: #A39E9A;
+    text-shadow: 0 1px shade (#dfd7cf, 1.08);
 }
 
 UnityDecoration .top,
@@ -2962,11 +2963,19 @@ window.csd:not(.tiled):not(.maximized):not(.fullscreen):not(.solid-csd) stack he
 }
 
 .maximized .titlebar,
-.tiled .titlebar {
+.tiled .titlebar,
+.fullscreen .titlebar {
     border-radius: 0;
     border-image: none;
     border: none;
-    box-shadow: none;
+    border-top: 1px solid shade (#dfd7cf, 0.8);
+    box-shadow: inset 0 1px shade (#f5f4f1, 1.1), inset 0 -1px shade (#dfd7cf, 0.96);
+}
+
+.maximized .titlebar:backdrop,
+.tiled .titlebar:backdrop,
+.fullscreen .titlebar:backdrop {
+    box-shadow: inset 0 1px shade (#EDE7E1, 1.05), inset 0 -1px shade (#dfd7cf, 0.96);
 }
 
 .background.maximized headerbar:not(.toolbar-mode) {
@@ -3132,8 +3141,6 @@ window.csd > .titlebar:not(headerbar) {
     color: @backdrop_fg_color;
 }
 
-.maximized .titlebar:not(headerbar),
-.maximized headerbar,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
 :not(.titlebar):not(stack) > headerbar:not(.titlebar),
 .titlebar.toolbar-mode {
@@ -3161,8 +3168,6 @@ window.csd > .titlebar:not(headerbar) {
                                      to (@maximized_header_color));
 }
 
-.maximized .titlebar:not(headerbar):backdrop,
-.maximized headerbar:backdrop,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
 :not(.titlebar):not(stack) > headerbar:not(.titlebar):backdrop,
 .titlebar.toolbar-mode:backdrop {
