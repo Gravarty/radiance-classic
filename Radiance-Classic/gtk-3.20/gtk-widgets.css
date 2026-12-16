@@ -3004,107 +3004,127 @@ window.csd > .titlebar:not(headerbar) {
     opacity: 0.5;
 }
 
+/* Fensterknoepfe der Kopfleiste: Bilder des Metacity-Themes 10.10 (Symbol im Bild, Symbol aus dem Icon-Theme ausgeblendet) */
 .titlebar button.titlebutton {
     background-clip: padding-box;
-    color: #8b8379;
-    -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.5);
     box-shadow: none;
     border: none;
-    padding-left: 0;
-    padding-right: 0;
-    margin: 0;
-
-    min-width: 20px;
-    min-height: 20px;
-    background-size: 20px 20px;
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton.png"),
-                                  url("assets/radiance-windowbutton@2.png"),
-                                  url("assets/radiance-windowbutton@3.png"),
-                                  url("assets/radiance-windowbutton@4.png"));
+    padding: 0;
+    margin: 0 -3px;
+    min-width: 19px;
+    min-height: 19px;
+    background-color: transparent;
+    background-size: 19px 19px;
     background-repeat: no-repeat;
     background-position: center;
 }
 
-/* Add some vertical padding to make the buttons easier to click */
-.ssd .titlebar button.titlebutton {
-    padding-top: 3px;
-    padding-bottom: 3px;
-}
-
-/* keep buttons closer */
-.titlebar button.titlebutton {
-    margin-left: -3px;
-    margin-right: -3px;
+.titlebar button.titlebutton image {
+    opacity: 0;
 }
 
 .titlebar button.titlebutton:first-child {
-    margin-left: inherit;
+    margin-left: 0;
 }
 
 .titlebar button.titlebutton:last-child {
-    margin-right: inherit;
+    margin-right: 0;
 }
 
-.titlebar button.titlebutton.close {
-    color: #7f4025;
-    -gtk-icon-shadow: 0 1px rgba(255, 255, 255, 0.25);
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-close.png"),
-                                  url("assets/radiance-windowbutton-close@2.png"),
-                                  url("assets/radiance-windowbutton-close@3.png"),
-                                  url("assets/radiance-windowbutton-close@4.png"));
+.titlebar button.titlebutton.close:not(:hover):not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-close_focused_normal.png"), url("assets/titlebtn-close_focused_normal.png"));
 }
 
-.titlebar button.titlebutton.close:hover {
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-close-hover.png"),
-                                  url("assets/radiance-windowbutton-close-hover@2.png"),
-                                  url("assets/radiance-windowbutton-close-hover@3.png"),
-                                  url("assets/radiance-windowbutton-close-hover@4.png"));
+.titlebar button.titlebutton.close:hover:not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-close_focused_prelight.png"), url("assets/titlebtn-close_focused_prelight.png"));
 }
 
-.titlebar button.titlebutton:hover,
-.titlebar button.titlebutton:backdrop:hover {
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-hover.png"),
-                                  url("assets/radiance-windowbutton-hover@2.png"),
-                                  url("assets/radiance-windowbutton-hover@3.png"),
-                                  url("assets/radiance-windowbutton-hover@4.png"));
+.titlebar button.titlebutton.close:active:not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-close_focused_pressed.png"), url("assets/titlebtn-close_focused_pressed.png"));
 }
 
-.titlebar button.titlebutton:active {
-    -gtk-icon-shadow: none;
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-active.png"),
-                                  url("assets/radiance-windowbutton-active@2.png"),
-                                  url("assets/radiance-windowbutton-active@3.png"),
-                                  url("assets/radiance-windowbutton-active@4.png"));
+.titlebar button.titlebutton.close:backdrop:not(:hover):not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-close_unfocused.png"), url("assets/titlebtn-close_unfocused.png"));
 }
 
-.titlebar button.titlebutton.close:active {
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-close-active.png"),
-                                  url("assets/radiance-windowbutton-close-active@2.png"),
-                                  url("assets/radiance-windowbutton-close-active@3.png"),
-                                  url("assets/radiance-windowbutton-close-active@4.png"));
+.titlebar button.titlebutton.close:backdrop:hover:not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-close_unfocused_prelight.png"), url("assets/titlebtn-close_unfocused_prelight.png"));
 }
 
-.titlebar button.titlebutton:backdrop {
-    color: #8b8379;
-    -gtk-icon-shadow: none;
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-backdrop.png"),
-                                  url("assets/radiance-windowbutton-backdrop@2.png"),
-                                  url("assets/radiance-windowbutton-backdrop@3.png"),
-                                  url("assets/radiance-windowbutton-backdrop@4.png"));
+.titlebar button.titlebutton.close:backdrop:active {
+    background-image: -gtk-scaled(url("assets/titlebtn-close_unfocused_pressed.png"), url("assets/titlebtn-close_unfocused_pressed.png"));
 }
 
-.titlebar button.titlebutton:hover:backdrop {
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-backdrop-hover.png"),
-                                  url("assets/radiance-windowbutton-backdrop-hover@2.png"),
-                                  url("assets/radiance-windowbutton-backdrop-hover@3.png"),
-                                  url("assets/radiance-windowbutton-backdrop-hover@4.png"));
+.titlebar button.titlebutton.minimize:not(:hover):not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-minimize_focused_normal.png"), url("assets/titlebtn-minimize_focused_normal.png"));
 }
 
-.titlebar button.titlebutton:active:backdrop {
-    background-image: -gtk-scaled(url("assets/radiance-windowbutton-backdrop-active.png"),
-                                  url("assets/radiance-windowbutton-backdrop-active@2.png"),
-                                  url("assets/radiance-windowbutton-backdrop-active@3.png"),
-                                  url("assets/radiance-windowbutton-backdrop-active@4.png"));
+.titlebar button.titlebutton.minimize:hover:not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-minimize_focused_prelight.png"), url("assets/titlebtn-minimize_focused_prelight.png"));
+}
+
+.titlebar button.titlebutton.minimize:active:not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-minimize_focused_pressed.png"), url("assets/titlebtn-minimize_focused_pressed.png"));
+}
+
+.titlebar button.titlebutton.minimize:backdrop:not(:hover):not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-minimize_unfocused.png"), url("assets/titlebtn-minimize_unfocused.png"));
+}
+
+.titlebar button.titlebutton.minimize:backdrop:hover:not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-minimize_unfocused_prelight.png"), url("assets/titlebtn-minimize_unfocused_prelight.png"));
+}
+
+.titlebar button.titlebutton.minimize:backdrop:active {
+    background-image: -gtk-scaled(url("assets/titlebtn-minimize_unfocused_pressed.png"), url("assets/titlebtn-minimize_unfocused_pressed.png"));
+}
+
+.titlebar button.titlebutton.maximize:not(:hover):not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-maximize_focused_normal.png"), url("assets/titlebtn-maximize_focused_normal.png"));
+}
+
+.titlebar button.titlebutton.maximize:hover:not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-maximize_focused_prelight.png"), url("assets/titlebtn-maximize_focused_prelight.png"));
+}
+
+.titlebar button.titlebutton.maximize:active:not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-maximize_focused_pressed.png"), url("assets/titlebtn-maximize_focused_pressed.png"));
+}
+
+.titlebar button.titlebutton.maximize:backdrop:not(:hover):not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-maximize_unfocused.png"), url("assets/titlebtn-maximize_unfocused.png"));
+}
+
+.titlebar button.titlebutton.maximize:backdrop:hover:not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-maximize_unfocused_prelight.png"), url("assets/titlebtn-maximize_unfocused_prelight.png"));
+}
+
+.titlebar button.titlebutton.maximize:backdrop:active {
+    background-image: -gtk-scaled(url("assets/titlebtn-maximize_unfocused_pressed.png"), url("assets/titlebtn-maximize_unfocused_pressed.png"));
+}
+
+.maximized .titlebar button.titlebutton.maximize:not(:hover):not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-unmaximize_focused_normal.png"), url("assets/titlebtn-unmaximize_focused_normal.png"));
+}
+
+.maximized .titlebar button.titlebutton.maximize:hover:not(:active):not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-unmaximize_focused_prelight.png"), url("assets/titlebtn-unmaximize_focused_prelight.png"));
+}
+
+.maximized .titlebar button.titlebutton.maximize:active:not(:backdrop) {
+    background-image: -gtk-scaled(url("assets/titlebtn-unmaximize_focused_pressed.png"), url("assets/titlebtn-unmaximize_focused_pressed.png"));
+}
+
+.maximized .titlebar button.titlebutton.maximize:backdrop:not(:hover):not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-unmaximize_unfocused.png"), url("assets/titlebtn-unmaximize_unfocused.png"));
+}
+
+.maximized .titlebar button.titlebutton.maximize:backdrop:hover:not(:active) {
+    background-image: -gtk-scaled(url("assets/titlebtn-unmaximize_unfocused_prelight.png"), url("assets/titlebtn-unmaximize_unfocused_prelight.png"));
+}
+
+.maximized .titlebar button.titlebutton.maximize:backdrop:active {
+    background-image: -gtk-scaled(url("assets/titlebtn-unmaximize_unfocused_pressed.png"), url("assets/titlebtn-unmaximize_unfocused_pressed.png"));
 }
 
 .titlebar button.titlebutton.appmenu,
