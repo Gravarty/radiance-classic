@@ -509,8 +509,7 @@ buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
 }
 
 *:link,
-*:link:backdrop,
-*:visited {
+*:link:backdrop {
   color: @link_color;
 }
 
@@ -4004,9 +4003,13 @@ entry selection:backdrop,
     color: @backdrop_selected_fg_color;
 }
 
-*:link,
-*:visited {
+*:link {
     color: @link_color;
+}
+
+/* 10.10: GtkWidget::visited-link-color = @text_color */
+*:visited {
+    color: @text_color;
 }
 
 *:link:backdrop,
