@@ -29,7 +29,8 @@
 }
 
 #login_box {
-    padding-top: 64px;
+    padding-top: 66px;
+    padding-bottom: 2px;
 }
 
 /* Anmelden-Knopf wie der Standard-Knopf (orange) im 10.10-Greeter */
