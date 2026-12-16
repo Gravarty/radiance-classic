@@ -4751,6 +4751,9 @@ combobox box.linked entry.combo + button.combo arrow {
 /* button: Hoehe/Textlage wie GTK2 */
 button:not(.flat):not(.image-button):not(.titlebutton):not(.combo) { padding-top: 6px; }
 
+/* Scrollbar-Pfeile sind keine Dialog-Buttons: ohne 6px Innenabstand oben (sonst 19px statt 13px hohe waagerechte Leiste) */
+scrollbar button:not(.flat):not(.image-button):not(.titlebutton):not(.combo) { padding-top: 0; }
+
 /* Combobox ohne Eingabefeld: in GTK2 32px hoch (hier sonst 34px, die Zelle im Combo ist 4px hoeher als das Label) */
 combobox button.combo { padding-bottom: 4px; }
 
