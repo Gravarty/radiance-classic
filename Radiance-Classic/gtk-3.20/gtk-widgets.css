@@ -521,11 +521,6 @@ button separator {
 /* actionbar */
 actionbar > revealer > box {
     padding: 6px;
-    border-top: 1px solid @borders;
-}
-
-actionbar > revealer > box:backdrop {
-    border-color: shade(@borders, 0.8);
 }
 
 /**************
@@ -3446,42 +3441,20 @@ headerbar separator {
   margin-bottom: 5px;
 }
 
-/* inline-toolbar */
+/* inline-toolbar, Suchleiste, Ortsleiste: in 10.10 ein GtkToolbar - einfarbig in Fensterfarbe, ohne Rahmen (shadow-type none) */
 .inline-toolbar,
 searchbar > revealer > box,
 .location-bar {
-    -GtkToolbar-button-relief: normal;
-
-    border-right-color: shade (@bg_color, 0.86);
-    border-bottom-color: shade (@bg_color, 0.88);
-    border-left-color: shade (@bg_color, 0.86);
-
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (#f2f1ef, 0.93)),
-                                     color-stop (0.08, #f2f1ef),
-                                     to (#ffffff));
-    border-width: 0 1px 1px 1px;
-    border-style: solid;
-    border-radius: 3px;
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
-    padding: 3px 4px 4px 4px;
-}
-
-searchbar > revealer > box,
-.location-bar {
-    border-width: 0 0 1px 0;
+    background-image: none;
+    background-color: @bg_color;
+    border-width: 0;
     border-radius: 0;
+    padding: 3px 4px 4px 4px;
 }
 
 searchbar > revealer > box {
     margin: -6px;
     padding: 6px;
-}
-
-stack .inline-toolbar {
-    background-color: shade (#f2f1ef, 0.97);
-    background-image: none;
 }
 
 .inline-toolbar.toolbar button {
