@@ -145,39 +145,39 @@ button:active:disabled {
 
 /* Standard-Button eines Dialogs: in GTK2 (Murrine) orange gefuellt. Assets aus dem Original-Murrine-Zeichencode
    exportiert; die Mitte des border-image zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
-button.default:not(:disabled) {
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled) {
     background-clip: padding-box; /* Hintergrund nicht unter den halbtransparenten Fokusring (sonst eckiger, kraeftiger Ring) */
     background-image: none;
     background-color: #f29974;
     border-image-source: -gtk-scaled(url("assets/button-default.png"),
                                      url("assets/button-default@2.png"));
 }
-button.default:not(:disabled):hover {
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover {
     background-image: none;
     background-color: #f39975;
     border-image-source: -gtk-scaled(url("assets/button-default-hover.png"),
                                      url("assets/button-default-hover@2.png"));
 }
-button.default:not(:disabled):focus {
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus {
     background-image: none;
     background-color: #f29974;
     border-image-source: -gtk-scaled(url("assets/button-default-focused.png"),
                                      url("assets/button-default-focused@2.png"));
 }
-button.default:not(:disabled):focus:hover {
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus:hover {
     background-image: none;
     background-color: #f39975;
     border-image-source: -gtk-scaled(url("assets/button-default-focused-hover.png"),
                                      url("assets/button-default-focused-hover@2.png"));
 }
-button.default:not(:disabled):active,
-button.default:not(:disabled):active:hover,
-button.default:not(:disabled):active:focus,
-button.default:not(:disabled):active:focus:hover,
-button.default:not(:disabled):checked,
-button.default:not(:disabled):checked:hover,
-button.default:not(:disabled):checked:focus,
-button.default:not(:disabled):checked:focus:hover {
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:hover,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus:hover,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:hover,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus:hover {
     background-image: none;
     background-color: #ef9773;
     border-image-source: -gtk-scaled(url("assets/button-default-active.png"),
