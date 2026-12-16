@@ -4704,22 +4704,29 @@ notebook header.right tab:checked:hover {
     background-image: linear-gradient(to left, #fdfdfd, #f6f6f5);
 }
 
+/* Combo-Button am Eingabefeld: 30x30-Bild aus dem 10.10-Murrine-Rendering als Hintergrund (1:1, Pfeil separat) */
 combobox box.horizontal.linked entry.combo + button.combo,
 combobox box.horizontal.linked entry.combo + button.combo:hover,
-combobox box.horizontal.linked entry.combo + button.combo:focus {
-    background-image: none;
-    /* GTK3 zeichnet die Mitte des border-image nicht (fill wird ignoriert): sie ist der Hintergrund,
-       hier die Mittelpixel-Farbe des Assets */
-    background-color: #e7e7e7;
-    border-image: -gtk-scaled(url("assets/combobox-entry-button.png"),url("assets/combobox-entry-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+combobox box.horizontal.linked entry.combo + button.combo:focus,
+combobox box.horizontal.linked entry.combo + button.combo:active,
+combobox box.horizontal.linked entry.combo + button.combo:checked {
+    min-width: 18px;
+    padding: 6px;
+    margin: 0;
+    border-width: 0;
+    border-style: none;
+    border-image: none;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: -gtk-scaled(url("assets/combobox-entry-button.png"),url("assets/combobox-entry-button@2.png"));
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
 }
 
 /* gedrueckt/Menue offen: eigener Zustand der GTK2-Engine (Normal, Hover und Deaktiviert sehen dort gleich aus) */
 combobox box.horizontal.linked entry.combo + button.combo:active,
 combobox box.horizontal.linked entry.combo + button.combo:checked {
-    background-image: none;
-    background-color: #e7e7e7;
-    border-image: -gtk-scaled(url("assets/combobox-entry-button-active.png"),url("assets/combobox-entry-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    background-image: -gtk-scaled(url("assets/combobox-entry-button-active.png"),url("assets/combobox-entry-button-active@2.png"));
 }
 
 combobox box.linked entry.combo + button.combo * {
