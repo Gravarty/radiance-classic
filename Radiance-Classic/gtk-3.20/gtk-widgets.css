@@ -1911,6 +1911,67 @@ levelbar block.filled.empty:backdrop {
     background-color: transparent;
 }
 
+/* Levelbar wie GtkProgressBar (10.10 Murrine): geaetzte Rinne, Fuellung aus demselben Bild */
+levelbar,
+levelbar trough {
+    min-height: 12px;
+}
+
+levelbar.vertical,
+levelbar.vertical trough {
+    min-width: 12px;
+    min-height: 150px;
+}
+
+levelbar trough {
+    padding: 0;
+    border-radius: 7px;
+    background-color: shade (@bg_color, 0.945);
+    border-image: -gtk-scaled(url("assets/progressbar-trough-1104.png"),
+                              url("assets/progressbar-trough-1104@2.png")) 7 7 7 7 / 7px 7px 7px 7px stretch;
+}
+
+levelbar.vertical trough {
+    border-image: -gtk-scaled(url("assets/progressbar-trough-1104-v.png"),
+                              url("assets/progressbar-trough-1104-v@2.png")) 7 7 7 7 / 7px 7px 7px 7px stretch;
+}
+
+levelbar.horizontal block {
+    min-height: 10px;
+}
+
+levelbar.vertical block {
+    min-width: 10px;
+}
+
+levelbar block.filled,
+levelbar block.filled.high,
+levelbar block.filled.low {
+    padding: 0;
+    border-radius: 6px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: transparent;
+    background-image: linear-gradient(to bottom,
+                                      @progressbar_fill_a,
+                                      @progressbar_fill_b);
+    border-image: -gtk-scaled(url("assets/progressbar-fill-1104.png"),
+                              url("assets/progressbar-fill-1104@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+}
+
+levelbar.vertical block.filled,
+levelbar.vertical block.filled.high,
+levelbar.vertical block.filled.low {
+    border-image: -gtk-scaled(url("assets/progressbar-fill-1104-v.png"),
+                              url("assets/progressbar-fill-1104-v@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+}
+
+levelbar block.filled:backdrop {
+    border-image: none;
+    border-color: shade (@backdrop_filling_bg, 0.85);
+    background-color: @backdrop_filling_bg;
+}
+
 /************
  * GtkScale *
  ************/
