@@ -5,7 +5,6 @@
 /* Anmeldefenster: GtkFrame (shadow out) des GDM-2.30-Greeters aus 10.10: 1px Rand, helle Kante oben/links, dunklere unten/rechts */
 #login_window {
     background-color: @bg_color;
-    background-image: none;
     border: 1px solid #d0cdca;
     border-radius: 0;
     box-shadow: inset 1px 1px #fbfbfb, inset -1px -1px #e9e8e6;
@@ -19,6 +18,58 @@
     background-image: none;
     border-style: none;
     box-shadow: none;
+}
+
+/* Logo wie im Fenster des GDM-Greeters von 10.10 (Icon aus LoginIcons), oben mittig */
+#login_window {
+    background-image: url("assets/login-logo.svg");
+    background-repeat: no-repeat;
+    background-position: center 24px;
+    background-size: 64px 64px;
+}
+
+#login_box {
+    padding-top: 64px;
+}
+
+/* Anmelden-Knopf wie der Standard-Knopf (orange) im 10.10-Greeter */
+#login_button:not(:disabled) {
+    background-clip: padding-box; /* Hintergrund nicht unter den halbtransparenten Fokusring (sonst eckiger, kraeftiger Ring) */
+    background-image: none;
+    background-color: #f29974;
+    border-image-source: -gtk-scaled(url("../assets/button-default.png"),
+                                     url("../assets/button-default@2.png"));
+}
+#login_button:not(:disabled):hover {
+    background-image: none;
+    background-color: #f39975;
+    border-image-source: -gtk-scaled(url("../assets/button-default-hover.png"),
+                                     url("../assets/button-default-hover@2.png"));
+}
+#login_button:not(:disabled):focus {
+    background-image: none;
+    background-color: #f29974;
+    border-image-source: -gtk-scaled(url("../assets/button-default-focused.png"),
+                                     url("../assets/button-default-focused@2.png"));
+}
+#login_button:not(:disabled):focus:hover {
+    background-image: none;
+    background-color: #f39975;
+    border-image-source: -gtk-scaled(url("../assets/button-default-focused-hover.png"),
+                                     url("../assets/button-default-focused-hover@2.png"));
+}
+#login_button:not(:disabled):active,
+#login_button:not(:disabled):active:hover,
+#login_button:not(:disabled):active:focus,
+#login_button:not(:disabled):active:focus:hover,
+#login_button:not(:disabled):checked,
+#login_button:not(:disabled):checked:hover,
+#login_button:not(:disabled):checked:focus,
+#login_button:not(:disabled):checked:focus:hover {
+    background-image: none;
+    background-color: #ef9773;
+    border-image-source: -gtk-scaled(url("../assets/button-default-active.png"),
+                                     url("../assets/button-default-active@2.png"));
 }
 
 /* Leiste: im 10.10-Greeter ein schlichtes Fenster in Fensterfarbe (GdmGreeterPanel) */
