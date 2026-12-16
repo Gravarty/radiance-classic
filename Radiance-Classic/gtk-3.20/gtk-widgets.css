@@ -553,7 +553,7 @@ combobox arrow {
     background-image: -gtk-scaled(url("assets/combo-arrow.png"),
                                   url("assets/combo-arrow@2.png"));
     background-repeat: no-repeat;
-    background-position: center top;
+    background-position: center 2px;
     background-size: auto;
 }
 
@@ -4748,6 +4748,8 @@ combobox box.linked entry.combo + button.combo arrow {
     background-color: transparent;
     background-image: -gtk-scaled(url("assets/combo-arrow.png"),
                                   url("assets/combo-arrow@2.png"));
+    background-position: -1px 1px;
+    background-repeat: no-repeat;
     border-image: none;
     border-width: 0;
     box-shadow: none;
