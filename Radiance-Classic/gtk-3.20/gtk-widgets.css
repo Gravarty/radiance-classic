@@ -2402,8 +2402,9 @@ popover separator {
  ***********/
 
 filechooser box.search-bar,
+/* GTK2-Dateidialog (10.10): Pfadleiste liegt auf dem normalen Fensterhintergrund */
 #pathbarbox {
-    background-color: shade (@bg_color, 0.95);
+    background-color: @bg_color;
     color: @fg_color;
     text-shadow: none;
 }
