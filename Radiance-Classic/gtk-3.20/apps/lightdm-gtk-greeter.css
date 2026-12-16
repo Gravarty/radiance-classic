@@ -1,0 +1,50 @@
+/**********************
+ * lightdm-gtk-greeter *
+ **********************/
+
+/* Anmeldefenster: GtkFrame (shadow out) des GDM-2.30-Greeters aus 10.10: 1px Rand, helle Kante oben/links, dunklere unten/rechts */
+#login_window {
+    background-color: @bg_color;
+    background-image: none;
+    border: 1px solid #d0cdca;
+    border-radius: 0;
+    box-shadow: inset 1px 1px #fbfbfb, inset -1px -1px #e9e8e6;
+    color: @fg_color;
+}
+
+#login_box,
+#login_window #content_frame,
+#login_window #buttonbox_frame {
+    background-color: transparent;
+    background-image: none;
+    border-style: none;
+    box-shadow: none;
+}
+
+/* Leiste: im 10.10-Greeter ein schlichtes Fenster in Fensterfarbe (GdmGreeterPanel) */
+#panel_window {
+    background-color: @bg_color;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: @fg_color;
+    text-shadow: none;
+}
+
+#panel_window menubar,
+#panel_window menubar:backdrop {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    color: @fg_color;
+    text-shadow: none;
+}
+
+#panel_window menubar > menuitem,
+#panel_window menubar > menuitem label,
+#panel_window #clock_menuitem,
+#panel_window #host_menuitem {
+    color: @fg_color;
+    outline-style: none;
+}

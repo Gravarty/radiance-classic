@@ -62,6 +62,7 @@
 @import url("apps/mozilla.css");
 @import url("apps/gnome-panel.css");
 @import url("apps/mate-applications.css");
+@import url("apps/lightdm-gtk-greeter.css");
 @import url("apps/gnome-boxes.css");
 @import url("apps/gnome-flashback.css");
 @import url("apps/gnome-terminal.css");
