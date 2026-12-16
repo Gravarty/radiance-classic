@@ -103,7 +103,7 @@
 PanelToplevel.background {
     background-color: @dark_bg_color;
     /* mate-panel ignores -gtk-gradient, so the panel gradient
-     * (Radiance: panel.png aus 11.04) is a bitmap; it is wide because mate-panel
+     * (Radiance: panel.png aus 10.10) is a bitmap; it is wide because mate-panel
      * stretches it without edge extension (a 1px wide image fades out) */
     background-image: url("assets/panel-gradient.png");
     background-size: 100% 100%;
@@ -208,7 +208,7 @@ PanelApplet.wnck-applet .wnck-pager {
     text-shadow: none;
 }
 
-/* pressed / active (Radiance 11.04: panel-button-active.png, GTK2 border 4) */
+/* pressed / active (Radiance 10.10: panel-button-active.png, GTK2 border 4) */
 .mate-panel-menu-bar #PanelApplet button:hover:active,
 .mate-panel-menu-bar #PanelApplet button.flat:hover:active,
 .mate-panel-menu-bar #PanelApplet button.toggle:hover:active,
@@ -229,7 +229,7 @@ PanelApplet.wnck-applet .wnck-pager {
     color: @dark_fg_color;
 }
 
-/* hover (Radiance 11.04: panel-button-hover.png, GTK2 border 1) */
+/* hover (Radiance 10.10: panel-button-hover.png, GTK2 border 1) */
 .mate-panel-menu-bar #PanelApplet button:hover,
 .mate-panel-menu-bar #PanelApplet button.flat:hover,
 .mate-panel-menu-bar #PanelApplet button.toggle:hover,
