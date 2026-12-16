@@ -4792,6 +4792,17 @@ progressbar.vertical trough progress {
                               url("assets/progressbar-fill-1104-v@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 
+/* Innenflaeche hoeherer Balken: Verlauf setzt die Farben der Bildraender (Zeile/Spalte 5 -> 7) nahtlos fort */
+progressbar trough progress,
+levelbar block.filled {
+    background-image: linear-gradient(to bottom, #f17847, #ef7544);
+}
+
+progressbar.vertical trough progress,
+levelbar.vertical block.filled {
+    background-image: linear-gradient(to right, #f17847, #ef7544);
+}
+
 /* Hover: rosa Flaeche hinter Check/Radio wie GTK2 */
 checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-color: #fce4da; border-radius: 0; }
 
