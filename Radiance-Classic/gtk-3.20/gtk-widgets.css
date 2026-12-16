@@ -1597,8 +1597,8 @@ notebook header.bottom tab:checked:hover {
     border-color: shade(@bg_color, 0.95);
 }
 
-/* Inactive tabs: 11.04 Murrine look (gradient + border + rounded corners),
-   measured on the GTK2 Ambiance 11.04 theme for the top tab bar and mirrored
+/* Inactive tabs: 10.10 Murrine look (gradient + border + rounded corners),
+   measured on the GTK2 Ambiance 10.10 theme for the top tab bar and mirrored
    for the other positions. */
 notebook header.top tab:not(:checked) {
     margin-top: 2px;
@@ -1742,7 +1742,7 @@ progressbar {
     padding: 3px;
 }
 
-/* 11.04: bar fills the whole height, trough is etched (dark top, white bottom) */
+/* 10.10: bar fills the whole height, trough is etched (dark top, white bottom) */
 progressbar {
     padding: 0;
 }
@@ -2176,7 +2176,7 @@ scrollbar {
     border-radius: 20px;
 }
 
-/* Stepper arrows at the ends, like 11.04 (Murrine): no button box, small arrow */
+/* Stepper arrows at the ends, like 10.10 (Murrine): no button box, small arrow */
 scrollbar button,
 scrollbar button:hover,
 scrollbar button:active,
@@ -2196,7 +2196,7 @@ scrollbar button:backdrop {
 
 scrollbar button:disabled { color: shade (@bg_color, 0.7); }
 
-/* stepper cells: lighter field with a divider towards the trough (11.04) */
+/* stepper cells: lighter field with a divider towards the trough (10.10) */
 scrollbar.horizontal button,
 scrollbar.horizontal button:hover,
 scrollbar.horizontal button:active,
@@ -2298,7 +2298,7 @@ scrollbar.horizontal contents {
                                      to (shade (@bg_color, 0.98)));
 }
 
-/* the rounded frame sits on contents so the stepper arrows are inside it (11.04) */
+/* the rounded frame sits on contents so the stepper arrows are inside it (10.10) */
 scrollbar trough {
     background-color: transparent;
     background-image: -gtk-gradient (linear, left top, right top,
@@ -4017,7 +4017,7 @@ entry selection:backdrop,
     opacity: 0.8;
 }
 
-/* 11.04-Fuellung der Skala */
+/* 10.10-Fuellung der Skala */
 scale.horizontal trough highlight {
     margin: -2px 0;
     min-height: 1px;
@@ -4036,7 +4036,7 @@ scale.horizontal trough {
     border-width: 3px 0;
 }
 
-/* 11.04 Menue (GTK2 menu_item: xthickness 2, ythickness 3 = Padding von menuitem): Zeilenhoehe 24 ueber min-height,
+/* 10.10 Menue (GTK2 menu_item: xthickness 2, ythickness 3 = Padding von menuitem): Zeilenhoehe 24 ueber min-height,
    Trenner 7px, Haken/Radio/Pfeil wie Murrine. Das Padding bleibt klein und symmetrisch, weil Pale Moon es fuer
    die Menueleisten-Eintraege uebernimmt. */
 menu {
@@ -4135,7 +4135,7 @@ menu menuitem:disabled {
     text-shadow: none;
 }
 
-/* 11.04 Werkzeugleiste (GTK2 Ambiance): helle Leiste, Buttons flach; Hover/Gedrueckt/Umschalter nach gemessenem Murrine-Rendering */
+/* 10.10 Werkzeugleiste (GTK2 Ambiance): helle Leiste, Buttons flach; Hover/Gedrueckt/Umschalter nach gemessenem Murrine-Rendering */
 toolbar {
     padding: 2px;
 }
@@ -4268,7 +4268,7 @@ treeview.view:selected:not(:focus):not(:backdrop) {
     color: #2a2a2a;
 }
 
-/* 11.04: Rahmen um Listen/Textfelder einheitlich */
+/* 10.10: Rahmen um Listen/Textfelder einheitlich */
 scrolledwindow.frame {
     border-color: #c4c1bd;
 }
@@ -4283,7 +4283,7 @@ frame > border {
     box-shadow: none;
 }
 
-/* 11.04 Notebook: Seitenflaeche heller mit Rahmen #b8b4b0 und Innenkanten, aktiver Reiter */
+/* 10.10 Notebook: Seitenflaeche heller mit Rahmen #b8b4b0 und Innenkanten, aktiver Reiter */
 notebook header.top tab:checked,
 notebook header.top tab:checked:hover {
     background-image: linear-gradient(to bottom, #fdfdfd, #f6f6f5);
@@ -4346,12 +4346,12 @@ notebook tab:not(:checked) label {
     color: #6c6b6b;
 }
 
-/* 11.04: deaktivierte Texte heller */
+/* 10.10: deaktivierte Texte heller */
 entry:disabled {
     color: #c5c1bd;
 }
 
-/* Radiance (11.04-gtkrc): fg[INSENSITIVE] = mix (0.4, #dfd7cf, #9c9c9c) */
+/* Radiance (10.10-gtkrc): fg[INSENSITIVE] = mix (0.4, #dfd7cf, #9c9c9c) */
 button:disabled label {
     color: #b7b4b0;
 }
@@ -4537,7 +4537,7 @@ spinbutton.horizontal:focus entry {
     margin: -1px 0 -1px -1px;
 }
 
-/* 11.04 senkrechte Skala */
+/* 10.10 senkrechte Skala */
 scale.vertical trough {
     min-width: 1px;
     margin: 0 5px;
@@ -4574,7 +4574,7 @@ scale.vertical slider:hover:focus {
     background-image: -gtk-scaled(url("assets/slider-vertical-1104.png"),url("assets/slider-vertical-1104@2.png"));
 }
 
-/* 11.04 deaktivierte Skala: Rinne wie aktiv, Fuellung und Griff heller */
+/* 10.10 deaktivierte Skala: Rinne wie aktiv, Fuellung und Griff heller */
 scale:disabled trough,
 scale.horizontal:disabled trough {
     background-image: none;
@@ -4608,7 +4608,7 @@ scale.vertical slider:disabled {
     background-image: -gtk-scaled(url("assets/slider-vertical-disabled-1104.png"),url("assets/slider-vertical-disabled-1104@2.png"));
 }
 
-/* 11.04 Skala: Hoehe/Abstand und Fokus-Kasten wie GTK2 */
+/* 10.10 Skala: Hoehe/Abstand und Fokus-Kasten wie GTK2 */
 scale.horizontal {
     min-height: 17px;
     padding: 3px;
@@ -4643,7 +4643,7 @@ scale.vertical slider:disabled {
     background-image: -gtk-scaled(url("assets/slider-vertical-disabled-1104.png"),url("assets/slider-vertical-disabled-1104@2.png"));
 }
 
-/* 11.04: Notebook-Seitenflaeche heller als Fenster (.frame setzt background: none, daher auch notebook.frame) */
+/* 10.10: Notebook-Seitenflaeche heller als Fenster (.frame setzt background: none, daher auch notebook.frame) */
 notebook,
 notebook.frame {
     background-color: #f7f6f6;
@@ -4654,7 +4654,7 @@ notebook > header {
     background-color: @bg_color;
 }
 
-/* 11.04: aktiver Reiter verschmilzt mit der Seitenflaeche (keine Linie zwischen Reiter und Seite) */
+/* 10.10: aktiver Reiter verschmilzt mit der Seitenflaeche (keine Linie zwischen Reiter und Seite) */
 notebook header.top tab:checked,
 notebook header.top tab:checked:hover {
     margin-bottom: -2px;
@@ -4809,7 +4809,7 @@ checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-
 
 /* Heller Button-Stil "notebook_button" der GTK2-Engine: GTK2 gibt ihn allen Buttons in einem Notebook und in
    Toolbars. Betrifft Buttons im Notebook, die Caja-Pfadleiste und die Leiste darueber (Seitenleisten-Titel "Orte", Stift).
-   Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 11.04) exportiert; die Mitte des border-image
+   Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 10.10) exportiert; die Mitte des border-image
    zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets).
    Flache Buttons bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
 notebook > stack button:not(.flat):not(.up):not(.down),
