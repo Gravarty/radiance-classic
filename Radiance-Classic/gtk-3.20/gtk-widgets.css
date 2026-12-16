@@ -2354,7 +2354,8 @@ button separator:disabled {
     border-right-color: alpha (shade (@bg_color, 1.26), 0.3);
 }
 
-menu separator {
+menu separator,
+popover separator {
     margin-left: 5px;
     margin-right: 5px;
     border-width: 1px;
@@ -2362,7 +2363,8 @@ menu separator {
 }
 
 menuitem.separator,
-menu separator {
+menu separator,
+popover separator {
     border-color: #dcd5cd;
     border-bottom-color: #f4f3f0;
     border-right-color: #f4f3f0;
@@ -3767,23 +3769,31 @@ viewport.frame {
 /************
  * popover  *
  ************/
-popover {
-    background-image: linear-gradient(to bottom left,
-                                      shade (@bg_color, 0.98),
-                                      shade (@bg_color, 0.93),
-                                      shade (@bg_color, 0.98));
-    border-radius: 5px;
-    border: 1px solid shade (@bg_color, 0.85);
+/* Aussehen wie GtkMenu (Ambiance/Radiance 10.10): flache Flaeche, eckig, 1px Rand */
+popover,
+popover.background {
+    background-image: none;
+    background-color: #ece7e2;
+    border-radius: 0;
+    border: 1px solid #f2eeea;
     border-image: none;
-    padding: 2px;
+    padding: 0;
+    color: @fg_color;
 }
 
-popover:backdrop {
+popover:backdrop,
+popover.background:backdrop {
     background-image: none;
-    background-color: shade (@bg_color, 0.95);
-    border-radius: 5px;
-    border-color: shade (@bg_color, 0.88);
-    padding: 2px;
+    background-color: #ece7e2;
+    border-radius: 0;
+    border-color: #f2eeea;
+    padding: 0;
+}
+
+popover modelbutton,
+popover.background checkbutton,
+popover.background radiobutton {
+    color: @fg_color;
 }
 
 /* Popover menuitems are actually buttons. The following rules reset most of
@@ -3804,14 +3814,14 @@ popover menuitem:backdrop {
     border-image: none;
     border: none;
     text-shadow: none;
-    border-radius: 3px;
+    border-radius: 0;
 }
 
 popover modelbutton:backdrop:hover,
 popover menuitem:backdrop:hover {
     border: none;
     border-image: none;
-    border-radius: 3px;
+    border-radius: 0;
     box-shadow: none;
     background-color: transparent;
     background-image: -gtk-gradient (linear, left bottom, left top,
@@ -4174,7 +4184,8 @@ menu menuitem label {
     min-height: 18px;
 }
 
-menu separator {
+menu separator,
+popover separator {
     min-height: 0;
     margin-top: 3px;
     margin-bottom: 2px;
