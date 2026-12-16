@@ -942,25 +942,37 @@ expander {
     color: @fg_color;
 }
 
+expander title {
+    padding: 2px 0;
+}
+
+/* Pfeile: 11x11, aus der Murrine-Engine von 10.10 gerendert (Hover = Normal) */
 expander arrow {
-    min-width: 16px;
-    min-height: 16px;
-    margin-right: 5px;
-    -gtk-icon-style: regular;
-    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+    min-width: 11px;
+    min-height: 11px;
+    margin-left: 2px;
+    margin-right: 4px;
+    -gtk-icon-source: none;
+    background-image: url("assets/expander-closed.png");
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 expander arrow:dir(rtl) {
-    margin-left: 5px;
-    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
-}
-
-expander arrow:hover {
-    color: shade(@fg_color, 0.5);
+    margin-left: 4px;
+    margin-right: 2px;
 }
 
 expander arrow:checked {
-    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+    background-image: url("assets/expander-open.png");
+}
+
+expander arrow:disabled {
+    background-image: url("assets/expander-closed-insensitive.png");
+}
+
+expander arrow:checked:disabled {
+    background-image: url("assets/expander-open-insensitive.png");
 }
 
 /*********
