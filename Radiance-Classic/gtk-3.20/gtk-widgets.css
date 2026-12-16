@@ -4679,6 +4679,17 @@ combobox button.combo { padding-bottom: 4px; }
 .caja-pathbar button:not(.flat):not(.image-button):not(.titlebutton),
 .path-bar button:not(.flat):not(.image-button):not(.titlebutton) { padding-top: 5px; }
 
+/* Pfadleiste des Dateidialogs: in GTK2 stehen die Pfad-Buttons einzeln (alle Ecken rund), GTK3 verbindet sie als "linked" */
+.path-bar.linked button,
+.path-bar.linked button:first-child,
+.path-bar.linked button:last-child,
+.path-bar.linked button:only-child {
+    border-radius: 3px;
+    border-width: 1px;
+    border-image-width: 10px 12px 10px 12px;
+    box-shadow: none;
+}
+
 radiobutton, checkbutton { padding-top: 2px; padding-bottom: 1px; }
 
 statusbar { margin: 0 -10px 0 -10px; padding: 0; }
@@ -4718,13 +4729,12 @@ progressbar.vertical trough progress {
 checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-color: #fce4da; border-radius: 0; }
 
 /* Heller Button-Stil "notebook_button" der GTK2-Engine: GTK2 gibt ihn allen Buttons in einem Notebook und in
-   Toolbars. Betrifft Buttons im Notebook, die Pfadleiste und die Leiste darueber (Seitenleisten-Titel "Orte", Stift).
+   Toolbars. Betrifft Buttons im Notebook, die Caja-Pfadleiste und die Leiste darueber (Seitenleisten-Titel "Orte", Stift).
    Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 11.04) exportiert; die Mitte des border-image
    zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets).
    Flache Buttons bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
 notebook > stack button:not(.flat):not(.up):not(.down),
 .caja-pathbar button:not(.flat),
-.path-bar button:not(.flat),
 .caja-navigation-window paned box > button:not(.flat) {
     background-image: none;
     background-color: #f2f1ef;
@@ -4732,7 +4742,6 @@ notebook > stack button:not(.flat):not(.up):not(.down),
 }
 notebook > stack button:not(.up):not(.down):hover,
 .caja-pathbar button:hover,
-.path-bar button:hover,
 .caja-navigation-window paned box > button:hover {
     background-image: none;
     background-color: #fbfbf9;
@@ -4740,7 +4749,6 @@ notebook > stack button:not(.up):not(.down):hover,
 }
 notebook > stack button:not(.flat):not(.up):not(.down):focus,
 .caja-pathbar button:not(.flat):focus,
-.path-bar button:not(.flat):focus,
 .caja-navigation-window paned box > button:not(.flat):focus {
     background-image: none;
     background-color: #f2f1ef;
@@ -4748,7 +4756,6 @@ notebook > stack button:not(.flat):not(.up):not(.down):focus,
 }
 notebook > stack button:not(.up):not(.down):focus:hover,
 .caja-pathbar button:focus:hover,
-.path-bar button:focus:hover,
 .caja-navigation-window paned box > button:focus:hover {
     background-image: none;
     background-color: #fbfbf9;
@@ -4770,14 +4777,6 @@ notebook > stack button:not(.up):not(.down):checked:focus:hover,
 .caja-pathbar button:checked:hover,
 .caja-pathbar button:checked:focus,
 .caja-pathbar button:checked:focus:hover,
-.path-bar button:active,
-.path-bar button:active:hover,
-.path-bar button:active:focus,
-.path-bar button:active:focus:hover,
-.path-bar button:checked,
-.path-bar button:checked:hover,
-.path-bar button:checked:focus,
-.path-bar button:checked:focus:hover,
 .caja-navigation-window paned box > button:active,
 .caja-navigation-window paned box > button:active:hover,
 .caja-navigation-window paned box > button:active:focus,
@@ -4792,7 +4791,6 @@ notebook > stack button:not(.up):not(.down):checked:focus:hover,
 }
 notebook > stack button:not(.flat):not(.up):not(.down):disabled,
 .caja-pathbar button:not(.flat):disabled,
-.path-bar button:not(.flat):disabled,
 .caja-navigation-window paned box > button:not(.flat):disabled {
     background-image: none;
     background-color: #f2f1f0;
