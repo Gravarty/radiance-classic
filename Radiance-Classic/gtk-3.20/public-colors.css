@@ -55,9 +55,9 @@ widgets main borders color on backdrop windows */
 @define-color unfocused_borders @borders;
 /*
 these are pretty self explanatory */
-@define-color warning_color #eca918;
-@define-color error_color #df382c;
-@define-color success_color #38b44a;
+@define-color warning_color shade (@warning_bg_color, 0.6);
+@define-color error_color shade (@error_bg_color, 0.6);
+@define-color success_color shade (@success_bg_color, 0.6);
 
 /*
 these colors are exported for the window manager and shouldn't be used in applications,
@@ -84,12 +84,17 @@ read if you used those and something break with a version upgrade you're on your
  * the name of the variable. Please remember to change values there as well
  * when changing one of the variables below.
  */
-@define-color info_fg_color rgb (181, 171, 156);
-@define-color info_bg_color rgb (252, 252, 189);
-@define-color warning_fg_color rgb (173, 120, 41);
-@define-color warning_bg_color rgb (250, 173, 61);
-@define-color question_fg_color rgb (97, 122, 214);
-@define-color question_bg_color rgb (138, 173, 212);
-@define-color error_fg_color rgb (235, 235, 235);
-@define-color error_bg_color rgb (223, 56, 44);
+/* Farbpalette aus den Tint-Farben von gcalctool 5.32 (Ubuntu 10.10):
+ * Rot #FF0000 (Staerke 1), Gruen #00FF00 (Staerke 2), Blau #0000FF (Staerke 1);
+ * Gelb (Rot+Gruen) und Orange (Rot+Gelb) sind daraus gemischt.
+ * Mischung wie set_tint: (bg * (10 - Staerke) + Tint * Staerke) / 10 */
+@define-color info_fg_color @fg_color;
+@define-color info_bg_color mix (@bg_color, #ffff00, 0.1);
+@define-color warning_fg_color @fg_color;
+@define-color warning_bg_color mix (@bg_color, #ff8000, 0.1);
+@define-color question_fg_color @fg_color;
+@define-color question_bg_color mix (@bg_color, #0000ff, 0.1);
+@define-color error_fg_color @fg_color;
+@define-color error_bg_color mix (@bg_color, #ff0000, 0.1);
+@define-color success_bg_color mix (@bg_color, #00ff00, 0.2);
 @define-color link_color #dd4814;

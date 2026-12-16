@@ -1,7 +1,7 @@
 * {
     -GtkHTML-link-color: #f07746; /* @link_color */
     -GtkIMHtml-hyperlink-color: #f07746; /* @link_color */
-    -GtkTextView-error-underline-color: #df382c; /* @error_color doesn't work due to a gtk bug */
+    -GtkTextView-error-underline-color: #b06664; /* @error_color doesn't work due to a gtk bug */
     -WnckTasklist-fade-overlay-rect: 0;
 
     background-origin: border-box;
@@ -3330,8 +3330,8 @@ headerbar button:checked:disabled {
 
 /* Suggested action */
 headerbar button.suggested-action:not(:disabled) * {
-   color: white;
-   text-shadow: 0 -1px shade (@fg_color, 1.2);
+   color: @fg_color;
+   text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
 }
 
 headerbar button.suggested-action:not(:disabled) {
@@ -3432,8 +3432,8 @@ headerbar .linked button.suggested-action:backdrop {
 
 /* destructive action */
 headerbar button.destructive-action:not(:disabled) * {
-   color: white;
-   text-shadow: 0 -1px shade (@dark_bg_color, 1.2);
+   color: @fg_color;
+   text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
 }
 
 headerbar button.destructive-action:not(:disabled) {

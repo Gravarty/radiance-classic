@@ -55,7 +55,7 @@
 @define-color places_sidebar_fg_color @fg_color;
 @define-color places_sidebar_selected_bg_color @selected_bg_color;
 
-@define-color suggested_action_bg #38b44a;
+@define-color suggested_action_bg @success_bg_color;
 
 @import url("gtk-widgets-borders.css");
 @import url("gtk-widgets-assets.css");
