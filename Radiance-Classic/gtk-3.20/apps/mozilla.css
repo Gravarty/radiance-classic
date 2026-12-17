@@ -56,3 +56,9 @@
 #MozillaGtkWidget treeview.view.expander:checked {
     -gtk-icon-source: url("../assets/pm-treeview-expander-open.png");
 }
+
+/* Pale Moon zeichnet Dropdown-Pfeile (Symbolleistenmenues, Auswahllisten) ueber einen "widget"-Knoten:
+   Murrine-Dreieck aus 10.10 statt Chevron */
+#MozillaGtkWidget widget {
+    -gtk-icon-source: url("../assets/pm-dropdown-arrow.png");
+}
