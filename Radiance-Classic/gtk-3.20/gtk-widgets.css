@@ -4985,19 +4985,23 @@ frame > label:not(:last-child) { margin-bottom: -2px; }
 
 /* Fuellung endet am Rahmen: keine eckigen Fuellungsspitzen ausserhalb der runden Rahmenecken (z.B. in der Infobar) */
 button.suggested-action,
-button.destructive-action {
+button.suggested-action:backdrop,
+button.destructive-action,
+button.destructive-action:backdrop {
     background-clip: padding-box;
     border-radius: 5px;
 }
 
-button.suggested-action {
+button.suggested-action,
+button.suggested-action:backdrop {
     background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
                                      url("assets/button-bg-tint-green@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-tint-green.png"),
                                      url("assets/button-tint-green@2.png"));
 }
 
-button.suggested-action:hover {
+button.suggested-action:hover,
+button.suggested-action:hover:backdrop {
     background-image: -gtk-scaled(url("assets/button-hover-bg-tint-green.png"),
                                      url("assets/button-hover-bg-tint-green@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-hover-tint-green.png"),
@@ -5015,7 +5019,9 @@ button.suggested-action:hover:focus {
 }
 
 button.suggested-action:checked,
-button.suggested-action:active {
+button.suggested-action:checked:backdrop,
+button.suggested-action:active,
+button.suggested-action:active:backdrop {
     background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
                                      url("assets/button-pressed-bg-tint-green@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-pressed-tint-green.png"),
@@ -5028,21 +5034,24 @@ button.suggested-action:active:focus {
                                      url("assets/button-pressed-focused@2.png"));
 }
 
-button.suggested-action:disabled {
+button.suggested-action:disabled,
+button.suggested-action:disabled:backdrop {
     background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-green.png"),
                                      url("assets/button-disabled-bg-tint-green@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-disabled-tint-green.png"),
                                      url("assets/button-disabled-tint-green@2.png"));
 }
 
-button.destructive-action {
+button.destructive-action,
+button.destructive-action:backdrop {
     background-image: -gtk-scaled(url("assets/button-bg-tint-red.png"),
                                      url("assets/button-bg-tint-red@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-tint-red.png"),
                                      url("assets/button-tint-red@2.png"));
 }
 
-button.destructive-action:hover {
+button.destructive-action:hover,
+button.destructive-action:hover:backdrop {
     background-image: -gtk-scaled(url("assets/button-hover-bg-tint-red.png"),
                                      url("assets/button-hover-bg-tint-red@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-hover-tint-red.png"),
@@ -5060,7 +5069,9 @@ button.destructive-action:hover:focus {
 }
 
 button.destructive-action:checked,
-button.destructive-action:active {
+button.destructive-action:checked:backdrop,
+button.destructive-action:active,
+button.destructive-action:active:backdrop {
     background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
                                      url("assets/button-pressed-bg-tint-red@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-pressed-tint-red.png"),
@@ -5073,7 +5084,8 @@ button.destructive-action:active:focus {
                                      url("assets/button-pressed-focused@2.png"));
 }
 
-button.destructive-action:disabled {
+button.destructive-action:disabled,
+button.destructive-action:disabled:backdrop {
     background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-red.png"),
                                      url("assets/button-disabled-bg-tint-red@2.png"));
     border-image-source: -gtk-scaled(url("assets/button-disabled-tint-red.png"),
