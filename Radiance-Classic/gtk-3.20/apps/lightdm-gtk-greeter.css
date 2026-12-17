@@ -100,3 +100,20 @@
     color: @fg_color;
     outline-style: none;
 }
+
+/* Leiste unten (panel-position=bottom): Menues klappen nach oben, der ausgewaehlte Eintrag
+   sitzt wie im Leistenmenue des Themes am Menue - also gespiegelt: unten gerundet, oben offen */
+#panel_window menubar > menuitem {
+    padding-top: 3px;
+    padding-bottom: 2px;
+}
+
+#panel_window menubar > menuitem:hover {
+    border-width: 0 1px 1px 1px;
+    border-color: transparent #c6bcb1 #c6bcb1 #c6bcb1;
+    border-radius: 0 0 4px 4px;
+    box-shadow: inset 0 -1px #f6f3f1,
+                inset 1px 0 #f2eeeb,
+                inset -1px 0 #f2eeeb;
+    text-shadow: none;
+}
