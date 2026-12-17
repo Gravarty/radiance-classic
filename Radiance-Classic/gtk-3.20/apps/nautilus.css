@@ -50,11 +50,11 @@ nautilus-desktop-window.background:backdrop,
 /* Here we use the .button background-image colors from Adwaita, but lighten them,
  * since is not possible to use lighten () in common css. */
 @keyframes needs_attention_keyframes {
-    0% {background-image: linear-gradient(to bottom, #fafafa, #ededed 40%,  #e0e0e0); border-color: @borders; }
+    0% {background-image: -gtk-scaled(url("../assets/button-bg.png"), url("../assets/button-bg@2.png")); border-color: @borders; }
     /* can't do animation-direction, so holding the color on two keyframes */
     30% {background-image: linear-gradient(to bottom, @theme_base_color, @theme_base_color); border-color: @theme_fg_color; } 
     90% {background-image: linear-gradient(to bottom, @theme_base_color, @theme_base_color); border-color: @theme_fg_color; }
-    100% {background-image: linear-gradient(to bottom, #fafafa, #ededed 40%,  #e0e0e0); border-color: @borders; }
+    100% {background-image: -gtk-scaled(url("../assets/button-bg.png"), url("../assets/button-bg@2.png")); border-color: @borders; }
 }
 .nautilus-operations-button-needs-attention {
   animation: needs_attention_keyframes 2s ease-in-out;
