@@ -71,9 +71,17 @@
 
 /* Pale Moon: Gecko bildet die Hoehe von Feldern, Buttons und Auswahllisten aus padding+border des Knotens.
    Das GTK3-padding enthaelt das innere Rand-Mass von GtkEntry/GtkButton (natives GTK, 28/30/32 px wie GTK2);
-   Gecko/GTK2 rechnet nur mit der Dicke. Gemessen im GTK2-Original: Feld 26 px, Auswahlliste 27 px (Buttons bleiben: dasselbe Element bildet die Symbolleiste, dort stimmt die Hoehe). */
+   Gecko/GTK2 rechnet nur mit der Dicke. Gemessen im GTK2-Original: Feld 26 px, Auswahlliste 27 px Button 27 px; Symbolleisten-Buttons (Klasse image-button) behalten die Hoehe von 28 px. */
 #MozillaGtkWidget entry {
     padding: 4px 3px 2px 3px;
+}
+
+#MozillaGtkWidget button {
+    padding: 5px 5px 4px 5px;
+}
+
+#MozillaGtkWidget button.image-button {
+    padding: 5px;
 }
 
 #MozillaGtkWidget combobox button {
