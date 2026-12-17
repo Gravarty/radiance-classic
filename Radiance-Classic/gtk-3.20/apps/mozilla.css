@@ -91,3 +91,9 @@
     border-width: 0;
     padding: 0 0 1px 0;
 }
+
+/* Pale Moon: Spaltenkopf von Baum-/Listenansichten wie im GTK2-Original (Hoehe 25 px, Text 8-17 px, 2 px weiter rechts);
+   gemessen in der Lesezeichen-Bibliothek */
+#MozillaGtkWidget treeview.view header button {
+    padding: 4px 6px 3px 6px;
+}
