@@ -373,6 +373,29 @@ headerbar .horizontal.linked button:only-child {
     box-shadow: none;
 }
 
+/* Farbige Tasten in verbundenen Kopfleisten-Gruppen: Trennlinie wie im Fenster (inset -1px @borders), nicht die schwarz/weisse Kopfleisten-Doppellinie */
+headerbar .linked button.suggested-action,
+headerbar .linked button.suggested-action:first-child,
+headerbar .horizontal.linked button.suggested-action,
+headerbar .horizontal.linked button.suggested-action:first-child,
+headerbar .linked button.destructive-action,
+headerbar .linked button.destructive-action:first-child,
+headerbar .horizontal.linked button.destructive-action,
+headerbar .horizontal.linked button.destructive-action:first-child {
+    box-shadow: inset -1px 0 @borders;
+}
+
+headerbar .linked button.suggested-action:last-child,
+headerbar .linked button.suggested-action:only-child,
+headerbar .horizontal.linked button.suggested-action:last-child,
+headerbar .horizontal.linked button.suggested-action:only-child,
+headerbar .linked button.destructive-action:last-child,
+headerbar .linked button.destructive-action:only-child,
+headerbar .horizontal.linked button.destructive-action:last-child,
+headerbar .horizontal.linked button.destructive-action:only-child {
+    box-shadow: none;
+}
+
 .horizontal.linked button:not(:only-child) {
     background-clip: padding-box;
 }
