@@ -3230,7 +3230,7 @@ headerbar button:not(.titlebutton):disabled {
 }
 
 /* Elemente in der Kopfleiste vergroessern die Leiste nicht (alle Kopfleisten 36px hoch: 34px Inhalt, wie GTK sie fuer Titel plus Untertitel reserviert).
-   Eingabefelder behalten ihre natuerliche Hoehe, Buttons sind 24px hoch mit 5px Aussenabstand. */
+   Eingabefelder behalten ihre natuerliche Hoehe, Buttons sind so hoch wie die Eingabefelder. */
 headerbar entry,
 headerbar spinbutton,
 headerbar button:not(.titlebutton) {
@@ -3239,10 +3239,9 @@ headerbar button:not(.titlebutton) {
 
 headerbar button:not(.flat):not(.image-button):not(.titlebutton):not(.combo),
 headerbar button:not(.titlebutton) {
-    margin-top: 5px;
-    margin-bottom: 5px;
-    padding-top: 2px;
-    padding-bottom: 2px;
+    min-height: 26px;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 /* Seitenumschalter in der Kopfleiste: Buttons ohne Zusatzabstand (der aktive hat 1px); Buttons im Spinbutton gehoeren zum Feld */
