@@ -107,14 +107,17 @@
 #panel_window menubar > menuitem:hover {
     background-color: transparent;
     background-clip: border-box;
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (#cfcfcf),
-                                     color-stop (0.35, #d3d3d3),
-                                     to (#bdbdbd));
+    background-image: -gtk-scaled(url("../assets/button-pressed-bg.png"),
+                                  url("../assets/button-pressed-bg@2.png"));
+    background-size: 100% 100%;
     border: 1px solid transparent;
-    border-image: none;
     border-radius: 3px;
-    box-shadow: inset 0 0 0 1px #939393;
+    border-image-source: -gtk-scaled(url("../assets/button-pressed.png"),
+                                     url("../assets/button-pressed@2.png"));
+    border-image-width: 10px 12px 10px 12px;
+    border-image-slice: 10 12 10 12;
+    border-image-repeat: stretch;
+    box-shadow: none;
     color: @fg_color;
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
 }
