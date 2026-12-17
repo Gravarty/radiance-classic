@@ -93,3 +93,12 @@
 #MozillaGtkWidget treeview.view header button {
     padding: 4px 6px 3px 6px;
 }
+
+/* Pale Moon: Gecko bildet die Zeilenhoehe von Checkboxen/Radiobuttons aus der Mindestgroesse des Indikators.
+   GTK2 (10.10): Indikator 13 px, Zeilenabstand 25 px; mit den 18 px des GTK3-Themes waren es 29 px.
+   Das Symbol selbst wird unveraendert in Originalgroesse gezeichnet. */
+#MozillaGtkWidget check,
+#MozillaGtkWidget radio {
+    min-width: 13px;
+    min-height: 13px;
+}
