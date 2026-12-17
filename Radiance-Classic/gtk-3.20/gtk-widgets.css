@@ -380,7 +380,7 @@ headerbar .horizontal.linked button:only-child {
 .horizontal.linked button.suggested-action:first-child,
 .horizontal.linked button.destructive-action:first-child {
     border-left-width: 1px;
-    border-radius: 3px 0 0 3px;
+    border-radius: 5px 0 0 5px;
 }
 
 .horizontal.linked button.suggested-action:not(:only-child):not(:first-child):not(:last-child) {
@@ -390,7 +390,7 @@ headerbar .horizontal.linked button:only-child {
 .horizontal.linked button.suggested-action:last-child,
 .horizontal.linked button.destructive-action:last-child {
     border-right-width: 1px;
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 5px 5px 0;
 }
 
 /* Buttons im Dialog-Aktionsbereich: GTK3 markiert die Gruppe als .linked, in 10.10 stehen die Buttons einzeln
@@ -4959,7 +4959,7 @@ frame > label:not(:last-child) { margin-bottom: -2px; }
 button.suggested-action,
 button.destructive-action {
     background-clip: padding-box;
-    border-radius: 3px;
+    border-radius: 5px;
 }
 
 button.suggested-action {
