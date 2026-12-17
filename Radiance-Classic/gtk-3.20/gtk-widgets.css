@@ -795,9 +795,6 @@ treeview.view header button:hover:backdrop {
                                  to (shade (@bg_color, 0.9))) 1;
 }
 
-treeview.view header button:last-child {
-    border-width: 0 0 1px 0;
-}
 
 /* Spaltenkoepfe im Notebook: "notebook_button" gilt nicht fuer Treeview-Kopfbuttons (Murrine zeichnet sie als
    column_header). Die Notebook-Button-Regeln treffen sie per Nachfahren-Selektor, daher hier dieselben Werte wie im
@@ -4251,8 +4248,7 @@ toolbar separator {
 }
 
 /* Spaltenkopf (Murrine, 10.10 gerendert): 26px, helle Linie oben und links, dunkle Linie rechts, Verlauf 250 -> 234 */
-treeview.view header button,
-treeview.view header button:last-child {
+treeview.view header button {
     padding: 3px 6px 2px 3px;
     min-height: 0;
     border-image: none;
