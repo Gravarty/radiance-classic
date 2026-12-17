@@ -3229,23 +3229,30 @@ headerbar button:not(.titlebutton):disabled {
     border-radius: 4px;
 }
 
-/* Elemente in der Kopfleiste vergroessern die Leiste nicht (alle Kopfleisten 36px hoch: 34px Inhalt, wie GTK sie fuer Titel plus Untertitel reserviert) */
+/* Elemente in der Kopfleiste vergroessern die Leiste nicht (alle Kopfleisten 36px hoch: 34px Inhalt, wie GTK sie fuer Titel plus Untertitel reserviert), 24px hoch mit 5px Aussenabstand */
 headerbar entry,
 headerbar spinbutton,
 headerbar button:not(.titlebutton) {
-    margin-top: 0;
-    margin-bottom: 0;
+    margin-top: 5px;
+    margin-bottom: 5px;
     min-height: 0;
 }
 
+headerbar entry,
 headerbar button:not(.flat):not(.image-button):not(.titlebutton):not(.combo),
 headerbar button:not(.titlebutton) {
-    padding-top: 3px;
-    padding-bottom: 3px;
+    padding-top: 2px;
+    padding-bottom: 2px;
 }
 
-/* Seitenumschalter in der Kopfleiste: Buttons ohne Zusatzabstand (der aktive hat 1px) */
-headerbar stackswitcher button:not(.titlebutton) {
+headerbar spinbutton {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Seitenumschalter in der Kopfleiste: Buttons ohne Zusatzabstand (der aktive hat 1px); Buttons im Spinbutton gehoeren zum Feld */
+headerbar stackswitcher button:not(.titlebutton),
+headerbar spinbutton button:not(.titlebutton) {
     margin-top: 0;
     margin-bottom: 0;
 }
