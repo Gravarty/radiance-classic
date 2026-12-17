@@ -83,3 +83,11 @@
 #MozillaGtkWidget combobox button {
     padding: 2px 5px 1px 5px;
 }
+
+/* Pale Moon: Einrueckung und Zeilenabstand von Checkboxen/Radiobuttons wie im GTK2-Original
+   (gemessen: Kreis und Text sassen 5 px zu weit rechts, Zeilen 1-3 px zu hoch) */
+#MozillaGtkWidget radiobutton,
+#MozillaGtkWidget checkbutton {
+    border-width: 0;
+    padding: 0 0 1px 0;
+}
