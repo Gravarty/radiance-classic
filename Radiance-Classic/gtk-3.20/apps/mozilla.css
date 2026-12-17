@@ -63,3 +63,8 @@
 #MozillaGtkWidget button {
     -gtk-icon-source: url("../assets/pm-dropdown-arrow.png");
 }
+
+/* Pale Moon: Gecko fragt den Text deaktivierter Buttons am Knoten label ab (nicht button label); 10.10: fg[INSENSITIVE] = #9c9c9c */
+#MozillaGtkWidget label:disabled {
+    color: #9c9c9c;
+}
