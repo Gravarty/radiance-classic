@@ -1,0 +1,30 @@
+/* Mozilla/Pale Moon zeichnen Reiter (tabbox) nativ ueber GTK: Rahmenflaeche als notebook.frame,
+   Reiter als notebook.top (gewaehlter Reiter :active). Werte wie im GTK2-Original (10.10). */
+#MozillaGtkWidget notebook.frame:not(.top) {
+    background-color: #f7f6f6;
+    background-image: none;
+    border: 1px solid #b8b4b0;
+    border-image: none;
+    border-radius: 3px;
+    box-shadow: inset 1px 1px #ffffff;
+}
+
+#MozillaGtkWidget notebook.top {
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, #f2f1f0, #dad8d5);
+    border-style: solid;
+    border-color: #c8c5c2;
+    border-width: 1px 1px 0 0;
+    border-image: none;
+    border-radius: 3px 3px 0 0;
+    padding: 0 2px 0 3px;
+    box-shadow: inset 0 1px #f9f9f8;
+}
+
+#MozillaGtkWidget notebook.top:active {
+    background-image: linear-gradient(to bottom, #fefefe, #f6f6f5);
+    border-color: #b8b4b0;
+    border-width: 1px 1px 0 1px;
+    padding: 0 2px;
+    box-shadow: inset 0 1px #fdfdfd, 0 1px #f7f6f6;
+}
