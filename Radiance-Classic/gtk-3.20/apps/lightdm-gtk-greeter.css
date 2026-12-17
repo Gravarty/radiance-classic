@@ -110,7 +110,10 @@
     background-image: -gtk-scaled(url("../assets/button-pressed-bg.png"),
                                   url("../assets/button-pressed-bg@2.png"));
     background-size: 100% 100%;
-    border: 1px solid transparent;
+    /* unten kein Rand: Eintrag bleibt wie im Ruhezustand 24px hoch */
+    border-width: 1px 1px 0 1px;
+    border-style: solid;
+    border-color: transparent;
     border-radius: 3px;
     border-image-source: -gtk-scaled(url("../assets/button-pressed.png"),
                                      url("../assets/button-pressed@2.png"));
