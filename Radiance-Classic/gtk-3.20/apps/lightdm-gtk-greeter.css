@@ -36,6 +36,7 @@
 /* Anmelden-Knopf wie der Standard-Knopf (orange) im 10.10-Greeter */
 #login_button:not(:disabled) {
     background-clip: padding-box; /* Hintergrund nicht unter den halbtransparenten Fokusring (sonst eckiger, kraeftiger Ring) */
+    border-radius: 5px; /* Fuellung folgt den runden Rahmenecken */
     background-image: none;
     background-color: #f29974;
     border-image-source: -gtk-scaled(url("../assets/button-default.png"),

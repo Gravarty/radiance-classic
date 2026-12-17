@@ -147,6 +147,7 @@ button:active:disabled {
    exportiert; die Mitte des border-image zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
 button.default:not(.suggested-action):not(.destructive-action):not(:disabled) {
     background-clip: padding-box; /* Hintergrund nicht unter den halbtransparenten Fokusring (sonst eckiger, kraeftiger Ring) */
+    border-radius: 5px; /* Fuellung folgt den runden Rahmenecken */
     background-image: none;
     background-color: #f29974;
     border-image-source: -gtk-scaled(url("assets/button-default.png"),
