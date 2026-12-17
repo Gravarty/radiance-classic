@@ -410,7 +410,9 @@ buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
 }
 
 .linked.vertical > button:backdrop:not(:only-child),
-.linked.vertical > button:disabled:not(:only-child)
+.linked.vertical > button.destructive-action:backdrop:not(:only-child),
+.linked.vertical > button:disabled:not(:only-child),
+.linked.vertical > button.destructive-action:disabled:not(:only-child)
 {
     background-image: inherit;
 }
@@ -422,11 +424,25 @@ buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
                                      to (shade (@button_bg_color, 0.94)));
 }
 
+.linked.vertical > button.destructive-action:not(:only-child) {
+    background-image: -gtk-gradient (linear, left top, right top,
+                                     from (shade (@error_bg_color, 1.1)),
+                                     color-stop (0.5, @error_bg_color),
+                                     to (shade (@error_bg_color, 0.95)));
+}
+
 .linked.vertical > button:hover:not(:only-child) {
     background-image: -gtk-gradient (linear, left top, right top,
                                      from (shade (@button_bg_color, 1.12)),
                                      color-stop (0.5, @button_bg_color),
                                      to (shade (@button_bg_color, 0.96)));
+}
+
+.linked.vertical > button.destructive-action:hover:not(:only-child) {
+    background-image: -gtk-gradient (linear, left top, right top,
+                                     from (shade (@error_bg_color, 1.12)),
+                                     color-stop (0.5, @error_bg_color),
+                                     to (shade (@error_bg_color, 0.96)));
 }
 
 .linked.vertical > button:checked:not(:only-child) {
@@ -435,61 +451,22 @@ buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
                                      to (#e8e8e8));
 }
 
+.linked.vertical > button.destructive-action:checked:not(:only-child) {
+    background-image: -gtk-gradient (linear, left top, right top,
+                                     from (shade (@error_bg_color, 0.80)),
+                                     to (shade (@error_bg_color, 1.2)));
+}
+
 .linked.vertical > button:active:not(:only-child) {
     background-image: -gtk-gradient (linear, left top, right top,
                                      from (#dcdcdc),
                                      to (#f3f3f3));
 }
 
-/* Farbige Tasten in vertikalen Gruppen: wie einzeln (getoente Bilder), nicht der graue Gruppenverlauf */
-.linked.vertical > button.suggested-action:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
-                                     url("assets/button-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:hover:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-green.png"),
-                                     url("assets/button-hover-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:checked:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:active:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:disabled:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-green.png"),
-                                     url("assets/button-disabled-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.destructive-action:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-bg-tint-red.png"),
-                                     url("assets/button-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:hover:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-red.png"),
-                                     url("assets/button-hover-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:checked:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-}
-
 .linked.vertical > button.destructive-action:active:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:disabled:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-red.png"),
-                                     url("assets/button-disabled-bg-tint-red@2.png"));
+    background-image: -gtk-gradient (linear, left top, right top,
+                                     from (shade (@error_bg_color, 0.87)),
+                                     to (shade (@error_bg_color, 1.1)));
 }
 
 .linked.vertical > button:checked:disabled:not(:only-child),
