@@ -4899,10 +4899,10 @@ button.suggested-action:active:focus {
 }
 
 button.suggested-action:disabled {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg.png"),
-                                     url("assets/button-disabled-bg@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-disabled.png"),
-                                     url("assets/button-disabled@2.png"));
+    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-green.png"),
+                                     url("assets/button-disabled-bg-tint-green@2.png"));
+    border-image-source: -gtk-scaled(url("assets/button-disabled-tint-green.png"),
+                                     url("assets/button-disabled-tint-green@2.png"));
 }
 
 button.destructive-action {
@@ -4944,8 +4944,8 @@ button.destructive-action:active:focus {
 }
 
 button.destructive-action:disabled {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg.png"),
-                                     url("assets/button-disabled-bg@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-disabled.png"),
-                                     url("assets/button-disabled@2.png"));
+    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-red.png"),
+                                     url("assets/button-disabled-bg-tint-red@2.png"));
+    border-image-source: -gtk-scaled(url("assets/button-disabled-tint-red.png"),
+                                     url("assets/button-disabled-tint-red@2.png"));
 }
