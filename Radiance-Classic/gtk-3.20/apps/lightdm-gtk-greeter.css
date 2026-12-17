@@ -94,7 +94,7 @@
 }
 
 #panel_window menubar > menuitem,
-#panel_window menubar > menuitem label,
+#panel_window menubar > menuitem > label,
 #panel_window #clock_menuitem,
 #panel_window #host_menuitem {
     color: @fg_color;
