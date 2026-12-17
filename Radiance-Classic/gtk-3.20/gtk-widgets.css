@@ -4883,6 +4883,13 @@ frame > label:not(:last-child) { margin-bottom: -2px; }
    suggested-action = ACTION #00FF00 a=2 ("="), destructive-action = OPERATOR #FF0000 a=1 (Rot der Rechenzeichen).
    Bilder: Murrine-Rendering des getoenten Buttons als Differenz auf die Standard-Assets (Verfahren wie bei Radiance). */
 
+/* Fuellung endet am Rahmen: keine eckigen Fuellungsspitzen ausserhalb der runden Rahmenecken (z.B. in der Infobar) */
+button.suggested-action,
+button.destructive-action {
+    background-clip: padding-box;
+    border-radius: 3px;
+}
+
 button.suggested-action {
     background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
                                      url("assets/button-bg-tint-green@2.png"));
