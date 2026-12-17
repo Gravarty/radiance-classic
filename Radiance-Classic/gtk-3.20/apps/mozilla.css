@@ -117,5 +117,5 @@
     min-height: 0;
     padding: 2px 0 4px 0;
     border-width: 0;
-    background-image: linear-gradient(to bottom, transparent 2px, rgba(54, 53, 50, 0.5) 2px, rgba(54, 53, 50, 0.5) 3px, rgba(78, 77, 74, 0.5) 3px, rgba(78, 77, 74, 0.5) 4px, transparent 4px);
+    background-image: linear-gradient(to bottom, transparent 2px, #dcd5cd 2px, #dcd5cd 3px, #f4f3f0 3px, #f4f3f0 4px, transparent 4px);
 }
