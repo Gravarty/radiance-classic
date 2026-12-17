@@ -4046,14 +4046,14 @@ scale.horizontal trough highlight {
     margin: -2px 0;
     min-height: 1px;
     border-style: solid;
-    border-width: 0 6px;
+    border-width: 0 0 0 6px; /* nur linke Kappe: die rechte liegt unter dem Schieber, sonst ragt die Fuellung bei 0% ueber ihn hinaus */
     border-radius: 0;
     background-color: transparent;
     background-image: -gtk-scaled(url("assets/scale-fill-mid-1104.png"),url("assets/scale-fill-mid-1104@2.png"));
     background-size: 1px 100%;
     background-repeat: repeat-x;
     box-shadow: none;
-    border-image: -gtk-scaled(url("assets/scale-fill-1104.png"),url("assets/scale-fill-1104@2.png")) 0 6 0 6 / 0 6px 0 6px stretch;
+    border-image: -gtk-scaled(url("assets/scale-fill-1104.png"),url("assets/scale-fill-1104@2.png")) 0 0 0 6 / 0 0 0 6px stretch;
 }
 
 scale.horizontal trough {
