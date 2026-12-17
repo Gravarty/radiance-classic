@@ -4904,15 +4904,53 @@ frame > label { min-height: 18px; }
 frame > label:not(:last-child) { margin-bottom: -2px; }
 
 /* Farbige Tasten wie gcalctool 5.32 (10.10): das Programm toent bg[] per gtk_widget_modify_bg (set_tint: (bg*(10-a)+Farbe*a)/10);
-   destructive-action = OPERATOR #FF0000 a=1 (Rot der Rechenzeichen).
+   suggested-action = ACTION #00FF00 a=2 ("="), destructive-action = OPERATOR #FF0000 a=1 (Rot der Rechenzeichen).
    Bilder: Murrine-Rendering des getoenten Buttons als Differenz auf die Standard-Assets (Verfahren wie bei Radiance). */
 
+button.suggested-action {
+    background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
+                                     url("assets/button-bg-tint-green@2.png"));
+    border-image-source: -gtk-scaled(url("assets/button-tint-green.png"),
+                                     url("assets/button-tint-green@2.png"));
+}
 
+button.suggested-action:hover {
+    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-green.png"),
+                                     url("assets/button-hover-bg-tint-green@2.png"));
+    border-image-source: -gtk-scaled(url("assets/button-hover-tint-green.png"),
+                                     url("assets/button-hover-tint-green@2.png"));
+}
 
+button.suggested-action:focus {
+    border-image-source: -gtk-scaled(url("assets/button-focused.png"),
+                                     url("assets/button-focused@2.png"));
+}
 
+button.suggested-action:hover:focus {
+    border-image-source: -gtk-scaled(url("assets/button-focused-hover.png"),
+                                     url("assets/button-focused-hover@2.png"));
+}
 
+button.suggested-action:checked,
+button.suggested-action:active {
+    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
+                                     url("assets/button-pressed-bg-tint-green@2.png"));
+    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-green.png"),
+                                     url("assets/button-pressed-tint-green@2.png"));
+}
 
+button.suggested-action:checked:focus,
+button.suggested-action:active:focus {
+    border-image-source: -gtk-scaled(url("assets/button-pressed-focused.png"),
+                                     url("assets/button-pressed-focused@2.png"));
+}
 
+button.suggested-action:disabled {
+    background-image: -gtk-scaled(url("assets/button-disabled-bg.png"),
+                                     url("assets/button-disabled-bg@2.png"));
+    border-image-source: -gtk-scaled(url("assets/button-disabled.png"),
+                                     url("assets/button-disabled@2.png"));
+}
 
 button.destructive-action {
     background-image: -gtk-scaled(url("assets/button-bg-tint-red.png"),
