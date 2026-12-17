@@ -110,3 +110,12 @@
     min-width: 13px;
     min-height: 13px;
 }
+
+/* Pale Moon: Trennlinie in Menues wie im GTK2-Original von 10.10: 6 px hoch (Gecko: padding + 1 px), dunkle Linie
+   auf Zeile 2, helle auf Zeile 3. Gecko zeichnet hier den Knoten statt des GTK3-Rahmens, daher als Verlauf. */
+#MozillaGtkWidget menu separator {
+    min-height: 0;
+    padding: 2px 0 4px 0;
+    border-width: 0;
+    background-image: linear-gradient(to bottom, transparent 2px, rgba(54, 53, 50, 0.5) 2px, rgba(54, 53, 50, 0.5) 3px, rgba(78, 77, 74, 0.5) 3px, rgba(78, 77, 74, 0.5) 4px, transparent 4px);
+}
