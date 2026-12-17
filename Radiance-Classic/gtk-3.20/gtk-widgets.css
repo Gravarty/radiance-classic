@@ -3316,62 +3316,15 @@ headerbar button:checked:disabled {
                                      url("assets/radiance-button-toolbar@2.png"));
 }
 
-/* Farbige Tasten der Kopfleiste: Fuellung wie der Toolbar-Button, getoent mit der gcalctool-Palette
- * (Gruen #00FF00 Staerke 2 = suggested-action, Rot #FF0000 Staerke 1 = destructive-action) */
+/* Farbige Tasten in der Kopfleiste: wie im Fenster der gcalctool-getoente Button (Bilder oben), mit Fensterschriftfarbe */
 headerbar button.suggested-action:not(:disabled),
 headerbar button.destructive-action:not(:disabled) {
-    background-clip: padding-box;
-    border-radius: 4px;
+    color: @fg_color;
 }
 
-headerbar button.suggested-action:not(:disabled) {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
-                                     url("assets/radiance-button-toolbar@2.png"));
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@dark_bg_color, 1.10), #00ff00, 0.2)),
-                                     to (mix (shade (@dark_bg_color, 1.00), #00ff00, 0.2)));
-}
-
-headerbar button.suggested-action:hover:not(:disabled) {
-    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
-                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@dark_bg_color, 1.20), #00ff00, 0.2)),
-                                     to (mix (shade (@dark_bg_color, 1.10), #00ff00, 0.2)));
-}
-
-headerbar button.suggested-action:active:not(:disabled),
-headerbar button.suggested-action:checked:not(:disabled) {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active.png"),
-                                     url("assets/radiance-button-toolbar-active@2.png"));
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@dark_bg_color, 0.94), #00ff00, 0.2)),
-                                     to (mix (shade (@dark_bg_color, 1.02), #00ff00, 0.2)));
-}
-
-headerbar button.destructive-action:not(:disabled) {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
-                                     url("assets/radiance-button-toolbar@2.png"));
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@dark_bg_color, 1.10), #ff0000, 0.1)),
-                                     to (mix (shade (@dark_bg_color, 1.00), #ff0000, 0.1)));
-}
-
-headerbar button.destructive-action:hover:not(:disabled) {
-    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
-                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@dark_bg_color, 1.20), #ff0000, 0.1)),
-                                     to (mix (shade (@dark_bg_color, 1.10), #ff0000, 0.1)));
-}
-
-headerbar button.destructive-action:active:not(:disabled),
-headerbar button.destructive-action:checked:not(:disabled) {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active.png"),
-                                     url("assets/radiance-button-toolbar-active@2.png"));
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@dark_bg_color, 0.94), #ff0000, 0.1)),
-                                     to (mix (shade (@dark_bg_color, 1.02), #ff0000, 0.1)));
+headerbar button.suggested-action:not(:disabled) *,
+headerbar button.destructive-action:not(:disabled) * {
+    text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
 }
 
 headerbar separator,
