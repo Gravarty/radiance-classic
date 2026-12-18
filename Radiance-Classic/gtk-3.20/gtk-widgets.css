@@ -40,31 +40,24 @@ assistant .sidebar {
 /**********
  * button *
  **********/
+/* Nachbau von murrine_draw_button (GTK2 Ambiance 10.10, os=1), ohne Bilder: aeusserer Ring (Relief) = transparenter 1px-Rand mit Verlauf,
+   dunkler Rahmen = innerer Schatten 1px, Lichtkante = innerer Schatten 2px, Fuellung = Verlauf mit gradient_shades 1.1/1.0/1.0/0.9,
+   Glow = weicher innerer Schatten (glowstyle 5, glow_shade 1.1). Farben als Formeln aus bg[NORMAL] #cdcdcd. */
 button {
     padding: 5px 5px;
-
-    /* Murrine-Rendering (GTK2 Ambiance 10.10): Rahmen als border-image, Verlauf als Hintergrundbild (das border-image zeichnet die Mitte nicht) */
-    background-image: -gtk-scaled(url("assets/button-bg.png"),
-                                     url("assets/button-bg@2.png"));
-    background-size: 100% 100%;
-
     color: @fg_color;
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
-
     border: 1px solid transparent;
-    border-radius: 3px;
-    border-image-source: -gtk-scaled(url("assets/button.png"),
-                                     url("assets/button@2.png"));
-
-    /* all button border images have the same size and are sliced in the same way */
-    border-image-width: 10px 12px 10px 12px;
-    border-image-slice: 10 12 10 12;
-    border-image-repeat: stretch;
+    border-radius: 5px;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: auto;
+    border-image-source: none;
 }
 
 button.flat {
     background-image: none;
-    border-image-source: none;
+    box-shadow: none;
     border-color: transparent;
 }
 
@@ -73,130 +66,227 @@ button.link.text-button > label {
     text-decoration-line: underline;
 }
 
-
-button.flat:backdrop {
-    border-image-source: none;
+button.flat:backdrop,
+button.flat:disabled,
+button.flat:disabled:backdrop {
+    background-image: none;
     background-color: transparent;
+    box-shadow: none;
+    border-color: transparent;
 }
 
 
-button:focus {
-    border-image-source: -gtk-scaled(url("assets/button-focused.png"),
-                                     url("assets/button-focused@2.png"));
+button {
+    background-image: linear-gradient(to bottom, shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.1) 4%, mix (#cdcdcd, #dfd7cf, 0.4) 49%, mix (#cdcdcd, #dfd7cf, 0.4) 49%, shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), 0.04), alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.92);
 }
 
 button:hover {
-    background-image: -gtk-scaled(url("assets/button-hover-bg.png"),
-                                     url("assets/button-hover-bg@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-hover.png"),
-                                     url("assets/button-hover@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.1) 4%, mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4) 49%, mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4) 49%, shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), 0.04), alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.92);
+}
+
+button:checked,
+button:active {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 1.0) 3px, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 1.0) 3px, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.1) 4%, mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4) 49%, mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4) 49%, shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 1.02);
+}
+
+button:disabled {
+    background-image: linear-gradient(to bottom, shade (mix (@bg_color, #e2e1e1, 0.6), 1.033) 4%, mix (@bg_color, #e2e1e1, 0.6) 49%, mix (@bg_color, #e2e1e1, 0.6) 49%, shade (mix (@bg_color, #e2e1e1, 0.6), 0.967) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.05), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.0490015999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.1672899999999997), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.975),
+                inset 0 1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.0);
+}
+
+button:focus {
+    background-image: linear-gradient(to bottom, shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.1) 4%, mix (#cdcdcd, #dfd7cf, 0.4) 49%, mix (#cdcdcd, #dfd7cf, 0.4) 49%, shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), 0.04), alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
 button:hover:focus {
-    border-image-source: -gtk-scaled(url("assets/button-focused-hover.png"),
-                                     url("assets/button-focused-hover@2.png"));
-}
-
-
-
-button:disabled {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg.png"),
-                                     url("assets/button-disabled-bg@2.png"));
-
-    text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
-    border-image-source: -gtk-scaled(url("assets/button-disabled.png"),
-                                     url("assets/button-disabled@2.png"));
-}
-
-button.flat:disabled,
-button.flat:disabled:backdrop {
-    background-color: transparent;
-    border-image-source: none;
-}
-
-/* Gedrueckt/umgeschaltet: aus dem echten eingedrueckten GTK2-Rendering (Murrine, Toggle aktiv); Rahmen als
-   border-image, Verlauf als Hintergrundbild (die Mitte des border-image zeichnet GTK3 nicht). */
-button:checked,
-button:active {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg.png"),
-                                  url("assets/button-pressed-bg@2.png"));
-    background-size: 100% 100%;
-    border-image-source: -gtk-scaled(url("assets/button-pressed.png"),
-                                     url("assets/button-pressed@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.1) 4%, mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4) 49%, mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4) 49%, shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), 0.04), alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
 button:checked:focus,
 button:active:focus {
-    border-image-source: -gtk-scaled(url("assets/button-pressed-focused.png"),
-                                     url("assets/button-pressed-focused@2.png"));
+    background-image: linear-gradient(to bottom, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 1.0) 3px, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 1.0) 3px, alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.1) 4%, mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4) 49%, mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4) 49%, shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
+/* Standard-Button: Murrine default_button_color = shade (selected_bg, 1.1), 80% in die Fuellung gemischt */
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled) {
+    background-image: linear-gradient(to bottom, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1592), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
+}
 
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover {
+    background-image: linear-gradient(to bottom, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1592), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
+}
 
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
+}
 
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus {
+    background-image: linear-gradient(to bottom, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1592), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
 
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus {
+    background-image: linear-gradient(to bottom, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1592), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
+button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
 
 button:checked:disabled,
 button:active:disabled {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (#e3e3e3),
-                                     to (#f3f3f3));
-    border-image-source: -gtk-scaled(url("assets/button-active-disabled.png"),
-                                     url("assets/button-active-disabled@2.png"));
-}
-
-/* Standard-Button eines Dialogs: in GTK2 (Murrine) orange gefuellt. Assets aus dem Original-Murrine-Zeichencode
-   exportiert; die Mitte des border-image zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled) {
-    background-clip: padding-box; /* Hintergrund nicht unter den halbtransparenten Fokusring (sonst eckiger, kraeftiger Ring) */
-    border-radius: 5px; /* Fuellung folgt den runden Rahmenecken */
-    background-image: none;
-    background-color: #f29974;
-    border-image-source: -gtk-scaled(url("assets/button-default.png"),
-                                     url("assets/button-default@2.png"));
-}
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover {
-    background-image: none;
-    background-color: #f39975;
-    border-image-source: -gtk-scaled(url("assets/button-default-hover.png"),
-                                     url("assets/button-default-hover@2.png"));
-}
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus {
-    background-image: none;
-    background-color: #f29974;
-    border-image-source: -gtk-scaled(url("assets/button-default-focused.png"),
-                                     url("assets/button-default-focused@2.png"));
-}
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus:hover {
-    background-image: none;
-    background-color: #f39975;
-    border-image-source: -gtk-scaled(url("assets/button-default-focused-hover.png"),
-                                     url("assets/button-default-focused-hover@2.png"));
-}
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:hover,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus:hover,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:hover,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
-button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus:hover {
-    background-image: none;
-    background-color: #ef9773;
-    border-image-source: -gtk-scaled(url("assets/button-default-active.png"),
-                                     url("assets/button-default-active@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (@bg_color, #e2e1e1, 0.6), 1.033) 4%, mix (@bg_color, #e2e1e1, 0.6) 49%, mix (@bg_color, #e2e1e1, 0.6) 49%, shade (mix (@bg_color, #e2e1e1, 0.6), 0.967) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.05), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.0490015999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.1672899999999997), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.975),
+                inset 0 1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.0);
 }
 
 /******************
  * Linked Widgets *
  *****************/
 .linked entry,
-.linked button,
-.linked combobox box.linked button,
-.horizontal.linked entry,
-.horizontal.linked button,
-.horizontal.linked combobox box.linked button,
-combobox entry + box.linked button {
+.horizontal.linked entry{
     border-radius: 0;
     border-image-width: 10px 0 10px 0;
     border-width: 1px 0 1px 0;
@@ -204,47 +294,22 @@ combobox entry + box.linked button {
 }
 
 .linked entry:dir(rtl),
-.linked button:dir(rtl),
-.linked combobox box.linked button:dir(rtl),
-.horizontal.linked entry:dir(rtl),
-.horizontal.linked button:dir(rtl),
-.horizontal.linked combobox box.linked button:dir(rtl),
-combobox entry + box.linked button:dir(rtl) {
+.horizontal.linked entry:dir(rtl){
     box-shadow: inset 1px 0 @borders;
 }
 
 .linked entry:first-child,
 .linked entry:last-child:dir(rtl),
-.linked button:first-child,
-.linked button:last-child:dir(rtl),
-.linked combobox:first-child box.linked button,
-.linked combobox:last-child box.linked button:dir(rtl),
 .horizontal.linked entry:first-child,
-.horizontal.linked entry:last-child:dir(rtl),
-.horizontal.linked button:first-child,
-.horizontal.linked button:last-child:dir(rtl),
-.horizontal.linked combobox:first-child box.linked button,
-.horizontal.linked combobox:last-child box.linked button:dir(rtl),
-combobox:first-child entry + box.linked button,
-combobox:last-child entry + box.linked button:dir(rtl) {
+.horizontal.linked entry:last-child:dir(rtl){
     border-image-width: 10px 0 10px 12px;
     border-radius: 3px 0 0 3px;
 }
 
 .linked entry:last-child,
 .linked entry:first-child:dir(rtl),
-.linked button:last-child,
-.linked button:first-child:dir(rtl),
-.linked combobox:last-child box.linked button,
-.linked combobox:first-child box.linked button:dir(rtl),
 .horizontal.linked entry:last-child,
-.horizontal.linked entry:first-child:dir(rtl),
-.horizontal.linked button:last-child,
-.horizontal.linked button:first-child:dir(rtl),
-.horizontal.linked combobox:last-child box.linked button,
-.horizontal.linked combobox:first-child box.linked button:dir(rtl),
-combobox:last-child entry + box.linked button,
-combobox:first-child entry + box.linked button:dir(rtl) {
+.horizontal.linked entry:first-child:dir(rtl){
     border-image-width: 10px 12px 10px 0;
     border-radius: 0 8px 8px 0;
     box-shadow: none;
@@ -252,23 +317,10 @@ combobox:first-child entry + box.linked button:dir(rtl) {
 
 .linked entry:only-child,
 .linked entry:only-child:dir(rtl),
-.linked button:only-child,
-.linked button:only-child:dir(rtl),
-.linked combobox:only-child box.linked button,
-.linked combobox:only-child box.linked button:dir(rtl),
 .horizontal.linked entry:only-child,
 .horizontal.linked entry:only-child:dir(rtl),
-.horizontal.linked button:only-child,
-.horizontal.linked button:only-child:dir(rtl),
-.horizontal.linked combobox:only-child box.linked button,
-.horizontal.linked combobox:only-child box.linked button:dir(rtl),
 .vertical.linked entry:only-child,
-.vertical.linked entry:only-child:dir(rtl),
-.vertical.linked button:only-child,
-.vertical.linked button:only-child:dir(rtl),
-.vertical.linked combobox:only-child box.linked button,
-.vertical.linked combobox:only-child box.linked button:dir(rtl),
-combobox:only-child entry + box.linked button:dir(rtl) {
+.vertical.linked entry:only-child:dir(rtl){
     border-image-width: 10px 12px 10px 12px;
     border-radius: 3px;
     border-width: 1px;
@@ -295,29 +347,20 @@ combobox:only-child entry + box.linked button:dir(rtl) {
     box-shadow: none;
 }
 
-.vertical.linked entry,
-.vertical.linked > button,
-.vertical.linked combobox box.linked button,
-combobox entry + box.linked button {
+.vertical.linked entry{
     border-radius: 0;
     border-image-width: 0 12px 0 12px;
     border-width: 0 1px 0 1px;
     box-shadow: inset 0 1px @borders;
 }
 
-.vertical.linked entry:first-child,
-.vertical.linked > button:first-child,
-.vertical.linked combobox:first-child box.linked button,
-combobox:first-child entry + box.linked button {
+.vertical.linked entry:first-child{
     border-image-width: 10px 12px 0 12px;
     border-radius: 3px 3px 0 0;
     box-shadow: none;
 }
 
-.vertical.linked entry:last-child,
-.vertical.linked > button:last-child,
-.vertical.linked combobox:last-child box.linked button,
-combobox:last-child entry + box.linked button {
+.vertical.linked entry:last-child{
     border-image-width: 0 12px 10px 12px;
     border-radius: 0 0 8px 8px;
 }
@@ -348,227 +391,81 @@ combobox:last-child entry + box.linked button {
     border-radius: 0;
 }
 
-headerbar .linked button,
-headerbar .horizontal.linked button {
-    box-shadow: inset 1px 0 @panel_lighter_color,
-                inset -1px 0 @dark_borders;
-}
-
-headerbar .linked button:first-child,
-headerbar .horizontal.linked button:first-child {
-    box-shadow: inset -1px 0 @dark_borders;
-}
-
-headerbar .linked button:last-child,
-headerbar .horizontal.linked button:last-child {
-    box-shadow: inset 1px 0 @panel_lighter_color
-}
-
-headerbar .linked button:active,
-headerbar .horizontal.linked button:active,
-headerbar .linked button:disabled,
-headerbar .horizontal.linked button:disabled {
-    box-shadow: none;
-}
-
-headerbar .linked button:only-child,
-headerbar .horizontal.linked button:only-child {
-    box-shadow: none;
-}
-
-/* Farbige Tasten in verbundenen Kopfleisten-Gruppen: Trennlinie wie im Fenster (inset -1px @borders), nicht die schwarz/weisse Kopfleisten-Doppellinie */
-headerbar .linked button.suggested-action,
-headerbar .linked button.suggested-action:first-child,
-headerbar .horizontal.linked button.suggested-action,
-headerbar .horizontal.linked button.suggested-action:first-child,
-headerbar .linked button.destructive-action,
-headerbar .linked button.destructive-action:first-child,
-headerbar .horizontal.linked button.destructive-action,
-headerbar .horizontal.linked button.destructive-action:first-child {
-    box-shadow: inset -1px 0 @borders;
-}
-
-headerbar .linked button.suggested-action:last-child,
-headerbar .linked button.suggested-action:only-child,
-headerbar .horizontal.linked button.suggested-action:last-child,
-headerbar .horizontal.linked button.suggested-action:only-child,
-headerbar .linked button.destructive-action:last-child,
-headerbar .linked button.destructive-action:only-child,
-headerbar .horizontal.linked button.destructive-action:last-child,
-headerbar .horizontal.linked button.destructive-action:only-child {
-    box-shadow: none;
-}
-
-.horizontal.linked button:not(:only-child) {
-    background-clip: padding-box;
-}
-
-.horizontal.linked button.suggested-action:first-child,
-.horizontal.linked button.destructive-action:first-child {
-    border-left-width: 1px;
-    border-radius: 5px 0 0 5px;
-}
-
-.horizontal.linked button.suggested-action:not(:only-child):not(:first-child):not(:last-child) {
-    border-radius: 0;
-}
-
-.horizontal.linked button.suggested-action:last-child,
-.horizontal.linked button.destructive-action:last-child {
-    border-right-width: 1px;
-    border-radius: 0 5px 5px 0;
-}
-
-/* Buttons im Dialog-Aktionsbereich: GTK3 markiert die Gruppe als .linked, in 10.10 stehen die Buttons einzeln
-   (GTK2 button-spacing 6) */
-buttonbox.dialog-action-area.linked.horizontal button,
-buttonbox.dialog-action-area.linked.horizontal button:first-child,
-buttonbox.dialog-action-area.linked.horizontal button:last-child,
-buttonbox.dialog-action-area.linked.horizontal button:only-child {
-    border-image-width: 10px 12px 10px 12px;
-    border-radius: 3px;
-    border-width: 1px;
-    box-shadow: none;
-}
-
-buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
-    margin-left: 6px;
-}
-
-.linked.vertical > button:backdrop:not(:only-child),
-.linked.vertical > button:disabled:not(:only-child)
-{
-    background-image: inherit;
-}
-
-.linked.vertical > button:not(:only-child) {
-    background-image: -gtk-gradient (linear, left top, right top,
-                                     from (shade (@button_bg_color, 1.08)),
-                                     color-stop (0.5, @button_bg_color),
-                                     to (shade (@button_bg_color, 0.94)));
-}
-
-.linked.vertical > button:hover:not(:only-child) {
-    background-image: -gtk-gradient (linear, left top, right top,
-                                     from (shade (@button_bg_color, 1.12)),
-                                     color-stop (0.5, @button_bg_color),
-                                     to (shade (@button_bg_color, 0.96)));
-}
-
-.linked.vertical > button:checked:not(:only-child) {
-    background-image: -gtk-gradient (linear, left top, right top,
-                                     from (#cecece),
-                                     to (#e8e8e8));
-}
-
-.linked.vertical > button:active:not(:only-child) {
-    background-image: -gtk-gradient (linear, left top, right top,
-                                     from (#dcdcdc),
-                                     to (#f3f3f3));
-}
-
-/* Farbige Tasten in vertikalen Gruppen: wie einzeln (getoente Bilder), nicht der graue Gruppenverlauf */
-.linked.vertical > button.suggested-action:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
-                                     url("assets/button-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:hover:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-green.png"),
-                                     url("assets/button-hover-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:checked:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:active:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.suggested-action:disabled:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-green.png"),
-                                     url("assets/button-disabled-bg-tint-green@2.png"));
-}
-
-.linked.vertical > button.destructive-action:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-bg-tint-red.png"),
-                                     url("assets/button-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:hover:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-red.png"),
-                                     url("assets/button-hover-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:checked:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:active:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button.destructive-action:disabled:not(:only-child) {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-red.png"),
-                                     url("assets/button-disabled-bg-tint-red@2.png"));
-}
-
-.linked.vertical > button:checked:disabled:not(:only-child),
-.linked.vertical > button:active:disabled:not(:only-child) {
-    background-image: -gtk-gradient (linear, left top, right top,
-                                     from (#e3e3e3),
-                                     to (#f3f3f3));
-}
-
-.linked.vertical > button:checked:disabled:backdrop:not(:only-child) {
-    background-image: -gtk-gradient (linear, left top, right top,
-                                     from (mix (#e3e3e3, @bg_color, 0.5)),
-                                     to (mix (#f3f3f3, @bg_color, 0.5)));
-}
-
-.linked.vertical > button {
-    box-shadow: none;
-}
-
-.linked.vertical > button:not(:last-child) {
-    box-shadow: inset 0 -1px 0 0 @borders;
-}
-
-.linked.vertical > button:first-child:not(:last-child) {
-    border-width: 1px 1px 0 1px;
-    border-radius: 3px 3px 0 0;
-    border-image-width: 10px 12px 0 12px;
-}
-
-.linked.vertical > button:not(:first-child):not(:last-child) {
-    border-radius: 0;
-    border-width: 0 1px 0 1px;
-    border-image-width: 0 12px 0 12px;
-}
-
-.linked.vertical > button:last-child:not(:first-child) {
-    border-radius: 0 0 8px 8px;
-    border-width: 0 1px 1px 1px;
-    border-image-width: 0 12px 10px 12px;
-}
-
 *:link,
 *:link:backdrop {
   color: @link_color;
 }
 
-button separator {
-    color: shade(@bg_color, 1.30);
-}
-
 /* actionbar */
 actionbar > revealer > box {
     padding: 6px;
+}
+
+/* Verbundene Tasten: 10.10 hat keine Gruppen (jeder Button einzeln); hier stossen die Buttons mit gemeinsamer Kante aneinander (Rahmen ueberlappen 2px), runde Ecken nur aussen */
+.linked:not(.vertical) > button:not(:last-child):not(:only-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.linked:not(.vertical) > button:not(:first-child):not(:only-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    margin-left: -2px;
+}
+
+.linked.vertical > button:not(:last-child):not(:only-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.linked.vertical > button:not(:first-child):not(:only-child) {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: -2px;
+}
+
+.linked:not(.vertical) > combobox:not(:last-child):not(:only-child) button,
+.linked:not(.vertical) > menubutton:not(:last-child):not(:only-child) > button {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.linked:not(.vertical) > combobox:not(:first-child):not(:only-child) button,
+.linked:not(.vertical) > menubutton:not(:first-child):not(:only-child) > button {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.linked:not(.vertical) > combobox:not(:first-child):not(:only-child),
+.linked:not(.vertical) > menubutton:not(:first-child):not(:only-child) {
+    margin-left: -2px;
+}
+
+.linked.vertical > combobox:not(:last-child):not(:only-child) button,
+.linked.vertical > menubutton:not(:last-child):not(:only-child) > button {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.linked.vertical > combobox:not(:first-child):not(:only-child) button,
+.linked.vertical > menubutton:not(:first-child):not(:only-child) > button {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.linked.vertical > combobox:not(:first-child):not(:only-child),
+.linked.vertical > menubutton:not(:first-child):not(:only-child) {
+    margin-top: -2px;
+}
+
+/* Buttons im Dialog-Aktionsbereich: GTK3 markiert die Gruppe als .linked, in 10.10 stehen die Buttons einzeln (GTK2 button-spacing 6) */
+buttonbox.dialog-action-area.linked.horizontal button {
+    border-radius: 5px;
+    margin-left: 0;
+}
+
+buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
+    margin-left: 6px;
 }
 
 /**************
@@ -754,6 +651,7 @@ treeview.view header button:active {
     border-radius: 0;
     border-width: 0 1px 1px 0;
     border-image: none;
+    box-shadow: none;
 }
 
 treeview.view header button {
@@ -787,6 +685,7 @@ treeview.view header button:hover {
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
+    box-shadow: none;
 }
 
 treeview.view header button:hover:backdrop {
@@ -796,6 +695,7 @@ treeview.view header button:hover:backdrop {
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
+    box-shadow: none;
 }
 
 
@@ -809,6 +709,7 @@ notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focu
     border-radius: 0;
     border-width: 0 1px 1px 0;
     border-image: none;
+    box-shadow: none;
 }
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat),
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus,
@@ -836,6 +737,7 @@ notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):acti
     border-radius: 0;
     border-width: 0 1px 1px 0;
     border-image: none;
+    box-shadow: none;
 }
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):backdrop,
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:backdrop,
@@ -860,6 +762,7 @@ notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):acti
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
+    box-shadow: none;
 }
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):hover:backdrop,
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:hover:backdrop,
@@ -871,6 +774,7 @@ notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):acti
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
+    box-shadow: none;
 }
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):last-child,
 notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:last-child,
@@ -2621,6 +2525,7 @@ spinbutton button:disabled {
     border-image: none;
     border-radius: 0;
     border-width: 0;
+    box-shadow: none;
 }
 
 spinbutton.horizontal button:focus:active {
@@ -2628,6 +2533,7 @@ spinbutton.horizontal button:focus:active {
     border-image: none;
     border-radius: 0;
     border-width: 0;
+    box-shadow: none;
 }
 
 spinbutton.horizontal button,
@@ -3216,8 +3122,13 @@ headerbar:disabled {
 headerbar button,
 headerbar button:disabled {
     background: transparent;
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
-                                     url("assets/radiance-button-toolbar@2.png"));
+    border-color: rgba (191, 159, 159, 0.031) rgba (191, 159, 159, 0.031) rgba (242, 241, 240, 0) rgba (191, 159, 159, 0.031);
+    box-shadow: inset 0 0 0 2px rgba (255, 255, 255, 0.294),
+                inset 0 2px 0 0 rgba (255, 255, 255, 0.294),
+                inset 0 -2px 0 0 rgba (255, 255, 255, 0.294),
+                inset 0 0 0 1px rgba (185, 172, 157, 0.973),
+                inset 0 1px 0 0 rgba (185, 172, 157, 0.973),
+                inset 0 -1px 0 0 rgba (192, 179, 167, 1);
     padding: 9px;
     color: @dark_fg_color;
 }
@@ -3258,21 +3169,36 @@ headerbar button:disabled * {
 }
 
 headerbar button:focus {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-focused.png"),
-                                     url("assets/radiance-button-toolbar-focused@2.png"));
+    border-color: rgba (200, 145, 127, 0.055) rgba (200, 145, 127, 0.055) rgba (242, 241, 240, 0) rgba (200, 145, 127, 0.055);
+    box-shadow: inset 0 0 0 2px rgba (255, 255, 255, 0.294),
+                inset 0 2px 0 0 rgba (255, 255, 255, 0.294),
+                inset 0 -2px 0 0 rgba (255, 255, 255, 0.294),
+                inset 0 0 0 1px rgba (215, 147, 117, 0.992),
+                inset 0 1px 0 0 rgba (215, 147, 117, 0.992),
+                inset 0 -1px 0 0 rgba (206, 111, 71, 1);
 }
 
 headerbar button:active,
 headerbar button:checked {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active.png"),
-                                     url("assets/radiance-button-toolbar-active@2.png"));
+    border-color: rgba (191, 191, 159, 0.031) rgba (225, 210, 210, 0.067) rgba (236, 236, 227, 0.106) rgba (225, 210, 210, 0.067);
+    box-shadow: inset 0 0 0 2px rgba (0, 0, 0, 0.059),
+                inset 0 2px 0 0 rgba (0, 0, 0, 0.094),
+                inset 0 -2px 0 0 rgba (0, 0, 0, 0.027),
+                inset 0 0 0 1px rgba (188, 175, 161, 0.973),
+                inset 0 1px 0 0 rgba (193, 179, 167, 0.973),
+                inset 0 -1px 0 0 rgba (184, 171, 156, 0.973);
 }
 
 headerbar button:active:focus,
 headerbar button:checked:focus,
 headerbar button:hover:focus {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-active-focused.png"),
-                                     url("assets/radiance-button-toolbar-active-focused@2.png"));
+    border-color: rgba (216, 137, 118, 0.051) rgba (232, 185, 174, 0.086) rgba (231, 215, 207, 0.125) rgba (232, 185, 174, 0.086);
+    box-shadow: inset 0 0 0 2px rgba (0, 0, 0, 0.059),
+                inset 0 2px 0 0 rgba (0, 0, 0, 0.094),
+                inset 0 -2px 0 0 rgba (0, 0, 0, 0.027),
+                inset 0 0 0 1px rgba (210, 129, 93, 0.992),
+                inset 0 1px 0 0 rgba (206, 110, 67, 0.992),
+                inset 0 -1px 0 0 rgba (215, 146, 117, 0.992);
 }
 
 headerbar button:backdrop,
@@ -3280,8 +3206,13 @@ headerbar button:disabled:backdrop,
 headerbar button:checked:backdrop {
     color: @backdrop_dark_fg_color;
     background-color: transparent;
-    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
-                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
+    border-color: rgba (191, 159, 159, 0.031) rgba (191, 159, 159, 0.031) rgba (242, 241, 240, 0) rgba (191, 159, 159, 0.031);
+    box-shadow: inset 0 0 0 2px rgba (255, 255, 255, 0.196),
+                inset 0 2px 0 0 rgba (255, 255, 255, 0.196),
+                inset 0 -2px 0 0 rgba (255, 255, 255, 0.196),
+                inset 0 0 0 1px rgba (184, 172, 157, 0.973),
+                inset 0 1px 0 0 rgba (184, 172, 157, 0.973),
+                inset 0 -1px 0 0 rgba (192, 178, 167, 1);
 }
 
 headerbar button:backdrop *,
@@ -3291,8 +3222,13 @@ headerbar button:checked:backdrop * {
 }
 
 headerbar button:active:backdrop {
-    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar-active.png"),
-                                     url("assets/radiance-backdrop-button-toolbar-active@2.png"));
+    border-color: rgba (191, 191, 159, 0.031) rgba (225, 210, 210, 0.067) rgba (236, 236, 227, 0.106) rgba (225, 210, 210, 0.067);
+    box-shadow: inset 0 0 0 2px rgba (0, 0, 0, 0.039),
+                inset 0 2px 0 0 rgba (0, 0, 0, 0.063),
+                inset 0 -2px 0 0 rgba (0, 0, 0, 0.012),
+                inset 0 0 0 1px rgba (188, 175, 161, 0.973),
+                inset 0 1px 0 0 rgba (193, 179, 167, 0.973),
+                inset 0 -1px 0 0 rgba (184, 171, 156, 0.973);
 }
 
 headerbar button:hover,
@@ -3303,8 +3239,13 @@ headerbar button:backdrop:checked {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@dark_bg_color, 1.2)),
                                      to (shade (@dark_bg_color, 1.1)));
-    border-image-source: -gtk-scaled(url("assets/radiance-backdrop-button-toolbar.png"),
-                                     url("assets/radiance-backdrop-button-toolbar@2.png"));
+    border-color: rgba (191, 159, 159, 0.031) rgba (191, 159, 159, 0.031) rgba (242, 241, 240, 0) rgba (191, 159, 159, 0.031);
+    box-shadow: inset 0 0 0 2px rgba (255, 255, 255, 0.196),
+                inset 0 2px 0 0 rgba (255, 255, 255, 0.196),
+                inset 0 -2px 0 0 rgba (255, 255, 255, 0.196),
+                inset 0 0 0 1px rgba (184, 172, 157, 0.973),
+                inset 0 1px 0 0 rgba (184, 172, 157, 0.973),
+                inset 0 -1px 0 0 rgba (192, 178, 167, 1);
 }
 
 headerbar .linked button.text-button:checked {
@@ -3359,16 +3300,26 @@ headerbar button:disabled {
 }
 
 headerbar button:disabled {
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar-disabled.png"),
-                                     url("assets/radiance-button-toolbar-disabled@2.png"));
+    border-color: rgba (191, 159, 159, 0.016) rgba (191, 159, 159, 0.016) rgba (255, 255, 255, 0) rgba (191, 159, 159, 0.016);
+    box-shadow: inset 0 0 0 2px rgba (255, 255, 255, 0.141),
+                inset 0 2px 0 0 rgba (255, 255, 255, 0.141),
+                inset 0 -2px 0 0 rgba (255, 255, 255, 0.141),
+                inset 0 0 0 1px rgba (185, 172, 157, 0.467),
+                inset 0 1px 0 0 rgba (185, 172, 157, 0.467),
+                inset 0 -1px 0 0 rgba (192, 179, 167, 0.478);
 }
 
 headerbar button:checked:disabled {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@dark_bg_color, 0.94)),
                                      to (shade (@dark_bg_color, 1.02)));
-    border-image-source: -gtk-scaled(url("assets/radiance-button-toolbar.png"),
-                                     url("assets/radiance-button-toolbar@2.png"));
+    border-color: rgba (191, 159, 159, 0.031) rgba (191, 159, 159, 0.031) rgba (242, 241, 240, 0) rgba (191, 159, 159, 0.031);
+    box-shadow: inset 0 0 0 2px rgba (255, 255, 255, 0.294),
+                inset 0 2px 0 0 rgba (255, 255, 255, 0.294),
+                inset 0 -2px 0 0 rgba (255, 255, 255, 0.294),
+                inset 0 0 0 1px rgba (185, 172, 157, 0.973),
+                inset 0 1px 0 0 rgba (185, 172, 157, 0.973),
+                inset 0 -1px 0 0 rgba (192, 179, 167, 1);
 }
 
 /* Farbige Tasten in der Kopfleiste: wie im Fenster der gcalctool-getoente Button (Bilder oben), mit Fensterschriftfarbe */
@@ -3833,87 +3784,190 @@ toolbar.osd button.destructive-action:active {
     -gtk-icon-shadow: none;
 }
 
-/* Farbige Tasten mit .osd: wie normale farbige Tasten (getoente Bilder, Rahmen), kein flaches eckiges OSD-Feld */
-button.osd.suggested-action:not(:disabled) {
-    color: @fg_color;
-    padding: 5px;
-    border-image-slice: 10 12 10 12;
-    border-image-width: 10px 12px 10px 12px;
-    border-image-repeat: stretch;
-    border-radius: 3px;
-    background-clip: padding-box;
-    background-size: 100% 100%;
-    -gtk-icon-shadow: none;
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
-                                     url("assets/button-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-tint-green.png"),
-                                     url("assets/button-tint-green@2.png"));
-}
-
-button.osd.suggested-action:hover:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-green.png"),
-                                     url("assets/button-hover-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-hover-tint-green.png"),
-                                     url("assets/button-hover-tint-green@2.png"));
-}
-
-button.osd.suggested-action:active:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-green.png"),
-                                     url("assets/button-pressed-tint-green@2.png"));
-}
-
-button.osd.suggested-action:checked:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-green.png"),
-                                     url("assets/button-pressed-tint-green@2.png"));
-}
-
+/* Farbige Tasten mit .osd: wie normale farbige Tasten, kein flaches eckiges OSD-Feld */
+button.osd.suggested-action:not(:disabled),
 button.osd.destructive-action:not(:disabled) {
     color: @fg_color;
     padding: 5px;
-    border-image-slice: 10 12 10 12;
-    border-image-width: 10px 12px 10px 12px;
-    border-image-repeat: stretch;
-    border-radius: 3px;
-    background-clip: padding-box;
-    background-size: 100% 100%;
+    border-radius: 5px;
     -gtk-icon-shadow: none;
     background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-bg-tint-red.png"),
-                                     url("assets/button-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-tint-red.png"),
-                                     url("assets/button-tint-red@2.png"));
 }
 
-button.osd.destructive-action:hover:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-red.png"),
-                                     url("assets/button-hover-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-hover-tint-red.png"),
-                                     url("assets/button-hover-tint-red@2.png"));
+button.osd.suggested-action:not(:disabled) {
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92);
 }
 
-button.osd.destructive-action:active:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-red.png"),
-                                     url("assets/button-pressed-tint-red@2.png"));
+button.osd.suggested-action:not(:disabled):hover {
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92);
 }
 
-button.osd.destructive-action:checked:not(:disabled) {
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-red.png"),
-                                     url("assets/button-pressed-tint-red@2.png"));
+button.osd.suggested-action:not(:disabled):checked,
+button.osd.suggested-action:not(:disabled):active {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02);
+}
+
+button.osd.suggested-action:not(:disabled):focus {
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.osd.suggested-action:not(:disabled):hover:focus {
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.osd.suggested-action:not(:disabled):checked:focus,
+button.osd.suggested-action:not(:disabled):active:focus {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.osd.destructive-action:not(:disabled) {
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92);
+}
+
+button.osd.destructive-action:not(:disabled):hover {
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92);
+}
+
+button.osd.destructive-action:not(:disabled):checked,
+button.osd.destructive-action:not(:disabled):active {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02);
+}
+
+button.osd.destructive-action:not(:disabled):focus {
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.osd.destructive-action:not(:disabled):hover:focus {
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.osd.destructive-action:not(:disabled):checked:focus,
+button.osd.destructive-action:not(:disabled):active:focus {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
 progressbar.osd {
@@ -4519,12 +4573,7 @@ combobox box.horizontal.linked entry.combo + button.combo,
 combobox box.horizontal.linked entry.combo + button.combo:hover,
 combobox box.horizontal.linked entry.combo + button.combo:checked,
 combobox box.horizontal.linked entry.combo + button.combo:focus {
-    border-image-source: -gtk-scaled(url("assets/button.png"),url("assets/button@2.png"));
-    border-image-width: 10px 12px 10px 12px;
-    border-image-slice: 10 12 10 12;
-    border-radius: 8px;
-    border-width: 1px;
-    box-shadow: none;
+    border-radius: 5px;
     margin: 0;
 }
 
@@ -4724,6 +4773,7 @@ combobox box.horizontal.linked entry.combo + button.combo:checked {
     background-image: -gtk-scaled(url("assets/combobox-entry-button.png"),url("assets/combobox-entry-button@2.png"));
     background-size: 100% 100%;
     background-repeat: no-repeat;
+    box-shadow: none;
 }
 
 /* gedrueckt/Menue offen: eigener Zustand der GTK2-Engine (Normal, Hover und Deaktiviert sehen dort gleich aus) */
@@ -4843,6 +4893,7 @@ notebook > stack button:not(.flat):not(.up):not(.down),
     background-image: none;
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    box-shadow: none;
 }
 notebook > stack button:not(.up):not(.down):hover,
 .caja-pathbar button:hover,
@@ -4850,6 +4901,7 @@ notebook > stack button:not(.up):not(.down):hover,
     background-image: none;
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    box-shadow: none;
 }
 notebook > stack button:not(.flat):not(.up):not(.down):focus,
 .caja-pathbar button:not(.flat):focus,
@@ -4857,6 +4909,7 @@ notebook > stack button:not(.flat):not(.up):not(.down):focus,
     background-image: none;
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    box-shadow: none;
 }
 notebook > stack button:not(.up):not(.down):focus:hover,
 .caja-pathbar button:focus:hover,
@@ -4864,6 +4917,7 @@ notebook > stack button:not(.up):not(.down):focus:hover,
     background-image: none;
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    box-shadow: none;
 }
 notebook > stack button:not(.up):not(.down):active,
 notebook > stack button:not(.up):not(.down):active:hover,
@@ -4892,6 +4946,7 @@ notebook > stack button:not(.up):not(.down):checked:focus:hover,
     background-image: none;
     background-color: #e9e7e6;
     border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    box-shadow: none;
 }
 notebook > stack button:not(.flat):not(.up):not(.down):disabled,
 .caja-pathbar button:not(.flat):disabled,
@@ -4899,6 +4954,7 @@ notebook > stack button:not(.flat):not(.up):not(.down):disabled,
     background-image: none;
     background-color: #f2f1f0;
     border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+    box-shadow: none;
 }
 
 /* Fortschrittsbalken in Listenzellen (GtkCellRendererProgress): in GTK2 zeichnet Murrine ihn so hoch wie die Zelle, Trog mit
@@ -4983,114 +5039,226 @@ frame > label { min-height: 18px; }
 frame > label:not(:last-child) { margin-bottom: -2px; }
 
 /* Farbige Tasten wie gcalctool 5.32 (10.10): das Programm toent bg[] per gtk_widget_modify_bg (set_tint: (bg*(10-a)+Farbe*a)/10);
-   suggested-action = ACTION #00FF00 a=2 ("="), destructive-action = OPERATOR #FF0000 a=1 (Rot der Rechenzeichen).
-   Bilder: Murrine-Rendering des getoenten Buttons als Differenz auf die Standard-Assets (Verfahren wie bei Radiance). */
-
-/* Fuellung endet am Rahmen: keine eckigen Fuellungsspitzen ausserhalb der runden Rahmenecken (z.B. in der Infobar) */
-button.suggested-action,
-button.suggested-action:backdrop,
-button.destructive-action,
-button.destructive-action:backdrop {
-    background-clip: padding-box;
-    border-radius: 5px;
-}
-
+   suggested-action = ACTION #00FF00 a=2 ("="), destructive-action = OPERATOR #FF0000 a=1 (Rot der Rechenzeichen). Rendering wie jeder Murrine-Button mit getoenter Fuellung. */
 button.suggested-action,
 button.suggested-action:backdrop {
-    background-image: -gtk-scaled(url("assets/button-bg-tint-green.png"),
-                                     url("assets/button-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-tint-green.png"),
-                                     url("assets/button-tint-green@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92);
 }
 
 button.suggested-action:hover,
 button.suggested-action:hover:backdrop {
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-green.png"),
-                                     url("assets/button-hover-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-hover-tint-green.png"),
-                                     url("assets/button-hover-tint-green@2.png"));
-}
-
-button.suggested-action:focus {
-    border-image-source: -gtk-scaled(url("assets/button-focused.png"),
-                                     url("assets/button-focused@2.png"));
-}
-
-button.suggested-action:hover:focus {
-    border-image-source: -gtk-scaled(url("assets/button-focused-hover.png"),
-                                     url("assets/button-focused-hover@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92);
 }
 
 button.suggested-action:checked,
-button.suggested-action:checked:backdrop,
 button.suggested-action:active,
+button.suggested-action:checked:backdrop,
 button.suggested-action:active:backdrop {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-green.png"),
-                                     url("assets/button-pressed-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-green.png"),
-                                     url("assets/button-pressed-tint-green@2.png"));
-}
-
-button.suggested-action:checked:focus,
-button.suggested-action:active:focus {
-    border-image-source: -gtk-scaled(url("assets/button-pressed-focused.png"),
-                                     url("assets/button-pressed-focused@2.png"));
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02);
 }
 
 button.suggested-action:disabled,
 button.suggested-action:disabled:backdrop {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-green.png"),
-                                     url("assets/button-disabled-bg-tint-green@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-disabled-tint-green.png"),
-                                     url("assets/button-disabled-tint-green@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 1.033) 4%, mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2) 49%, mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2) 49%, shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.967) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 1.05), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 1.13), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 1.13), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 1.0490015999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 1.1672899999999997), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.85), mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.4), 0.975),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.85), mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.85), mix (mix (@bg_color, #e2e1e1, 0.6), #00ff00, 0.2), 0.4), 1.0);
+}
+
+button.suggested-action:focus,
+button.suggested-action:focus:backdrop {
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.suggested-action:hover:focus,
+button.suggested-action:hover:focus:backdrop {
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.suggested-action:checked:focus,
+button.suggested-action:active:focus,
+button.suggested-action:checked:focus:backdrop,
+button.suggested-action:active:focus:backdrop {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #00ff00, 0.2), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
 button.destructive-action,
 button.destructive-action:backdrop {
-    background-image: -gtk-scaled(url("assets/button-bg-tint-red.png"),
-                                     url("assets/button-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-tint-red.png"),
-                                     url("assets/button-tint-red@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92);
 }
 
 button.destructive-action:hover,
 button.destructive-action:hover:backdrop {
-    background-image: -gtk-scaled(url("assets/button-hover-bg-tint-red.png"),
-                                     url("assets/button-hover-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-hover-tint-red.png"),
-                                     url("assets/button-hover-tint-red@2.png"));
-}
-
-button.destructive-action:focus {
-    border-image-source: -gtk-scaled(url("assets/button-focused.png"),
-                                     url("assets/button-focused@2.png"));
-}
-
-button.destructive-action:hover:focus {
-    border-image-source: -gtk-scaled(url("assets/button-focused-hover.png"),
-                                     url("assets/button-focused-hover@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92);
 }
 
 button.destructive-action:checked,
-button.destructive-action:checked:backdrop,
 button.destructive-action:active,
+button.destructive-action:checked:backdrop,
 button.destructive-action:active:backdrop {
-    background-image: -gtk-scaled(url("assets/button-pressed-bg-tint-red.png"),
-                                     url("assets/button-pressed-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-pressed-tint-red.png"),
-                                     url("assets/button-pressed-tint-red@2.png"));
-}
-
-button.destructive-action:checked:focus,
-button.destructive-action:active:focus {
-    border-image-source: -gtk-scaled(url("assets/button-pressed-focused.png"),
-                                     url("assets/button-pressed-focused@2.png"));
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02);
 }
 
 button.destructive-action:disabled,
 button.destructive-action:disabled:backdrop {
-    background-image: -gtk-scaled(url("assets/button-disabled-bg-tint-red.png"),
-                                     url("assets/button-disabled-bg-tint-red@2.png"));
-    border-image-source: -gtk-scaled(url("assets/button-disabled-tint-red.png"),
-                                     url("assets/button-disabled-tint-red@2.png"));
+    background-image: linear-gradient(to bottom, shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 1.033) 4%, mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1) 49%, mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1) 49%, shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.967) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 1.05), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 1.13), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 1.13), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 1.0490015999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 1.1672899999999997), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.85), mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.4), 0.975),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.85), mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.85), mix (mix (@bg_color, #e2e1e1, 0.6), #ff0000, 0.1), 0.4), 1.0);
 }
+
+button.destructive-action:focus,
+button.destructive-action:focus:backdrop {
+    background-image: linear-gradient(to bottom, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (#cdcdcd, #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.destructive-action:hover:focus,
+button.destructive-action:hover:focus:backdrop {
+    background-image: linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.04), alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.26), 0.25),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.0432800000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+button.destructive-action:checked:focus,
+button.destructive-action:active:focus,
+button.destructive-action:checked:focus:backdrop,
+button.destructive-action:active:focus:backdrop {
+    background-image: linear-gradient(to bottom, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to right, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 1.0) 3px, alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.94), 0) 4.5px),
+                      linear-gradient(to bottom, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.1) 4%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1) 49%, shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, padding-box, padding-box, border-box, border-box;
+    box-shadow: inset 0 0 7px 2px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 1.08), 0.9),
+                inset 0 0 0 1px shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.685), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), #ff0000, 0.1), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
