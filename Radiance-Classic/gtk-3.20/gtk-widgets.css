@@ -5624,7 +5624,7 @@ spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 8px;
     border-width: 1px;
     box-shadow: none;
-    margin: 0 3px 0 0;
+    margin: 0;
 }
 
 .horizontal.linked entry:first-child:not(:only-child) + entry:last-child,
