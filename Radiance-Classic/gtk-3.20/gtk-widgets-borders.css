@@ -96,76 +96,29 @@ headerbar toolitem .linked entry:disabled {
 }
 
 /******************
- * comboboxentry *
+* comboboxentry *
  ******************/
-combobox entry:first-child,
-combobox entry button:first-child {
+combobox entry:first-child {
     border-image-width: 10px 1px 10px 12px;
     border-radius: 8px 0 0 8px;
     border-right-width: 0;
 }
 
-combobox entry:last-child,
-combobox entry button:last-child {
+combobox entry:last-child {
     border-image-width: 10px 12px 10px 1px;
     border-radius: 0 8px 8px 0;
     border-left-width: 0;
 }
 
-combobox entry button {
-    border-image: -gtk-scaled(url("assets/combobox-button.png"),url("assets/combobox-button.png")) 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-combobox entry button:backdrop {
-    border-image: -gtk-scaled(url("assets/backdrop-combobox-button.png"),url("assets/backdrop-combobox-button.png")) 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-combobox entry button:focus {
-    border-image: -gtk-scaled(url("assets/combobox-button-focused.png"),url("assets/combobox-button-focused@2.png")) 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-combobox entry button:disabled {
-    border-image: -gtk-scaled(url("assets/combobox-button-disabled.png"),url("assets/combobox-button-disabled@2.png")) 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-combobox entry button:disabled:backdrop {
-    border-image: -gtk-scaled(url("assets/backdrop-combobox-button-disabled.png"),url("assets/backdrop-combobox-button-disabled@2.png")) 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-combobox entry button:active:focus {
-    border-image: -gtk-scaled(url("assets/combobox-button-pressed-focused.png"),url("assets/combobox-button-pressed-focused@2.png")) 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-menubar toolbar combobox entry button,
-menubar toolbar combobox entry button:focus:disabled,
-headerbar combobox entry button,
-headerbar combobox entry button:focus:disabled {
-    border-image: url("assets/radiance-combobox-button-toolbar.png") 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-menubar toolbar combobox entry button:focus,
-headerbar combobox entry button:focus {
-    border-image: url("assets/radiance-combobox-button-toolbar-focused.png") 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
-menubar toolbar combobox entry button:focus:active:focus,
-headerbar combobox entry button:focus:active:focus {
-    border-image: url("assets/radiance-combobox-button-toolbar-pressed-focused.png") 10 12 10 1 / 10px 12px 10px 1px stretch;
-}
-
 menubar toolbar combobox entry:first-child,
-menubar toolbar combobox entry button:first-child,
-headerbar combobox entry:first-child,
-headerbar combobox entry button:first-child {
+headerbar combobox entry:first-child {
     border-image-width: 10px 0 10px 12px;
     border-radius: 8px 0 0 8px;
     border-right-width: 0;
 }
 
 menubar toolbar combobox entry:last-child,
-menubar toolbar combobox entry button:last-child,
-headerbar combobox entry:last-child,
-headerbar combobox entry button:last-child {
+headerbar combobox entry:last-child {
     border-image-width: 10px 12px 10px 1px;
     border-radius: 0 8px 8px 0;
     border-left-width: 0;

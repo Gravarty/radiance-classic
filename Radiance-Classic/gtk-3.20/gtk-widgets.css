@@ -402,7 +402,7 @@ actionbar > revealer > box {
 }
 
 /* Verbundene Tasten: 10.10 hat keine Gruppen (jeder Button einzeln); hier gehoert die gemeinsame Randlinie dem vorderen Button (inkl. Fokusrahmen), der folgende zeichnet sie nicht, runde Ecken nur aussen */
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:last-child):not(:only-child),
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:last-child):not(:only-child),
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:last-child):not(:only-child) button,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:last-child):not(:only-child) > button {
     border-top-right-radius: 0;
@@ -411,7 +411,7 @@ actionbar > revealer > box {
     padding-right: 6px;
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child),
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child),
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button {
     border-top-left-radius: 0;
@@ -420,7 +420,7 @@ actionbar > revealer > box {
     padding-left: 6px;
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:last-child):not(:only-child),
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:last-child):not(:only-child),
 .linked.vertical:not(.dialog-action-area) > combobox:not(:last-child):not(:only-child) button,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:last-child):not(:only-child) > button {
     border-bottom-left-radius: 0;
@@ -429,7 +429,7 @@ actionbar > revealer > box {
     padding-bottom: 6px;
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child),
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child),
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button {
     border-top-left-radius: 0;
@@ -438,7 +438,7 @@ actionbar > revealer > box {
     padding-top: 6px;
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child),
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child),
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button {
     box-shadow: inset 2px 2px 6px 3px shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08),
@@ -451,7 +451,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.92);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):hover,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):hover,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:hover,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:hover {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08),
@@ -464,10 +464,10 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.92);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):checked,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):checked,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:checked,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:checked,
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):active,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):active,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:active,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:active {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08),
@@ -478,7 +478,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 1.02);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):disabled,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):disabled,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:disabled,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:disabled {
     box-shadow: inset 2px 2px 6px 3px shade (mix (@bg_color, #e2e1e1, 0.6), 1.04),
@@ -491,7 +491,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.01);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08),
@@ -505,7 +505,7 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):hover:focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):hover:focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:hover:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:hover:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08),
@@ -519,10 +519,10 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):checked:focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):checked:focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:checked:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:checked:focus,
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):active:focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):active:focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:active:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:active:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08),
@@ -534,7 +534,7 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled),
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled),
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled),
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled) {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -547,7 +547,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -560,10 +560,10 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -574,7 +574,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -588,7 +588,7 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -602,10 +602,10 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -617,10 +617,10 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):checked:disabled,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):checked:disabled,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:checked:disabled,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:checked:disabled,
-.linked:not(.vertical):not(.dialog-action-area) > button:not(:first-child):not(:only-child):active:disabled,
+.linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):active:disabled,
 .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:active:disabled,
 .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:active:disabled {
     box-shadow: inset 2px 2px 6px 3px shade (mix (@bg_color, #e2e1e1, 0.6), 1.04),
@@ -633,7 +633,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.01);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child),
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child),
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button {
     box-shadow: inset 2px 2px 6px 3px shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08),
@@ -648,7 +648,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.92);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):hover,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):hover,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:hover,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:hover {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08),
@@ -663,10 +663,10 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.92);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):checked,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):checked,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:checked,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:checked,
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):active,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):active,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:active,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:active {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08),
@@ -679,7 +679,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 1.02);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):disabled,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):disabled,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:disabled,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:disabled {
     box-shadow: inset 2px 2px 6px 3px shade (mix (@bg_color, #e2e1e1, 0.6), 1.04),
@@ -694,7 +694,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.01);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08),
@@ -710,7 +710,7 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):hover:focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):hover:focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:hover:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:hover:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08),
@@ -726,10 +726,10 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):checked:focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):checked:focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:checked:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:checked:focus,
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):active:focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):active:focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:active:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:active:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08),
@@ -743,7 +743,7 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled),
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled),
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled),
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled) {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -758,7 +758,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -773,10 +773,10 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -789,7 +789,7 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -805,7 +805,7 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -821,10 +821,10 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button.default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus {
     box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
@@ -838,10 +838,10 @@ actionbar > revealer > box {
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):checked:disabled,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):checked:disabled,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:checked:disabled,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:checked:disabled,
-.linked.vertical:not(.dialog-action-area) > button:not(:first-child):not(:only-child):active:disabled,
+.linked.vertical:not(.dialog-action-area) > button:not(.combo):not(:first-child):not(:only-child):active:disabled,
 .linked.vertical:not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:active:disabled,
 .linked.vertical:not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:active:disabled {
     box-shadow: inset 2px 2px 6px 3px shade (mix (@bg_color, #e2e1e1, 0.6), 1.04),
@@ -5001,7 +5001,6 @@ spinbutton.horizontal button:nth-child(last):disabled {
     margin: 0 3px 0 0;
 }
 
-.horizontal.linked entry:first-child:not(:only-child) + button:last-child,
 .horizontal.linked entry:first-child:not(:only-child) + entry:last-child,
 .horizontal.linked entry:first-child:not(:only-child) + entry:last-child:focus {
     border-image-width: 10px 12px 10px 12px;
@@ -5207,44 +5206,72 @@ notebook header.right tab:checked:hover {
     background-image: linear-gradient(to left, #fdfdfd, #f6f6f5);
 }
 
-/* Combo-Button am Eingabefeld: 30x30-Bild aus dem 10.10-Murrine-Rendering als Hintergrund (1:1, Pfeil separat) */
-combobox box.horizontal.linked entry.combo + button.combo,
-combobox box.horizontal.linked entry.combo + button.combo:hover,
-combobox box.horizontal.linked entry.combo + button.combo:focus,
-combobox box.horizontal.linked entry.combo + button.combo:active,
-combobox box.horizontal.linked entry.combo + button.combo:checked {
+/* Combo-Button am Eingabefeld: Murrine-Zeichnung des GTK2-Stils comboboxentry (wie notebook_button, Relief-Stufe 1 = eingelassener Ring), nur rechte Ecken rund */
+combobox box.linked entry.combo + button.combo {
     min-width: 18px;
     padding: 6px;
     margin: 0;
-    border-width: 0;
-    border-style: none;
-    border-image: none;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: -gtk-scaled(url("assets/combobox-entry-button.png"),url("assets/combobox-entry-button@2.png"));
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    box-shadow: none;
+    border-radius: 5px;
 }
 
-/* gedrueckt/Menue offen: eigener Zustand der GTK2-Engine (Normal, Hover und Deaktiviert sehen dort gleich aus) */
-combobox box.horizontal.linked entry.combo + button.combo:active,
-combobox box.horizontal.linked entry.combo + button.combo:checked {
-    background-image: -gtk-scaled(url("assets/combobox-entry-button-active.png"),url("assets/combobox-entry-button-active@2.png"));
+combobox box.linked entry.combo + button.combo {
+    background-image: linear-gradient(to bottom, shade (@bg_color, 1.1) 4%, @bg_color 49%, @bg_color 49%, shade (@bg_color, 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (@bg_color, 1.02),
+                inset -2px 0 0 0 alpha (shade (@bg_color, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (@bg_color, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (@bg_color, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (@bg_color, 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.95);
+}
+
+combobox box.linked entry.combo + button.combo:hover {
+    background-image: linear-gradient(to bottom, shade (shade (@bg_color, 1.04), 1.1) 4%, shade (@bg_color, 1.04) 49%, shade (@bg_color, 1.04) 49%, shade (shade (@bg_color, 1.04), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (shade (@bg_color, 1.04), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (@bg_color, 1.04), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (@bg_color, 1.04), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (@bg_color, 1.04), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (@bg_color, 1.04), 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.95);
+}
+
+combobox box.linked entry.combo + button.combo:active,
+combobox box.linked entry.combo + button.combo:checked {
+    background-image: linear-gradient(to bottom, shade (shade (@bg_color, 0.96), 1.1) 4%, shade (@bg_color, 0.96) 49%, shade (@bg_color, 0.96) 49%, shade (shade (@bg_color, 0.96), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (shade (@bg_color, 0.96), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (@bg_color, 0.96), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (@bg_color, 0.96), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.95);
+}
+
+combobox box.linked entry.combo + button.combo:disabled {
+    background-image: linear-gradient(to bottom, shade (@bg_color, 1.033) 4%, @bg_color 49%, @bg_color 49%, shade (@bg_color, 0.967) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (@bg_color, 1.01),
+                inset -2px 0 0 0 alpha (shade (@bg_color, 1.16), 0.5),
+                inset 2px 0 0 0 alpha (shade (@bg_color, 1.16), 0.5),
+                inset 0 -2px 0 0 alpha (shade (@bg_color, 1.1217199999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (@bg_color, 1.1982799999999998), 0.5),
+                inset 0 0 0 1px shade (mix (shade (@bg_color, 0.85), @bg_color, 0.4), 0.958),
+                inset 0 1px 0 0 shade (mix (shade (@bg_color, 0.85), @bg_color, 0.4), 0.94),
+                inset 0 -1px 0 0 shade (mix (shade (@bg_color, 0.85), @bg_color, 0.4), 0.975);
 }
 
 combobox box.linked entry.combo + button.combo * {
     background-color: transparent;
     background-image: none;
-    box-shadow: none;
-}
-
-combobox box.linked entry.combo + button.combo box,
-combobox box.linked entry.combo + button.combo widget {
-    background-color: transparent;
-    background-image: none;
-    border-image: none;
-    border-width: 0;
     box-shadow: none;
 }
 
@@ -5335,77 +5362,138 @@ checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-
 
 /* Heller Button-Stil "notebook_button" der GTK2-Engine: GTK2 gibt ihn allen Buttons in einem Notebook und in
    Toolbars. Betrifft Buttons im Notebook, die Caja-Pfadleiste und die Leiste darueber (Seitenleisten-Titel "Orte", Stift).
-   Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 10.10) exportiert; die Mitte des border-image
-   zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets).
+   Murrine-Zeichnung mit den Werten von notebook_button (Fuellung @bg_color, border_shades 0.95/0.88, glow 1.02, lightborder 1.32).
    Flache Buttons bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
 notebook > stack button:not(.flat):not(.up):not(.down),
 .caja-pathbar button:not(.flat),
 .caja-navigation-window paned box > button:not(.flat) {
-    background-image: none;
-    background-color: #f2f1ef;
-    border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-    box-shadow: none;
+    background-image: linear-gradient(to bottom, shade (@bg_color, 1.1) 4%, @bg_color 49%, @bg_color 49%, shade (@bg_color, 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.685), 0.04), alpha (shade (@bg_color, 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (@bg_color, 1.02),
+                inset -2px 0 0 0 alpha (shade (@bg_color, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (@bg_color, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (@bg_color, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (@bg_color, 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.88);
 }
+
 notebook > stack button:not(.up):not(.down):hover,
 .caja-pathbar button:hover,
 .caja-navigation-window paned box > button:hover {
-    background-image: none;
-    background-color: #fbfbf9;
-    border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-    box-shadow: none;
+    background-image: linear-gradient(to bottom, shade (shade (@bg_color, 1.04), 1.1) 4%, shade (@bg_color, 1.04) 49%, shade (@bg_color, 1.04) 49%, shade (shade (@bg_color, 1.04), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (shade (@bg_color, 1.04), 0.685), 0.04), alpha (shade (shade (@bg_color, 1.04), 0.685), 0.16));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (shade (@bg_color, 1.04), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (@bg_color, 1.04), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (@bg_color, 1.04), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (@bg_color, 1.04), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (@bg_color, 1.04), 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.88);
 }
+
 notebook > stack button:not(.flat):not(.up):not(.down):focus,
 .caja-pathbar button:not(.flat):focus,
 .caja-navigation-window paned box > button:not(.flat):focus {
-    background-image: none;
-    background-color: #f2f1ef;
-    border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-    box-shadow: none;
+    background-image: linear-gradient(to bottom, shade (@bg_color, 1.1) 4%, @bg_color 49%, @bg_color 49%, shade (@bg_color, 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.685), 0.04), alpha (shade (@bg_color, 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (@bg_color, 1.02),
+                inset -2px 0 0 0 alpha (shade (@bg_color, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (@bg_color, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (@bg_color, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (@bg_color, 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (@bg_color, 0.685), @bg_color, 0.4), 0.88),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
+
 notebook > stack button:not(.up):not(.down):focus:hover,
 .caja-pathbar button:focus:hover,
 .caja-navigation-window paned box > button:focus:hover {
-    background-image: none;
-    background-color: #fbfbf9;
-    border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-    box-shadow: none;
+    background-image: linear-gradient(to bottom, shade (shade (@bg_color, 1.04), 1.1) 4%, shade (@bg_color, 1.04) 49%, shade (@bg_color, 1.04) 49%, shade (shade (@bg_color, 1.04), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (shade (@bg_color, 1.04), 0.685), 0.04), alpha (shade (shade (@bg_color, 1.04), 0.685), 0.16));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (shade (@bg_color, 1.04), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (@bg_color, 1.04), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (@bg_color, 1.04), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (@bg_color, 1.04), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (@bg_color, 1.04), 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (shade (@bg_color, 1.04), 0.685), shade (@bg_color, 1.04), 0.4), 0.88),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
+
 notebook > stack button:not(.up):not(.down):active,
 notebook > stack button:not(.up):not(.down):active:hover,
-notebook > stack button:not(.up):not(.down):active:focus,
-notebook > stack button:not(.up):not(.down):active:focus:hover,
 notebook > stack button:not(.up):not(.down):checked,
 notebook > stack button:not(.up):not(.down):checked:hover,
-notebook > stack button:not(.up):not(.down):checked:focus,
-notebook > stack button:not(.up):not(.down):checked:focus:hover,
 .caja-pathbar button:active,
 .caja-pathbar button:active:hover,
-.caja-pathbar button:active:focus,
-.caja-pathbar button:active:focus:hover,
 .caja-pathbar button:checked,
 .caja-pathbar button:checked:hover,
-.caja-pathbar button:checked:focus,
-.caja-pathbar button:checked:focus:hover,
 .caja-navigation-window paned box > button:active,
 .caja-navigation-window paned box > button:active:hover,
+.caja-navigation-window paned box > button:checked,
+.caja-navigation-window paned box > button:checked:hover {
+    background-image: linear-gradient(to bottom, shade (shade (@bg_color, 0.96), 1.1) 4%, shade (@bg_color, 0.96) 49%, shade (@bg_color, 0.96) 49%, shade (shade (@bg_color, 0.96), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (shade (@bg_color, 0.96), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (@bg_color, 0.96), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (@bg_color, 0.96), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.95);
+}
+
+notebook > stack button:not(.up):not(.down):active:focus,
+notebook > stack button:not(.up):not(.down):active:focus:hover,
+notebook > stack button:not(.up):not(.down):checked:focus,
+notebook > stack button:not(.up):not(.down):checked:focus:hover,
+.caja-pathbar button:active:focus,
+.caja-pathbar button:active:focus:hover,
+.caja-pathbar button:checked:focus,
+.caja-pathbar button:checked:focus:hover,
 .caja-navigation-window paned box > button:active:focus,
 .caja-navigation-window paned box > button:active:focus:hover,
-.caja-navigation-window paned box > button:checked,
-.caja-navigation-window paned box > button:checked:hover,
 .caja-navigation-window paned box > button:checked:focus,
 .caja-navigation-window paned box > button:checked:focus:hover {
-    background-image: none;
-    background-color: #e9e7e6;
-    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-    box-shadow: none;
+    background-image: linear-gradient(to bottom, shade (shade (@bg_color, 0.96), 1.1) 4%, shade (@bg_color, 0.96) 49%, shade (@bg_color, 0.96) 49%, shade (shade (@bg_color, 0.96), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (shade (@bg_color, 0.96), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (@bg_color, 0.96), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (@bg_color, 0.96), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (@bg_color, 0.96), 0.685), shade (@bg_color, 0.96), 0.4), 0.95),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
+
 notebook > stack button:not(.flat):not(.up):not(.down):disabled,
 .caja-pathbar button:not(.flat):disabled,
 .caja-navigation-window paned box > button:not(.flat):disabled {
-    background-image: none;
-    background-color: #f2f1f0;
-    border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-    box-shadow: none;
+    background-image: linear-gradient(to bottom, shade (@bg_color, 1.033) 4%, @bg_color 49%, @bg_color 49%, shade (@bg_color, 0.967) 96%),
+                      linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
+    background-clip: padding-box, border-box;
+    box-shadow: inset 2px 2px 6px 3px shade (@bg_color, 1.01),
+                inset -2px 0 0 0 alpha (shade (@bg_color, 1.16), 0.5),
+                inset 2px 0 0 0 alpha (shade (@bg_color, 1.16), 0.5),
+                inset 0 -2px 0 0 alpha (shade (@bg_color, 1.1217199999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (@bg_color, 1.1982799999999998), 0.5),
+                inset 0 0 0 1px shade (mix (shade (@bg_color, 0.85), @bg_color, 0.4), 0.958),
+                inset 0 1px 0 0 shade (mix (shade (@bg_color, 0.85), @bg_color, 0.4), 0.94),
+                inset 0 -1px 0 0 shade (mix (shade (@bg_color, 0.85), @bg_color, 0.4), 0.975);
 }
 
 /* Fortschrittsbalken in Listenzellen (GtkCellRendererProgress): in GTK2 zeichnet Murrine ihn so hoch wie die Zelle, Trog mit
