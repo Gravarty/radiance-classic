@@ -50,7 +50,6 @@ button {
     border: 1px solid transparent;
     border-radius: 5px;
     background-origin: border-box;
-    background-clip: padding-box, border-box;
     background-size: auto;
     border-image-source: none;
 }
@@ -1186,7 +1185,6 @@ checkbutton {
 /* Draw a focus ring around the container */
 radiobutton:focus,
 checkbutton:focus {
-    border-color: @selected_bg_color;
 }
 
 /* ... unless it's a proper button, which already has a focus-colored border */
@@ -1213,14 +1211,6 @@ treeview.view header button:active {
 }
 
 treeview.view header button {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 1.03)),
-                                     to (shade (@bg_color, 0.97)));
-    border-image: -gtk-gradient (linear, left top, left bottom,
-                                 from (shade (@bg_color, 0.99)),
-                                 to (shade (@bg_color, 0.9))) 1;
-    box-shadow: inset -1px 0 shade (@bg_color, 1.1),
-                inset 0 -1px shade (@bg_color, 1.1);
 
     text-shadow: 0 1px alpha (shade (@bg_color, 1.25), 0.4);
 }
@@ -1237,9 +1227,6 @@ treeview.view header button:backdrop {
 }
 
 treeview.view header button:hover {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 1.10)),
-                                     to (shade (@bg_color, 1.04)));
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
@@ -1415,8 +1402,6 @@ entry:selected:focus {
 entry:disabled {
     background-color: #eceae9;
     background-image: none;
-
-    color: mix (@text_color, @base_color, 0.4);
 }
 
 entry.read-only {
@@ -1970,8 +1955,7 @@ notebook header.right tab:checked { padding: 6px 4px 5px 4px; }
 notebook header.right tab:not(:last-child) { margin-bottom: 1px; }
 
 notebook header {
-    border-width: 0; /* set below depending on position of tab bar */
-    border-color: shade (@bg_color, 0.82);
+    border-width: 0;
     border-style: solid;
 }
 
@@ -1990,9 +1974,6 @@ notebook header.top tab {
 
 notebook header.top tab:checked,
 notebook header.top tab:checked:hover {
-    background-image: linear-gradient(to bottom,
-                                      shade(@bg_color, 1.075),
-                                      shade(@bg_color, 1));
     border-radius: 4px 4px 0px 0px;
     border-width: 0px 1px 0px 1px;
     border-style: solid;
@@ -2008,9 +1989,6 @@ notebook header.right tab {
 
 notebook header.right tab:checked,
 notebook header.right tab:checked:hover {
-    background-image: linear-gradient(to left,
-                                      shade(@bg_color, 1.075),
-                                      shade(@bg_color, 1));
     border-radius:  0px 4px 4px 0px;
     border-width: 1px 0px 1px 0px;
     border-color: shade(@bg_color, 0.95);
@@ -2025,9 +2003,6 @@ notebook header.left tab {
 
 notebook header.left tab:checked,
 notebook header.left tab:checked:hover {
-    background-image: linear-gradient(to right,
-                                      shade(@bg_color, 1.075),
-                                      shade(@bg_color, 1));
     border-radius: 4px 0px 0px 4px;
     border-width: 1px 0px 1px 0px;
     border-color: shade(@bg_color, 0.95);
@@ -2042,9 +2017,6 @@ notebook header.bottom tab {
 
 notebook header.bottom tab:checked,
 notebook header.bottom tab:checked:hover {
-    background-image: linear-gradient(to top,
-                                      shade(@bg_color, 1.075),
-                                      shade(@bg_color, 1));
     border-radius: 0 0 4px 4px;
     border-width: 0px 1px 0px 1px;
     border-style: solid;
@@ -2118,8 +2090,6 @@ notebook tab label {
 }
 
 notebook:focus tab:checked label {
-    border-color: @focus_color;
-    background-color: @focus_bg_color;
 }
 
 notebook GtkDrawingArea {
@@ -2305,27 +2275,20 @@ trough.vertical {
 levelbar,
 levelbar trough {
     min-width: 150px;
-    min-height: 5px;
 }
 
 levelbar.vertical,
 levelbar.vertical trough {
-    min-width: 5px;
-    min-height: 150px;
 }
 
 levelbar trough {
-    padding: 2px;
-    border-radius: 2px;
     box-shadow: none;
 }
 
 levelbar.horizontal block {
-    min-height: 3px;
 }
 
 levelbar.vertical block {
-    min-width: 3px;
 }
 
 levelbar block.filled {
@@ -2453,11 +2416,9 @@ levelbar block.filled:backdrop {
  ************/
 
 scale.vertical {
-    min-width: 13px;
 }
 
 scale.horizontal {
-    min-height: 13px;
 }
 
 scale.horizontal trough {
@@ -2480,7 +2441,6 @@ scale.vertical trough {
 }
 
 scale.vertical trough {
-    margin: 0 6px;
 }
 
 scale trough highlight,
@@ -2916,8 +2876,6 @@ button separator:disabled {
 
 menu separator,
 popover separator {
-    margin-left: 5px;
-    margin-right: 5px;
     border-width: 1px;
     color: @dark_bg_color;
 }
@@ -4308,7 +4266,6 @@ headerbar spinbutton button:not(.titlebutton) {
 
 headerbar button *,
 headerbar button:disabled * {
-    text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
 }
 
 headerbar button:focus {
@@ -5535,23 +5492,14 @@ spinbutton:disabled:backdrop {
 
 spinbutton.horizontal button,
 spinbutton.horizontal button:focus {
-    background-image: linear-gradient(to bottom,
-                                      shade (@button_bg_color, 1.03),
-                                      shade (@button_bg_color, 0.90));
 }
 
 spinbutton.horizontal button:hover,
 spinbutton.horizontal button:focus:hover {
-    background-image: linear-gradient(to bottom,
-                                      shade (@button_bg_color, 1.08),
-                                      shade (@button_bg_color, 0.95));
 }
 
 spinbutton.horizontal button:active,
 spinbutton.horizontal button:focus:active {
-    background-image: linear-gradient(to bottom,
-                                      shade (@button_bg_color, 0.88),
-                                      shade (@button_bg_color, 0.98));
 }
 
 spinbutton.horizontal button:disabled {
@@ -5574,7 +5522,6 @@ spinbutton.horizontal button:nth-child(last):backdrop,
 spinbutton.horizontal button:nth-child(last):backdrop:disabled,
 spinbutton.horizontal button:nth-child(last):backdrop:hover,
 spinbutton.horizontal button:nth-child(last):disabled {
-    border-radius: 0 6px 6px 0;
     margin-right: 1px;
 }
 

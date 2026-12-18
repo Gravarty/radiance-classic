@@ -122,8 +122,6 @@ check row:selected:focus:checked:disabled {
 }
 
 check:checked:backdrop {
-    -gtk-icon-source: -gtk-scaled(url("assets/backdrop-check-selected.png"),
-                                  url("assets/backdrop-check-selected@2.png"));
 }
 
 check:checked:backdrop {
