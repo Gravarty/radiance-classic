@@ -856,6 +856,171 @@ actionbar > revealer > box {
                 inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.01);
 }
 
+/* Button direkt hinter einem Eingabefeld: eigenstaendig (Feld und Button sind in 10.10 getrennte Widgets), volle Kontur und runde linke Ecken */
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child) {
+    border-left-width: 1px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    padding-left: 5px;
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child) {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.92);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):hover {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.92);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):checked,
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):active {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08),
+                inset 10.5px 0 2.4px -8px alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 1.02);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):disabled {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (@bg_color, #e2e1e1, 0.6), 1.04),
+                inset -2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.0927099999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.1672899999999997), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.985),
+                inset 0 1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.96),
+                inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.01);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):focus {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), mix (#cdcdcd, #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):hover:focus {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):checked:focus,
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):active:focus {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 1.08),
+                inset 10.5px 0 2.4px -8px alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.685), mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled) {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked,
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
+                inset 10.5px 0 2.4px -8px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):focus {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (#cdcdcd, #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):hover:focus {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
+                inset -2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.26), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.1340000000000001), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.3860000000000001), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02),
+                inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 1.04), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):checked:focus,
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child).default:not(.suggested-action):not(.destructive-action):not(:disabled):active:focus {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 1.08),
+                inset 10.5px 0 2.4px -8px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.97),
+                inset 0 1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 0.92),
+                inset 0 -1px 0 0 shade (mix (shade (shade (mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.685), 0.88), mix (mix (shade (#cdcdcd, 0.96), #dfd7cf, 0.4), shade (@selected_bg_color, 1.1), 0.8), 0.4), 1.02),
+                inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
+}
+
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):checked:disabled,
+.linked:not(.vertical):not(.dialog-action-area) > entry:first-child + button:not(.combo):not(:only-child):active:disabled {
+    box-shadow: inset 2px 2px 6px 3px shade (mix (@bg_color, #e2e1e1, 0.6), 1.04),
+                inset -2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.5),
+                inset 2px 0 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.13), 0.5),
+                inset 0 -2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.0927099999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (mix (@bg_color, #e2e1e1, 0.6), 1.1672899999999997), 0.5),
+                inset 0 0 0 1px shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.985),
+                inset 0 1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 0.96),
+                inset 0 -1px 0 0 shade (mix (shade (mix (@bg_color, #e2e1e1, 0.6), 0.85), mix (@bg_color, #e2e1e1, 0.6), 0.4), 1.01);
+}
+
 /* Buttons im Dialog-Aktionsbereich: GTK3 markiert die Gruppe als .linked, in 10.10 stehen die Buttons einzeln (GTK2 button-spacing 6) */
 buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
     margin-left: 6px;
