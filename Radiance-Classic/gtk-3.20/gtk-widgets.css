@@ -401,61 +401,53 @@ actionbar > revealer > box {
     padding: 6px;
 }
 
-/* Verbundene Tasten: 10.10 hat keine Gruppen (jeder Button einzeln); hier stossen die Buttons mit gemeinsamer Kante aneinander (Rahmen ueberlappen 2px), runde Ecken nur aussen */
-.linked:not(.vertical) > button:not(:last-child):not(:only-child) {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.linked:not(.vertical) > button:not(:first-child):not(:only-child) {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    margin-left: -2px;
-}
-
-.linked.vertical > button:not(:last-child):not(:only-child) {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.linked.vertical > button:not(:first-child):not(:only-child) {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-    margin-top: -2px;
-}
-
+/* Verbundene Tasten: 10.10 hat keine Gruppen (jeder Button einzeln); hier teilen sich benachbarte Buttons eine Randlinie (innen kein Relief, Rahmen liegt deckungsgleich), runde Ecken nur aussen */
+.linked:not(.vertical) > button:not(:last-child):not(:only-child),
 .linked:not(.vertical) > combobox:not(:last-child):not(:only-child) button,
 .linked:not(.vertical) > menubutton:not(:last-child):not(:only-child) > button {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
+    border-right-width: 0;
+    padding-right: 6px;
 }
 
+.linked:not(.vertical) > button:not(:first-child):not(:only-child),
 .linked:not(.vertical) > combobox:not(:first-child):not(:only-child) button,
 .linked:not(.vertical) > menubutton:not(:first-child):not(:only-child) > button {
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
+    border-left-width: 0;
+    padding-left: 6px;
 }
 
-.linked:not(.vertical) > combobox:not(:first-child):not(:only-child),
-.linked:not(.vertical) > menubutton:not(:first-child):not(:only-child) {
-    margin-left: -2px;
-}
-
+.linked.vertical > button:not(:last-child):not(:only-child),
 .linked.vertical > combobox:not(:last-child):not(:only-child) button,
 .linked.vertical > menubutton:not(:last-child):not(:only-child) > button {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
+    border-bottom-width: 0;
+    padding-bottom: 6px;
 }
 
+.linked.vertical > button:not(:first-child):not(:only-child),
 .linked.vertical > combobox:not(:first-child):not(:only-child) button,
 .linked.vertical > menubutton:not(:first-child):not(:only-child) > button {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
+    border-top-width: 0;
+    padding-top: 6px;
 }
 
+.linked:not(.vertical) > button:not(:first-child):not(:only-child),
+.linked:not(.vertical) > combobox:not(:first-child):not(:only-child),
+.linked:not(.vertical) > menubutton:not(:first-child):not(:only-child) {
+    margin-left: -1px;
+}
+
+.linked.vertical > button:not(:first-child):not(:only-child),
 .linked.vertical > combobox:not(:first-child):not(:only-child),
 .linked.vertical > menubutton:not(:first-child):not(:only-child) {
-    margin-top: -2px;
+    margin-top: -1px;
 }
 
 /* Buttons im Dialog-Aktionsbereich: GTK3 markiert die Gruppe als .linked, in 10.10 stehen die Buttons einzeln (GTK2 button-spacing 6) */
