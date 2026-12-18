@@ -1,6 +1,8 @@
 * {
     -GtkHTML-link-color: #f07746; /* @link_color */
     -GtkIMHtml-hyperlink-color: #f07746; /* @link_color */
+    -GtkWidget-link-color: #dd4814; /* 10.10: GtkWidget::link-color; Pale Moon liest die Eigenschaft */
+    -GtkWidget-visited-link-color: #3c3c3c; /* 10.10: GtkWidget::visited-link-color = @text_color */
     -GtkTextView-error-underline-color: #b06664; /* @error_color doesn't work due to a gtk bug */
     -WnckTasklist-fade-overlay-rect: 0;
 
