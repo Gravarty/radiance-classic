@@ -210,26 +210,6 @@ GeditWindow .notebook tab {
     background-color: alpha(@theme_base_color, 0.0);
 }
 
-.documents-dropdown .radio:active,
-.documents-dropdown .radio:active:focus,
-.documents-dropdown .radio:active:hover {
-    background-image: url("assets/sidebar-radio-checked.svg");
-}
-
-.documents-dropdown .radio:hover {
-    background-image: url("assets/sidebar-radio-hover.svg");
-}
-
-.documents-dropdown .radio:active:selected,
-.documents-dropdown .radio:active:selected:focus {
-    background-image: url("assets/sidebar-radio-selected.svg");
-}
-
-.documents-dropdown .radio:selected:hover,
-.documents-dropdown .radio:selected:focus {
-    background-image: url("assets/sidebar-radio-selected-hover.svg");
-}
-
 .documents-load-more.button {
     border-image-width: 0 2 2 2;
     border-width: 0 1px 1px 1px;
