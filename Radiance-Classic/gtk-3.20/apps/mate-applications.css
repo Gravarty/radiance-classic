@@ -110,8 +110,6 @@ PanelToplevel.background {
     background-repeat: no-repeat;
     /* normal panel */
     color: @dark_fg_color;
-    /* transparent panel, light desktop background*/
-    /* color: @fg_color; */
     text-shadow: none;
 }
 
@@ -200,8 +198,6 @@ PanelApplet.wnck-applet .wnck-pager {
     margin: 0;
     /* normal panel */
     color: @dark_fg_color;
-    /* transparent panel light desktop background*/
-    /* color: @fg_color; */
     padding: 2px;
     border-width: 1px;
     border-style: solid;
@@ -790,7 +786,6 @@ matekbd-keyboard-drawing:selected {
 #xkb-layout-chooser > box.dialog-vbox > box.vertical > box.vertical > frame > border {
     border-radius: 0px;
 }
-
 
 /* Zusatzleiste (Papierkorb, Archiv ...): Nautilus 10.10 faerbt sie ueber den gtkrc mit mix (0.60, shade (1.05, bg_color), selected_bg_color);
  * Caja setzt dort #a7c6e1 nur an das Fenster-Element, das die Leiste nicht erreicht */

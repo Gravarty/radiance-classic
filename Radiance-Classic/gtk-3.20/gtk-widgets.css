@@ -74,7 +74,6 @@ button.flat:disabled:backdrop {
     border-color: transparent;
 }
 
-
 button {
     background-image: linear-gradient(to bottom, shade (mix (#cdcdcd, #dfd7cf, 0.4), 1.1) 4%, mix (#cdcdcd, #dfd7cf, 0.4) 49%, mix (#cdcdcd, #dfd7cf, 0.4) 49%, shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.9) 96%),
                       linear-gradient(to bottom, alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), 0.04), alpha (shade (mix (#cdcdcd, #dfd7cf, 0.4), 0.685), 0.16));
@@ -1141,7 +1140,6 @@ list row {
     border-image: none;
 }
 
-
 list row.activatable:hover,
 list row.has-open-popup {
     background-color: transparent;
@@ -1180,11 +1178,6 @@ checkbutton {
     border: 1px dashed transparent;
     border-radius: 3px;
     padding: 1px 0;
-}
-
-/* Draw a focus ring around the container */
-radiobutton:focus,
-checkbutton:focus {
 }
 
 /* ... unless it's a proper button, which already has a focus-colored border */
@@ -1242,7 +1235,6 @@ treeview.view header button:hover:backdrop {
                                  to (shade (@bg_color, 0.9))) 1;
     box-shadow: none;
 }
-
 
 /* Spaltenkoepfe im Notebook: "notebook_button" gilt nicht fuer Treeview-Kopfbuttons (Murrine zeichnet sie als
    column_header). Die Notebook-Button-Regeln treffen sie per Nachfahren-Selektor, daher hier dieselben Werte wie im
@@ -1715,7 +1707,6 @@ menu arrow {
     color: @fg_color;
 }
 
-
 menu:selected {
     background-color: @selected_bg_color;
 }
@@ -2089,9 +2080,6 @@ notebook tab label {
     border-radius: 5px;
 }
 
-notebook:focus tab:checked label {
-}
-
 notebook GtkDrawingArea {
         background-color: shade (@bg_color, 1.02);
 }
@@ -2153,7 +2141,6 @@ paned.vertical > separator {
   padding-left: 0;
   padding-right: 0;
 }
-
 
 /*************************
  * progressbar and scale *
@@ -2277,18 +2264,8 @@ levelbar trough {
     min-width: 150px;
 }
 
-levelbar.vertical,
-levelbar.vertical trough {
-}
-
 levelbar trough {
     box-shadow: none;
-}
-
-levelbar.horizontal block {
-}
-
-levelbar.vertical block {
 }
 
 levelbar block.filled {
@@ -2311,7 +2288,6 @@ levelbar block.filled.low:backdrop {
     border-color: @backdrop_filling_bg;
     background-image: none;
 }
-
 
 levelbar.horizontal.discrete block.filled {
     margin: 0 1px;
@@ -2415,18 +2391,10 @@ levelbar block.filled:backdrop {
  * GtkScale *
  ************/
 
-scale.vertical {
-}
-
-scale.horizontal {
-}
-
 scale.horizontal trough {
     min-height: 1px;
     border-radius: 6px;
  }
-
-
 
 scale trough,
 scale.vertical trough {
@@ -2438,9 +2406,6 @@ scale.vertical trough {
     border-style: solid;
     border-width: 1px;
     color: @text_color;
-}
-
-scale.vertical trough {
 }
 
 scale trough highlight,
@@ -2459,7 +2424,6 @@ scale.horizontal trough:disabled,
 scale.vertical trough:disabled {
     box-shadow: none;
 }
-
 
 scale trough:disabled {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3412,11 +3376,6 @@ window.csd:not(.tiled):not(.maximized):not(.fullscreen):not(.solid-csd) stack he
 window.csd > .titlebar:not(headerbar) {
     padding: 0;
     background-color: transparent;
-    /* It would be nice to do this, but it would break separators between
-     * headerbars (as g-c-c has) since we use the border to get the
-     * separator effect here. We can enable this back if we ever just use bg
-     * background-image: none;
-     */
     border-style: none;
     border-color: transparent;
     box-shadow: none;
@@ -4264,25 +4223,6 @@ headerbar spinbutton button:not(.titlebutton) {
     margin-bottom: 0;
 }
 
-headerbar button *,
-headerbar button:disabled * {
-}
-
-headerbar button:focus {
-    
-}
-
-headerbar button:active,
-headerbar button:checked {
-    
-}
-
-headerbar button:active:focus,
-headerbar button:checked:focus,
-headerbar button:hover:focus {
-    
-}
-
 headerbar button:backdrop,
 headerbar button:disabled:backdrop,
 headerbar button:checked:backdrop {
@@ -4295,10 +4235,6 @@ headerbar button:backdrop *,
 headerbar button:disabled:backdrop *,
 headerbar button:checked:backdrop * {
     text-shadow: 0 -1px @dark_borders;
-}
-
-headerbar button:active:backdrop {
-    
 }
 
 headerbar .linked button.text-button:checked {
@@ -4350,10 +4286,6 @@ headerbar button:active {
 headerbar button:checked:disabled,
 headerbar button:disabled {
     text-shadow: none;
-}
-
-headerbar button:disabled {
-    
 }
 
 /* Farbige Tasten in der Kopfleiste: wie im Fenster der gcalctool-getoente Button (Bilder oben), mit Fensterschriftfarbe */
@@ -5490,18 +5422,6 @@ spinbutton:disabled:backdrop {
     background-color: #ebeae8;
 }
 
-spinbutton.horizontal button,
-spinbutton.horizontal button:focus {
-}
-
-spinbutton.horizontal button:hover,
-spinbutton.horizontal button:focus:hover {
-}
-
-spinbutton.horizontal button:active,
-spinbutton.horizontal button:focus:active {
-}
-
 spinbutton.horizontal button:disabled {
     background-image: none;
     background-color: #f5f4f3;
@@ -6097,7 +6017,6 @@ treeview.view .progressbar.cell:active {
     color: #ffffff;
     text-shadow: none;
 }
-
 
 /* GTK2: Check-/Radio-Zellen in Listen zeichnen keinen eigenen Hintergrund (sonst Kasten in Zeilenfarbe, die von der Zeile abweicht) */
 treeview.view check.cell,

@@ -4,7 +4,6 @@
 
 .grip {
     background-color: transparent;
-    /*background-image: url("assets/resize-grip.svg");*/
 }
 
 /*************************
@@ -119,9 +118,6 @@ check row:selected:checked:disabled,
 check row:selected:focus:checked:disabled {
     -gtk-icon-source: -gtk-scaled(url("assets/check-selected-disabled-alt.png"),
                                   url("assets/check-selected-disabled-alt@2.png"));
-}
-
-check:checked:backdrop {
 }
 
 check:checked:backdrop {
@@ -435,11 +431,6 @@ scale.horizontal contents:only-child trough slider {
     background-repeat: no-repeat;
 }
 
-scale:backdrop slider,
-scale.horizontal:backdrop slider {
-     /*background-image: url("assets/slider-horizontal-disabled.png");*/
-}
-
 scale slider:hover,
 scale.horizontal slider:hover,
 scale.horizontal contents:only-child trough slider:hover {
@@ -469,18 +460,9 @@ scale.horizontal:disabled contents:only-child trough slider {
                                   url("assets/slider-horizontal-disabled@2.png"));
 }
 
-scale slider:disabled:backdrop,
-scale.horizontal slider:disabled:backdrop {
-    /*background-image: url("assets/slider-horizontal-backdrop-disabled.png");*/
-}
-
 scale.vertical slider {
     background-image: -gtk-scaled(url("assets/slider-vertical.png"),
                                   url("assets/slider-vertical@2.png"));
-}
-
-scale:backdrop.vertical slider {
-    /*background-image: url("assets/slider-vertical-backdrop.png");*/
 }
 
 scale.vertical slider:hover {
@@ -502,72 +484,4 @@ scale:disabled.vertical slider {
     background-image: -gtk-scaled(url("assets/slider-vertical-disabled.png"),
                                   url("assets/slider-vertical-disabled@2.png"));
 }
-
-scale:disabled:backdrop.vertical slider {
-    /*background-image: url("assets/slider-vertical-backdrop-disabled.png");*/
-}
-
-/*scale scale-has-marks-above.slider.horizontal {
-    background-image: url("assets/slider-up.png");
-}
-
-scale scale-has-marks-above.slider.horizontal:disabled {
-    background-image: url("assets/slider-up-disabled.png");
-}
-
-scale scale-has-marks-above.slider.horizontal:backdrop {
-    background-image: url("assets/slider-up-backdrop.png");
-}
-
-scale scale-has-marks-above.slider.horizontal:backdrop:disabled {
-    background-image: url("assets/slider-up-backdrop-disabled.png");
-}
-
-scale scale-has-marks-above.slider.vertical {
-    background-image: url("assets/slider-left.png");
-}
-
-scale scale-has-marks-above.slider.vertical:disabled {
-    background-image: url("assets/slider-left-disabled.png");
-}
-
-scale scale-has-marks-above.slider.vertical:backdrop {
-    background-image: url("assets/slider-left-backdrop.png");
-}
-
-scale scale-has-marks-above.slider.vertical:backdrop:disabled {
-    background-image: url("assets/slider-left-backdrop-disabled.png");
-}
-
-scale scale-has-marks-below.slider.horizontal {
-    background-image: url("assets/slider-down.png");
-}
-
-scale scale-has-marks-below.slider.horizontal:disabled {
-    background-image: url("assets/slider-down-disabled.png");
-}
-
-scale scale-has-marks-below.slider.horizontal:backdrop {
-    background-image: url("assets/slider-down-backdrop.png");
-}
-
-scale scale-has-marks-below.slider.horizontal:backdrop:disabled {
-    background-image: url("assets/slider-down-backdrop-disabled.png");
-}
-
-scale scale-has-marks-below.slider.vertical {
-    background-image: url("assets/slider-right.png");
-}
-
-scale scale-has-marks-below.slider.vertical:disabled {
-    background-image: url("assets/slider-right-disabled.png");
-}
-
-scale scale-has-marks-below.slider.vertical:backdrop {
-    background-image: url("assets/slider-right-backdrop.png");
-}
-
-scale scale-has-marks-below.slider.vertical:backdrop:disabled {
-    background-image: url("assets/slider-right-backdrop-disabled.png");
-}*/
 
