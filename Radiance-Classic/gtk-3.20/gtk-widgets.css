@@ -3525,34 +3525,34 @@ headerbar button:disabled {
 .titlebar button:not(.titlebutton):backdrop,
 headerbar button:not(.titlebutton),
 headerbar button:not(.titlebutton):backdrop {
-    background-image: linear-gradient(to bottom, shade (#3c3b37, 1.1) 4%, #3c3b37 49%, #3c3b37 49%, shade (#3c3b37, 0.9) 96%),
-                      linear-gradient(to bottom, alpha (shade (#3c3b37, 0.685), 0.04), alpha (shade (#3c3b37, 0.685), 0.16));
+    background-image: linear-gradient(to bottom, shade (#dfd7cf, 1.1) 4%, #dfd7cf 49%, #dfd7cf 49%, shade (#dfd7cf, 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (#dfd7cf, 0.685), 0.04), alpha (shade (#dfd7cf, 0.685), 0.16));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#3c3b37, 1.02),
-                inset -2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#3c3b37, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#3c3b37, 1.4520000000000002), 0.5),
-                inset 0 0 0 1px shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.88);
+    box-shadow: inset 2px 2px 6px 3px shade (#dfd7cf, 1.02),
+                inset -2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (#dfd7cf, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (#dfd7cf, 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.88);
 }
 
 .titlebar button:not(.titlebutton):hover,
 .titlebar button:not(.titlebutton):hover:backdrop,
 headerbar button:not(.titlebutton):hover,
 headerbar button:not(.titlebutton):hover:backdrop {
-    background-image: linear-gradient(to bottom, shade (#4d4c48, 1.1) 4%, #4d4c48 49%, #4d4c48 49%, shade (#4d4c48, 0.9) 96%),
-                      linear-gradient(to bottom, alpha (shade (#4d4c48, 0.685), 0.04), alpha (shade (#4d4c48, 0.685), 0.16));
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 1.05), 1.1) 4%, shade (#dfd7cf, 1.05) 49%, shade (#dfd7cf, 1.05) 49%, shade (shade (#dfd7cf, 1.05), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.04), alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.16));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#4d4c48, 1.02),
-                inset -2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#4d4c48, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#4d4c48, 1.4520000000000002), 0.5),
-                inset 0 0 0 1px shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.88);
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 1.05), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.88);
 }
 
 .titlebar button:not(.titlebutton):checked,
@@ -3563,50 +3563,50 @@ headerbar button:not(.titlebutton):checked,
 headerbar button:not(.titlebutton):checked:backdrop,
 headerbar button:not(.titlebutton):active,
 headerbar button:not(.titlebutton):active:backdrop {
-    background-image: linear-gradient(to bottom, shade (shade (#3c3b37, 0.94), 1.1) 4%, shade (#3c3b37, 0.94) 49%, shade (#3c3b37, 0.94) 49%, shade (shade (#3c3b37, 0.94), 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 0.95), 1.1) 4%, shade (#dfd7cf, 0.95) 49%, shade (#dfd7cf, 0.95) 49%, shade (shade (#dfd7cf, 0.95), 0.9) 96%),
                       linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (shade (#3c3b37, 0.94), 1.02),
-                inset 10.5px 0 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset 0 10.5px 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset 0 0 0 1px shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.88),
-                inset 0 -1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.95);
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 0.95), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.95);
 }
 
 .titlebar button:not(.titlebutton):disabled,
 .titlebar button:not(.titlebutton):disabled:backdrop,
 headerbar button:not(.titlebutton):disabled,
 headerbar button:not(.titlebutton):disabled:backdrop {
-    background-image: linear-gradient(to bottom, shade (#3c3b37, 1.033) 4%, #3c3b37 49%, #3c3b37 49%, shade (#3c3b37, 0.967) 96%),
+    background-image: linear-gradient(to bottom, shade (#dfd7cf, 1.033) 4%, #dfd7cf 49%, #dfd7cf 49%, shade (#dfd7cf, 0.967) 96%),
                       linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#3c3b37, 1.01),
-                inset -2px 0 0 0 alpha (shade (#3c3b37, 1.16), 0.5),
-                inset 2px 0 0 0 alpha (shade (#3c3b37, 1.16), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#3c3b37, 1.1217199999999998), 0.5),
-                inset 0 2px 0 0 alpha (shade (#3c3b37, 1.1982799999999998), 0.5),
-                inset 0 0 0 1px shade (mix (shade (#3c3b37, 0.85), #3c3b37, 0.4), 0.958),
-                inset 0 1px 0 0 shade (mix (shade (#3c3b37, 0.85), #3c3b37, 0.4), 0.94),
-                inset 0 -1px 0 0 shade (mix (shade (#3c3b37, 0.85), #3c3b37, 0.4), 0.975);
+    box-shadow: inset 2px 2px 6px 3px shade (#dfd7cf, 1.01),
+                inset -2px 0 0 0 alpha (shade (#dfd7cf, 1.16), 0.5),
+                inset 2px 0 0 0 alpha (shade (#dfd7cf, 1.16), 0.5),
+                inset 0 -2px 0 0 alpha (shade (#dfd7cf, 1.1217199999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (#dfd7cf, 1.1982799999999998), 0.5),
+                inset 0 0 0 1px shade (mix (shade (#dfd7cf, 0.85), #dfd7cf, 0.4), 0.958),
+                inset 0 1px 0 0 shade (mix (shade (#dfd7cf, 0.85), #dfd7cf, 0.4), 0.94),
+                inset 0 -1px 0 0 shade (mix (shade (#dfd7cf, 0.85), #dfd7cf, 0.4), 0.975);
 }
 
 .titlebar button:not(.titlebutton):focus,
 .titlebar button:not(.titlebutton):focus:backdrop,
 headerbar button:not(.titlebutton):focus,
 headerbar button:not(.titlebutton):focus:backdrop {
-    background-image: linear-gradient(to bottom, shade (#3c3b37, 1.1) 4%, #3c3b37 49%, #3c3b37 49%, shade (#3c3b37, 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (#dfd7cf, 1.1) 4%, #dfd7cf 49%, #dfd7cf 49%, shade (#dfd7cf, 0.9) 96%),
                       linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
-                      linear-gradient(to bottom, alpha (shade (#3c3b37, 0.685), 0.04), alpha (shade (#3c3b37, 0.685), 0.16));
+                      linear-gradient(to bottom, alpha (shade (#dfd7cf, 0.685), 0.04), alpha (shade (#dfd7cf, 0.685), 0.16));
     background-clip: padding-box, border-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#3c3b37, 1.02),
-                inset -2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#3c3b37, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#3c3b37, 1.4520000000000002), 0.5),
-                inset 0 0 0 1px shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.88),
+    box-shadow: inset 2px 2px 6px 3px shade (#dfd7cf, 1.02),
+                inset -2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (#dfd7cf, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (#dfd7cf, 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.88),
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
@@ -3614,18 +3614,18 @@ headerbar button:not(.titlebutton):focus:backdrop {
 .titlebar button:not(.titlebutton):hover:focus:backdrop,
 headerbar button:not(.titlebutton):hover:focus,
 headerbar button:not(.titlebutton):hover:focus:backdrop {
-    background-image: linear-gradient(to bottom, shade (#4d4c48, 1.1) 4%, #4d4c48 49%, #4d4c48 49%, shade (#4d4c48, 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 1.05), 1.1) 4%, shade (#dfd7cf, 1.05) 49%, shade (#dfd7cf, 1.05) 49%, shade (shade (#dfd7cf, 1.05), 0.9) 96%),
                       linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
-                      linear-gradient(to bottom, alpha (shade (#4d4c48, 0.685), 0.04), alpha (shade (#4d4c48, 0.685), 0.16));
+                      linear-gradient(to bottom, alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.04), alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.16));
     background-clip: padding-box, border-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#4d4c48, 1.02),
-                inset -2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#4d4c48, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#4d4c48, 1.4520000000000002), 0.5),
-                inset 0 0 0 1px shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.88),
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 1.05), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.4520000000000002), 0.5),
+                inset 0 0 0 1px shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.88),
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
@@ -3637,16 +3637,16 @@ headerbar button:not(.titlebutton):checked:focus,
 headerbar button:not(.titlebutton):checked:focus:backdrop,
 headerbar button:not(.titlebutton):active:focus,
 headerbar button:not(.titlebutton):active:focus:backdrop {
-    background-image: linear-gradient(to bottom, shade (shade (#3c3b37, 0.94), 1.1) 4%, shade (#3c3b37, 0.94) 49%, shade (#3c3b37, 0.94) 49%, shade (shade (#3c3b37, 0.94), 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 0.95), 1.1) 4%, shade (#dfd7cf, 0.95) 49%, shade (#dfd7cf, 0.95) 49%, shade (shade (#dfd7cf, 0.95), 0.9) 96%),
                       linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
                       linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
     background-clip: padding-box, border-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (shade (#3c3b37, 0.94), 1.02),
-                inset 10.5px 0 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset 0 10.5px 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset 0 0 0 1px shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.88),
-                inset 0 -1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.95),
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 0.95), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset 0 0 0 1px shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.95),
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
@@ -3663,17 +3663,17 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):backdrop {
-    background-image: linear-gradient(to bottom, shade (#3c3b37, 1.1) 4%, #3c3b37 49%, #3c3b37 49%, shade (#3c3b37, 0.9) 96%),
-                      linear-gradient(to bottom, alpha (shade (#3c3b37, 0.685), 0.04), alpha (shade (#3c3b37, 0.685), 0.16));
+    background-image: linear-gradient(to bottom, shade (#dfd7cf, 1.1) 4%, #dfd7cf 49%, #dfd7cf 49%, shade (#dfd7cf, 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (#dfd7cf, 0.685), 0.04), alpha (shade (#dfd7cf, 0.685), 0.16));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#3c3b37, 1.02),
-                inset -2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#3c3b37, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#3c3b37, 1.4520000000000002), 0.5),
-                inset -1px 0 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.88);
+    box-shadow: inset 2px 2px 6px 3px shade (#dfd7cf, 1.02),
+                inset -2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (#dfd7cf, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (#dfd7cf, 1.4520000000000002), 0.5),
+                inset -1px 0 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.88);
 }
 
 headerbar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):hover,
@@ -3688,17 +3688,17 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):hover:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):hover:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):hover:backdrop {
-    background-image: linear-gradient(to bottom, shade (#4d4c48, 1.1) 4%, #4d4c48 49%, #4d4c48 49%, shade (#4d4c48, 0.9) 96%),
-                      linear-gradient(to bottom, alpha (shade (#4d4c48, 0.685), 0.04), alpha (shade (#4d4c48, 0.685), 0.16));
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 1.05), 1.1) 4%, shade (#dfd7cf, 1.05) 49%, shade (#dfd7cf, 1.05) 49%, shade (shade (#dfd7cf, 1.05), 0.9) 96%),
+                      linear-gradient(to bottom, alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.04), alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.16));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#4d4c48, 1.02),
-                inset -2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#4d4c48, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#4d4c48, 1.4520000000000002), 0.5),
-                inset -1px 0 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.88);
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 1.05), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.4520000000000002), 0.5),
+                inset -1px 0 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.88);
 }
 
 headerbar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):checked,
@@ -3725,15 +3725,15 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):active:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):active:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):active:backdrop {
-    background-image: linear-gradient(to bottom, shade (shade (#3c3b37, 0.94), 1.1) 4%, shade (#3c3b37, 0.94) 49%, shade (#3c3b37, 0.94) 49%, shade (shade (#3c3b37, 0.94), 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 0.95), 1.1) 4%, shade (#dfd7cf, 0.95) 49%, shade (#dfd7cf, 0.95) 49%, shade (shade (#dfd7cf, 0.95), 0.9) 96%),
                       linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (shade (#3c3b37, 0.94), 1.02),
-                inset 10.5px 0 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset 0 10.5px 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset -1px 0 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.88),
-                inset 0 -1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.95);
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 0.95), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset -1px 0 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.95);
 }
 
 headerbar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):disabled,
@@ -3748,17 +3748,17 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):disabled:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):disabled:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):disabled:backdrop {
-    background-image: linear-gradient(to bottom, shade (#3c3b37, 1.033) 4%, #3c3b37 49%, #3c3b37 49%, shade (#3c3b37, 0.967) 96%),
+    background-image: linear-gradient(to bottom, shade (#dfd7cf, 1.033) 4%, #dfd7cf 49%, #dfd7cf 49%, shade (#dfd7cf, 0.967) 96%),
                       linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
     background-clip: padding-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#3c3b37, 1.01),
-                inset -2px 0 0 0 alpha (shade (#3c3b37, 1.16), 0.5),
-                inset 2px 0 0 0 alpha (shade (#3c3b37, 1.16), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#3c3b37, 1.1217199999999998), 0.5),
-                inset 0 2px 0 0 alpha (shade (#3c3b37, 1.1982799999999998), 0.5),
-                inset -1px 0 0 0 shade (mix (shade (#3c3b37, 0.85), #3c3b37, 0.4), 0.958),
-                inset 0 1px 0 0 shade (mix (shade (#3c3b37, 0.85), #3c3b37, 0.4), 0.94),
-                inset 0 -1px 0 0 shade (mix (shade (#3c3b37, 0.85), #3c3b37, 0.4), 0.975);
+    box-shadow: inset 2px 2px 6px 3px shade (#dfd7cf, 1.01),
+                inset -2px 0 0 0 alpha (shade (#dfd7cf, 1.16), 0.5),
+                inset 2px 0 0 0 alpha (shade (#dfd7cf, 1.16), 0.5),
+                inset 0 -2px 0 0 alpha (shade (#dfd7cf, 1.1217199999999998), 0.5),
+                inset 0 2px 0 0 alpha (shade (#dfd7cf, 1.1982799999999998), 0.5),
+                inset -1px 0 0 0 shade (mix (shade (#dfd7cf, 0.85), #dfd7cf, 0.4), 0.958),
+                inset 0 1px 0 0 shade (mix (shade (#dfd7cf, 0.85), #dfd7cf, 0.4), 0.94),
+                inset 0 -1px 0 0 shade (mix (shade (#dfd7cf, 0.85), #dfd7cf, 0.4), 0.975);
 }
 
 headerbar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):focus,
@@ -3773,18 +3773,18 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):focus:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):focus:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):focus:backdrop {
-    background-image: linear-gradient(to bottom, shade (#3c3b37, 1.1) 4%, #3c3b37 49%, #3c3b37 49%, shade (#3c3b37, 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (#dfd7cf, 1.1) 4%, #dfd7cf 49%, #dfd7cf 49%, shade (#dfd7cf, 0.9) 96%),
                       linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
-                      linear-gradient(to bottom, alpha (shade (#3c3b37, 0.685), 0.04), alpha (shade (#3c3b37, 0.685), 0.16));
+                      linear-gradient(to bottom, alpha (shade (#dfd7cf, 0.685), 0.04), alpha (shade (#dfd7cf, 0.685), 0.16));
     background-clip: padding-box, border-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#3c3b37, 1.02),
-                inset -2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#3c3b37, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#3c3b37, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#3c3b37, 1.4520000000000002), 0.5),
-                inset -1px 0 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#3c3b37, 0.685), #3c3b37, 0.4), 0.88),
+    box-shadow: inset 2px 2px 6px 3px shade (#dfd7cf, 1.02),
+                inset -2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (#dfd7cf, 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (#dfd7cf, 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (#dfd7cf, 1.4520000000000002), 0.5),
+                inset -1px 0 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (#dfd7cf, 0.685), #dfd7cf, 0.4), 0.88),
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
@@ -3800,18 +3800,18 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):hover:focus:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):hover:focus:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):hover:focus:backdrop {
-    background-image: linear-gradient(to bottom, shade (#4d4c48, 1.1) 4%, #4d4c48 49%, #4d4c48 49%, shade (#4d4c48, 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 1.05), 1.1) 4%, shade (#dfd7cf, 1.05) 49%, shade (#dfd7cf, 1.05) 49%, shade (shade (#dfd7cf, 1.05), 0.9) 96%),
                       linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
-                      linear-gradient(to bottom, alpha (shade (#4d4c48, 0.685), 0.04), alpha (shade (#4d4c48, 0.685), 0.16));
+                      linear-gradient(to bottom, alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.04), alpha (shade (shade (#dfd7cf, 1.05), 0.685), 0.16));
     background-clip: padding-box, border-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (#4d4c48, 1.02),
-                inset -2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 2px 0 0 0 alpha (shade (#4d4c48, 1.32), 0.5),
-                inset 0 -2px 0 0 alpha (shade (#4d4c48, 1.1880000000000002), 0.5),
-                inset 0 2px 0 0 alpha (shade (#4d4c48, 1.4520000000000002), 0.5),
-                inset -1px 0 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.95),
-                inset 0 -1px 0 0 shade (mix (shade (#4d4c48, 0.685), #4d4c48, 0.4), 0.88),
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 1.05), 1.02),
+                inset -2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 2px 0 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.32), 0.5),
+                inset 0 -2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.1880000000000002), 0.5),
+                inset 0 2px 0 0 alpha (shade (shade (#dfd7cf, 1.05), 1.4520000000000002), 0.5),
+                inset -1px 0 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.95),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 1.05), 0.685), shade (#dfd7cf, 1.05), 0.4), 0.88),
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
@@ -3839,16 +3839,16 @@ headerbar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:firs
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > button:not(.combo):not(.titlebutton):not(:first-child):not(:only-child):active:focus:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > combobox:not(:first-child):not(:only-child) button:not(.titlebutton):active:focus:backdrop,
 .titlebar .linked:not(.vertical):not(.dialog-action-area) > menubutton:not(:first-child):not(:only-child) > button:not(.titlebutton):active:focus:backdrop {
-    background-image: linear-gradient(to bottom, shade (shade (#3c3b37, 0.94), 1.1) 4%, shade (#3c3b37, 0.94) 49%, shade (#3c3b37, 0.94) 49%, shade (shade (#3c3b37, 0.94), 0.9) 96%),
+    background-image: linear-gradient(to bottom, shade (shade (#dfd7cf, 0.95), 1.1) 4%, shade (#dfd7cf, 0.95) 49%, shade (#dfd7cf, 0.95) 49%, shade (shade (#dfd7cf, 0.95), 0.9) 96%),
                       linear-gradient(to bottom, alpha (@selected_bg_color, 0.4), alpha (@selected_bg_color, 0.4)),
                       linear-gradient(to bottom, alpha (shade (@bg_color, 0.74), 0.16), alpha (shade (@bg_color, 1.3), 0.42));
     background-clip: padding-box, border-box, border-box;
-    box-shadow: inset 2px 2px 6px 3px shade (shade (#3c3b37, 0.94), 1.02),
-                inset 10.5px 0 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset 0 10.5px 2.4px -8px alpha (shade (shade (#3c3b37, 0.94), 0.94), 0.58),
-                inset -1px 0 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.915),
-                inset 0 1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.88),
-                inset 0 -1px 0 0 shade (mix (shade (shade (#3c3b37, 0.94), 0.685), shade (#3c3b37, 0.94), 0.4), 0.95),
+    box-shadow: inset 2px 2px 6px 3px shade (shade (#dfd7cf, 0.95), 1.02),
+                inset 10.5px 0 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset 0 10.5px 2.4px -8px alpha (shade (shade (#dfd7cf, 0.95), 0.94), 0.58),
+                inset -1px 0 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.915),
+                inset 0 1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.88),
+                inset 0 -1px 0 0 shade (mix (shade (shade (#dfd7cf, 0.95), 0.685), shade (#dfd7cf, 0.95), 0.4), 0.95),
                 inset 0 0 0 1px alpha (@selected_bg_color, 0.8);
 }
 
@@ -3978,7 +3978,7 @@ headerbar button:disabled {
 /* Farbige Tasten in der Kopfleiste: wie im Fenster der gcalctool-getoente Button (Bilder oben), mit Fensterschriftfarbe */
 headerbar button.suggested-action:not(:disabled),
 headerbar button.destructive-action:not(:disabled) {
-    color: @fg_color;
+    color: @dark_fg_color;
 }
 
 headerbar button.suggested-action:not(:disabled) *,
