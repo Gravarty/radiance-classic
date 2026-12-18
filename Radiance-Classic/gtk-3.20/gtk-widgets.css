@@ -5009,30 +5009,18 @@ spinbutton.horizontal button:nth-child(last):disabled {
     box-shadow: none;
 }
 
-/* Combobox mit Eingabefeld: Feld und Button getrennt */
-combobox box.horizontal.linked entry.combo,
-combobox box.horizontal.linked entry.combo:focus {
-    border-image-width: 10px 12px 10px 12px;
-    border-radius: 8px;
-    border-width: 1px;
-    box-shadow: none;
-    margin: 0 3px 0 0;
-}
-
-combobox box.horizontal.linked entry.combo + button.combo,
-combobox box.horizontal.linked entry.combo + button.combo:hover,
-combobox box.horizontal.linked entry.combo + button.combo:checked,
-combobox box.horizontal.linked entry.combo + button.combo:focus {
-    border-radius: 5px;
-    margin: 0;
-}
-
 spinbutton.horizontal button,
 spinbutton.horizontal button:not(.flat):not(.image-button):not(.titlebutton):not(.combo) {
     padding: 2px 6px 2px 6px;
 }
 
-combobox box.horizontal.linked entry.combo {
+/* Combobox mit Eingabefeld: Feld und Button haengen wie in GTK2 zusammen (Feld rechts ohne Rand, Button ueberlappt 1px) */
+combobox box.horizontal.linked entry.combo:first-child:not(:only-child),
+combobox box.horizontal.linked entry.combo:first-child:not(:only-child):focus {
+    border-image-width: 10px 0 10px 12px;
+    border-radius: 8px 0 0 8px;
+    border-right-width: 0;
+    margin: 0;
     padding-top: 5px;
     padding-bottom: 6px;
 }
@@ -5209,9 +5197,10 @@ notebook header.right tab:checked:hover {
 /* Combo-Button am Eingabefeld: Murrine-Zeichnung des GTK2-Stils comboboxentry (wie notebook_button, Relief-Stufe 1 = eingelassener Ring), nur rechte Ecken rund */
 combobox box.linked entry.combo + button.combo {
     min-width: 18px;
-    padding: 6px;
+    padding: 6px 6px 6px 5px;
     margin: 0;
-    border-radius: 5px;
+    border-left-width: 0;
+    border-radius: 0 5px 5px 0;
 }
 
 combobox box.linked entry.combo + button.combo {
@@ -5279,7 +5268,7 @@ combobox box.linked entry.combo + button.combo arrow {
     background-color: transparent;
     background-image: -gtk-scaled(url("assets/combo-arrow.png"),
                                   url("assets/combo-arrow@2.png"));
-    background-position: -1px 1px;
+    background-position: 0 0;
     background-repeat: no-repeat;
     border-image: none;
     border-width: 0;
